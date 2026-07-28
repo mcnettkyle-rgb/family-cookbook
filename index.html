@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Cookbook</title>
+<style>
+  :root{
+    --bg:#faf7f2; --panel:#ffffff; --panel-2:#f4efe7; --ink:#2c2622; --muted:#7a6f66;
+    --line:#e6ddd0; --accent:#b4562f; --accent-ink:#fff; --accent-soft:#f6e7df;
+    --good:#3f7d54; --warn:#b0872a; --danger:#a33a34; --shadow:0 1px 2px rgba(44,38,34,.06),0 8px 24px rgba(44,38,34,.06);
+    --radius:14px;
+  }
+  html[data-theme="dark"]{
+    --bg:#17140f; --panel:#211d18; --panel-2:#2a251f; --ink:#f0e9df; --muted:#a9a094;
+    --line:#3a332b; --accent:#e0855c; --accent-ink:#1a1410; --accent-soft:#3a2a22;
+    --good:#7fbd93; --warn:#dcb45f; --danger:#e08a84; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0 0 .4em;line-height:1.2;font-weight:650}
+  h1{font-size:22px} h2{font-size:19px} h3{font-size:16px}
+  a{color:var(--accent)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  textarea{min-height:96px;resize:vertical;font-family:inherit}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 5px;
+    text-transform:uppercase;letter-spacing:.04em}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;width:auto}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+  .btn.ghost{background:transparent}
+  .btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+  .btn.sm{padding:6px 10px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .grow{flex:1;min-width:0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .tiny{font-size:12px}
+
+  header.app{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+  .bar{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:16px}
+  nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav.tabs button{background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 13px;
+    cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);width:auto}
+  nav.tabs button:hover{color:var(--ink);background:var(--panel-2)}
+  nav.tabs button[aria-current="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
+  .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel);cursor:pointer;flex:none}
+  .icon-btn:hover{border-color:var(--accent)}
+
+  main{max-width:1120px;margin:0 auto;padding:22px 18px 80px}
+  .view[hidden]{display:none}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .panel + .panel{margin-top:16px}
+  .section-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .section-head .grow p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease}
+  .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .thumb{aspect-ratio:16/10;background:var(--panel-2);position:relative;cursor:pointer;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ph{width:100%;height:100%;display:grid;place-items:center;font-size:30px;opacity:.35}
+  .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.62);color:#fff;border-radius:20px;
+    padding:3px 9px;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+  .badge.right{left:auto;right:8px}
+  .card-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-title{font-weight:650;font-size:15px;line-height:1.3;cursor:pointer}
+  .card-title:hover{color:var(--accent)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+  .card-actions{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:2px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;
+    cursor:pointer;user-select:none;width:auto;color:var(--muted)}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip.static{cursor:default}
+  .chip.static:hover{border-color:var(--line);color:var(--muted)}
+  .stars{color:var(--warn);letter-spacing:1px;font-size:13px}
+
+  .empty{text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty .big{font-size:34px;margin-bottom:8px;opacity:.5}
+
+  dialog{border:none;padding:0;border-radius:16px;max-width:760px;width:calc(100% - 32px);background:var(--panel);
+    color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(2px)}
+  .dlg-head{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 18px;
+    display:flex;gap:12px;align-items:center;z-index:2}
+  .dlg-body{padding:18px;max-height:min(72vh,760px);overflow:auto}
+  .dlg-foot{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap;
+    background:var(--panel-2);border-radius:0 0 16px 16px}
+  .hero{width:100%;max-height:280px;object-fit:cover;border-radius:11px;margin-bottom:14px;display:block}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px}
+  .ing li{margin-bottom:6px}
+  ol.steps{padding-left:20px} ol.steps li{margin-bottom:10px}
+  .field{margin-bottom:14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .check{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;
+    background:var(--panel-2);cursor:pointer;font-size:14px;font-weight:500}
+  .check input{width:auto;flex:none;accent-color:var(--accent)}
+  .check:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .note{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:9px;padding:11px 13px;font-size:13.5px;color:var(--muted)}
+  .note.err{border-left-color:var(--danger);color:var(--danger)}
+  .note.ok{border-left-color:var(--good);color:var(--good)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:26px;font-weight:600;font-size:14px;
+    z-index:100;pointer-events:none;transition:.22s;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .spinner{width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;
+    animation:spin .7s linear infinite;display:inline-block;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .skel{background:linear-gradient(90deg,var(--panel-2),var(--line),var(--panel-2));background-size:200% 100%;
+    animation:sh 1.3s infinite;border-radius:var(--radius);height:250px}
+  @keyframes sh{to{background-position:-200% 0}}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .taglist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .taglist .x{border:1px solid var(--line);background:var(--panel-2);border-radius:20px;padding:4px 8px 4px 11px;
+    font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+  .taglist .x button{border:none;background:transparent;cursor:pointer;color:var(--muted);font-size:15px;
+    line-height:1;padding:0 2px;width:auto}
+  .taglist .x button:hover{color:var(--danger)}
+  hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+  @media (max-width:720px){
+    .cols,.two,.three{grid-template-columns:1fr}
+    .bar{flex-wrap:wrap;padding:10px 14px}
+    nav.tabs{width:100%;margin-left:0;order:3;overflow-x:auto}
+    main{padding:16px 14px 70px}
+  }
+  @media print{
+    header.app,nav.tabs,.dlg-head,.dlg-foot,.card-actions,.no-print{display:none!important}
+    dialog{position:static;max-width:none;width:auto;box-shadow:none;border:none}
+    .dlg-body{max-height:none;overflow:visible}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="bar">
+    <div class="brand"><span class="mark">🍲</span><span>Family Cookbook</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-view="book" aria-current="true">Cookbook</button>
+      <button data-view="picks">Weekly Picks</button>
+      <button data-view="add">Add Recipe</button>
+      <button data-view="prefs">Preferences</button>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle light / dark">◐</button>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════════ COOKBOOK ══════════════ -->
+  <section class="view" id="view-book">
+    <div class="section-head">
+      <div class="grow">
+        <h1>Our Cookbook</h1>
+        <p id="bookCount">No recipes saved yet.</p>
+      </div>
+      <button class="btn" id="exportBtn">⬇ Backup</button>
+      <button class="btn" id="importBtn">⬆ Restore</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn primary" data-goto="add">+ Add Recipe</button>
+    </div>
+
+    <div class="panel no-print" style="margin-bottom:16px">
+      <div class="row">
+        <div class="grow"><input id="search" placeholder="Search titles, ingredients, tags, notes…"></div>
+        <select id="sortBy" style="width:auto;min-width:170px">
+          <option value="added">Newest first</option>
+          <option value="alpha">A → Z</option>
+          <option value="rating">Highest rated</option>
+          <option value="cooked">Most cooked</option>
+          <option value="recent">Recently cooked</option>
+        </select>
+        <button class="chip" id="favOnly" aria-pressed="false">★ Favorites</button>
+      </div>
+      <div class="chips" id="tagFilter" style="margin-top:11px"></div>
+    </div>
+
+    <div class="grid" id="bookGrid"></div>
+  </section>
+
+  <!-- ══════════════ WEEKLY PICKS ══════════════ -->
+  <section class="view" id="view-picks" hidden>
+    <div class="section-head">
+      <div class="grow">
+        <h1>This Week's 10 Picks</h1>
+        <p id="weekLine">—</p>
+      </div>
+      <button class="btn" id="reshuffleBtn">🎲 New batch</button>
+      <button class="btn" data-goto="prefs">⚙ Tune preferences</button>
+    </div>
+    <div id="picksStatus"></div>
+    <div class="grid" id="picksGrid" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ══════════════ ADD RECIPE ══════════════ -->
+  <section class="view" id="view-add" hidden>
+    <div class="section-head"><div class="grow">
+      <h1>Add a Recipe</h1>
+      <p>Grab one from any site with the bookmarklet, try a link directly, or type it in by hand.</p>
+    </div></div>
+
+    <div class="panel">
+      <h2>Grab a recipe from any site <span class="chip static" style="vertical-align:middle">recommended</span></h2>
+      <p class="muted small" style="margin:0 0 14px">
+        Browsers won't let a local file read other websites, so the sure-fire way is to grab the recipe from the page
+        you're already looking at. One-time setup, then it's a single click on any recipe — <b>cooked.wiki included</b>.
+      </p>
+      <ol class="small" style="margin:0 0 14px;padding-left:20px;line-height:2">
+        <li>Show your bookmarks bar (<b>Ctrl+Shift+B</b>), then drag this button onto it:
+          &nbsp;<a id="bmk" class="btn primary sm" style="cursor:grab">🥄 Grab Recipe</a></li>
+        <li>Open any recipe page and click <b>🥄 Grab Recipe</b> in your bookmarks bar. It copies the recipe.</li>
+        <li>Come back here, click the box below and paste (<b>Ctrl+V</b>).</li>
+      </ol>
+      <textarea id="pasteSrc" style="min-height:70px"
+        placeholder="Paste here (Ctrl+V) — imports the moment you do…"></textarea>
+      <div class="row" style="margin-top:9px">
+        <input id="pasteUrl" class="grow" placeholder="Original URL (optional — only used if the paste has no link)">
+        <button class="btn" id="parsePasteBtn">Import pasted recipe</button>
+      </div>
+      <div id="pasteStatus" style="margin-top:12px"></div>
+      <p class="tiny muted" style="margin:10px 0 0">
+        The button also works on plain copied page text (Ctrl+A, Ctrl+C on the recipe) — just messier.
+        Nothing leaves your computer either way.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>Or try fetching a link</h2>
+      <p class="muted small" style="margin:0 0 12px">
+        Quicker when it works. Websites refuse to be read directly by another page, so this falls back to public
+        read-only relays, which are often slow or rate-limited — expect failures on plenty of sites.
+        Set up your own relay in <b>Preferences</b> and this becomes dependable. Only the URL you paste is ever sent.
+      </p>
+      <div class="row">
+        <div class="grow"><input id="importUrl" placeholder="https://cooked.wiki/… or https://any-recipe-site.com/…"></div>
+        <button class="btn primary" id="fetchBtn">Fetch recipe</button>
+      </div>
+      <div id="fetchStatus" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Or enter it manually</h2>
+      <form id="manualForm">
+        <div class="field"><label for="mTitle">Recipe title *</label>
+          <input id="mTitle" required placeholder="Grandma's Sunday Gravy"></div>
+        <div class="two">
+          <div class="field"><label for="mSource">Source link</label>
+            <input id="mSource" type="url" placeholder="https://…"></div>
+          <div class="field"><label for="mImage">Image URL</label>
+            <input id="mImage" type="url" placeholder="https://…"></div>
+        </div>
+        <div class="three">
+          <div class="field"><label for="mTime">Total time</label><input id="mTime" placeholder="45 min"></div>
+          <div class="field"><label for="mServes">Servings</label><input id="mServes" placeholder="4"></div>
+          <div class="field"><label for="mTags">Tags (comma separated)</label>
+            <input id="mTags" placeholder="italian, weeknight, kid-approved"></div>
+        </div>
+        <div class="field"><label for="mIng">Ingredients — one per line *</label>
+          <textarea id="mIng" required placeholder="2 tbsp olive oil&#10;1 lb ground beef&#10;28 oz crushed tomatoes"></textarea></div>
+        <div class="field"><label for="mSteps">Steps — one per line (blank line = new step)</label>
+          <textarea id="mSteps" placeholder="Brown the beef in a heavy pot.&#10;Add tomatoes, simmer 3 hours."></textarea></div>
+        <div class="field"><label for="mNotes">Family notes</label>
+          <textarea id="mNotes" style="min-height:64px" placeholder="Double the garlic. Kids skip the olives."></textarea></div>
+        <button class="btn primary" type="submit">Save to cookbook</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════ PREFERENCES ══════════════ -->
+  <section class="view" id="view-prefs" hidden>
+    <div class="section-head"><div class="grow">
+      <h1>Family Preferences</h1>
+      <p>Change these any time — next batch of picks uses them immediately.</p>
+    </div></div>
+
+    <div class="panel">
+      <h2>Who's eating</h2>
+      <div class="field"><label>Household members</label>
+        <div class="row"><input id="memberInput" class="grow" placeholder="Name + note, e.g. “Ellie — no spice”">
+          <button class="btn" id="addMember" type="button">Add</button></div>
+        <div class="taglist" id="memberList"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Cuisines we love</h2>
+      <p class="muted small" style="margin:-6px 0 12px">Picks lean toward these. Leave all off for anything goes.</p>
+      <div class="chips" id="cuisineChips"></div>
+      <hr>
+      <h3>Dish types we want more of</h3>
+      <div class="chips" id="categoryChips" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Dietary rules</h2>
+      <p class="muted small" style="margin:-6px 0 12px">Hard filters — any recipe matching an excluded ingredient is dropped.</p>
+      <div class="grid" id="dietGrid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px"></div>
+      <hr>
+      <div class="two">
+        <div class="field"><label>Ingredients to avoid</label>
+          <div class="row"><input id="avoidInput" class="grow" placeholder="cilantro, blue cheese, mushrooms…">
+            <button class="btn" id="addAvoid" type="button">Add</button></div>
+          <div class="taglist" id="avoidList"></div></div>
+        <div class="field"><label>Ingredients we love</label>
+          <div class="row"><input id="loveInput" class="grow" placeholder="garlic, lemon, feta…">
+            <button class="btn" id="addLove" type="button">Add</button></div>
+          <div class="taglist" id="loveList"></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>How adventurous?</h2>
+      <div class="field">
+        <input type="range" id="adventure" min="0" max="100" step="10" style="padding:0">
+        <div class="row" style="justify-content:space-between;margin-top:6px">
+          <span class="tiny muted">Stick to what we like</span>
+          <span class="tiny muted" id="advLabel"></span>
+          <span class="tiny muted">Surprise us</span>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="weeklyCount">Picks per week</label>
+          <input id="weeklyCount" type="number" min="3" max="20" step="1"></div>
+        <div class="field"><label for="repeatWeeks">Don't repeat a suggestion for</label>
+          <select id="repeatWeeks">
+            <option value="4">4 weeks</option><option value="8">8 weeks</option>
+            <option value="12">12 weeks</option><option value="26">6 months</option>
+            <option value="999">Forever</option>
+          </select></div>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <button class="btn primary" id="savePrefs">Save preferences</button>
+        <button class="btn" id="savePicks">Save &amp; get fresh picks</button>
+        <span id="prefsSaved" class="small" style="color:var(--good)"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Recipe fetch relay <span class="chip static" style="vertical-align:middle">optional</span></h2>
+      <p class="muted small" style="margin:-6px 0 12px">
+        Websites refuse to be read directly by another page — that's why <b>Fetch a link</b> fails so often.
+        Your own free Cloudflare Worker fixes it properly. Setup steps are in
+        <code>cloudflare-worker.js</code> next to this app; paste the resulting address here.
+        Leave blank to rely on the 🥄 Grab Recipe bookmarklet, which needs no relay at all.
+      </p>
+      <div class="row">
+        <div class="grow"><input id="relayUrl" placeholder="https://recipe-relay.your-name.workers.dev"></div>
+        <button class="btn" id="testRelay" type="button">Test it</button>
+      </div>
+      <div id="relayStatus" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Data</h2>
+      <p class="muted small">Everything lives in this browser only — nothing is uploaded. Back up regularly, and share
+      the backup file with family to sync their copy.</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="exportBtn2">⬇ Download backup</button>
+        <button class="btn" id="importBtn2">⬆ Restore from backup</button>
+        <button class="btn danger" id="wipeBtn">Erase everything</button>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:14px">
+        <div class="stat"><b id="stRecipes">0</b><span>Recipes</span></div>
+        <div class="stat"><b id="stCooked">0</b><span>Times cooked</span></div>
+        <div class="stat"><b id="stFav">0</b><span>Favorites</span></div>
+        <div class="stat"><b id="stSeen">0</b><span>Ideas seen</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="recipeDlg">
+  <div class="dlg-head">
+    <h2 class="grow" id="dTitle" style="margin:0"></h2>
+    <button class="icon-btn" id="dClose" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="dBody"></div>
+  <div class="dlg-foot" id="dFoot"></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ══════════════════════════════════════════════════════════════════
+   Family Cookbook — single-file recipe keeper + weekly suggester.
+   Storage: localStorage. Suggestions: TheMealDB (free public API),
+   with a bundled offline fallback list.
+   ══════════════════════════════════════════════════════════════════ */
+
+const LS = {
+  recipes: 'fc.recipes.v1',
+  prefs:   'fc.prefs.v1',
+  picks:   'fc.picks.v1',
+  seen:    'fc.seen.v1',
+  theme:   'fc.theme.v1'
+};
+const API = 'https://www.themealdb.com/api/json/v1/1/';
+
+const CUISINES = ['American','British','Canadian','Chinese','Croatian','Dutch','Egyptian','Filipino','French',
+  'Greek','Indian','Irish','Italian','Jamaican','Japanese','Kenyan','Malaysian','Mexican','Moroccan','Polish',
+  'Portuguese','Russian','Spanish','Thai','Tunisian','Turkish','Vietnamese'];
+const CATEGORIES = ['Beef','Chicken','Pork','Lamb','Seafood','Pasta','Vegetarian','Vegan','Side','Starter',
+  'Breakfast','Dessert','Miscellaneous','Goat'];
+
+/* Hard dietary filters. A rule drops a recipe when any of its terms appears in the ingredients.
+   Matching is word-start anchored with a short suffix window, so "ham" won't hit "graham"
+   and "egg" won't hit "eggplant", while "anchov" still catches "anchovies". */
+const FISH      = ['fish','salmon','tuna','cod','haddock','anchov','sardine','pilchard','mackerel','trout',
+                   'herring','kipper','halibut','snapper','tilapia','bass','pollock','whitebait','caviar','roe'];
+const SHELLFISH = ['shrimp','prawn','crab','lobster','clam','mussel','oyster','scallop','crayfish','squid',
+                   'calamari','octopus','cockle','langoustine'];
+const MEAT      = ['beef','steak','chicken','pork','bacon','ham','gammon','lamb','mutton','veal','turkey','duck',
+                   'sausage','chorizo','pancetta','prosciutto','pepperoni','salami','goat','venison','rabbit',
+                   'brisket','oxtail','liver','kidney','tripe','lard','gelatin','suet','meat','poultry',
+                   'chicken stock','beef stock','worcestershire'];
+const DIET_RULES = [
+  {key:'vegetarian', label:'Vegetarian',      terms:[...MEAT, ...FISH, ...SHELLFISH]},
+  {key:'vegan',      label:'Vegan',           terms:[...MEAT, ...FISH, ...SHELLFISH,'milk','cream','butter','cheese','yogurt','yoghurt','egg','honey','ghee','custard','mayonnaise']},
+  {key:'noPork',     label:'No pork',         terms:['pork','bacon','ham','prosciutto','pancetta','chorizo','lard','pepperoni','salami','gammon']},
+  {key:'noBeef',     label:'No beef',         terms:['beef','steak','veal','brisket','oxtail','ground beef']},
+  {key:'noSeafood',  label:'No fish/seafood', terms:[...FISH, ...SHELLFISH]},
+  {key:'noShellfish',label:'No shellfish',    terms:SHELLFISH},
+  {key:'noDairy',    label:'No dairy',        terms:['milk','cream','butter','cheese','yogurt','yoghurt','ghee','custard','mozzarella','parmesan','cheddar','ricotta','mascarpone','creme fraiche']},
+  {key:'noEggs',     label:'No eggs',         terms:['egg','mayonnaise','meringue']},
+  {key:'noNuts',     label:'No nuts',         terms:['peanut','almond','cashew','walnut','pecan','pistachio','hazelnut','macadamia','nutella','praline','pine nut']},
+  {key:'noGluten',   label:'No gluten',       terms:['flour','bread','pasta','spaghetti','noodle','breadcrumb','couscous','barley','soy sauce','pastry','tortilla','cracker','panko','semolina','beer','biscuit','lasagne','lasagna']},
+  {key:'noSpicy',    label:'Not spicy',       terms:['chilli','chili','cayenne','jalapeno','habanero','sriracha','harissa','hot sauce','peri peri','scotch bonnet','red pepper flakes']},
+  {key:'noAlcohol',  label:'No alcohol',      terms:['wine','beer','rum','whisky','whiskey','vodka','brandy','sherry','bourbon','liqueur','cognac','marsala','vermouth']},
+  {key:'noMushroom', label:'No mushrooms',    terms:['mushroom','portobello','shiitake','porcini']}
+];
+const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const termRx = terms => new RegExp('\\b(?:' + terms.map(rxEsc).join('|') + ')[a-z]{0,3}\\b', 'i');
+DIET_RULES.forEach(r => r.rx = termRx(r.terms));
+
+/* Offline fallback ideas — links go to a web search, so they never 404. */
+const FALLBACK = [
+  ['Sheet-pan chicken thighs with lemon and potatoes','Chicken','American'],
+  ['Weeknight beef and broccoli','Beef','Chinese'],
+  ['Cacio e pepe','Pasta','Italian'],
+  ['Chicken tikka masala','Chicken','Indian'],
+  ['Black bean and sweet potato tacos','Vegetarian','Mexican'],
+  ['Shakshuka','Breakfast','Moroccan'],
+  ['Garlic butter shrimp scampi','Seafood','Italian'],
+  ['Chicken pot pie','Chicken','American'],
+  ['Pad thai','Pasta','Thai'],
+  ['Baked ziti','Pasta','Italian'],
+  ['Carnitas with quick pickled onions','Pork','Mexican'],
+  ['Chana masala','Vegetarian','Indian'],
+  ['Beef chili with cornbread','Beef','American'],
+  ['Teriyaki salmon rice bowls','Seafood','Japanese'],
+  ['Greek lemon chicken and orzo','Chicken','Greek'],
+  ['Mushroom risotto','Vegetarian','Italian'],
+  ['Pork banh mi bowls','Pork','Vietnamese'],
+  ['Chicken shawarma with garlic sauce','Chicken','Turkish'],
+  ['Butternut squash soup','Vegetarian','American'],
+  ['Fish tacos with slaw','Seafood','Mexican'],
+  ['Shepherd\'s pie','Lamb','Irish'],
+  ['Kung pao chicken','Chicken','Chinese'],
+  ['Margherita pizza','Vegetarian','Italian'],
+  ['Beef bulgogi','Beef','Japanese'],
+  ['Red lentil dal','Vegetarian','Indian'],
+  ['Croque monsieur','Pork','French'],
+  ['Chicken enchiladas verdes','Chicken','Mexican'],
+  ['Spanish tortilla','Vegetarian','Spanish'],
+  ['Coconut curry noodle soup','Pasta','Thai'],
+  ['Roast pork loin with apples','Pork','British'],
+  ['Falafel bowls with tahini','Vegetarian','Egyptian'],
+  ['Chicken adobo','Chicken','Filipino'],
+  ['Beef stroganoff','Beef','Russian'],
+  ['Lemon herb roast chicken','Chicken','French'],
+  ['Caprese orzo salad','Pasta','Italian'],
+  ['Jerk chicken with rice and peas','Chicken','Jamaican'],
+  ['Miso glazed eggplant','Vegetarian','Japanese'],
+  ['Sausage and peppers hoagies','Pork','American'],
+  ['Tuscan white bean stew','Vegetarian','Italian'],
+  ['Honey garlic pork chops','Pork','American']
+];
+
+const DEFAULT_PREFS = {
+  members: [], cuisines: [], categories: [],
+  diet: {}, avoid: [], love: [],
+  adventure: 40, weeklyCount: 10, repeatWeeks: 12,
+  relay: ''            // optional personal Cloudflare Worker that makes link-fetching reliable
+};
+
+/* ─────────────── storage ─────────────── */
+const read = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast('Storage full — export a backup and trim old recipes.'); } };
+
+let recipes = read(LS.recipes, []);
+let prefs   = Object.assign({}, DEFAULT_PREFS, read(LS.prefs, {}));
+let picks   = read(LS.picks, null);            // {week, ids:[], items:[]}
+let seen    = read(LS.seen, []);               // [{id, week}]
+
+const saveRecipes = () => { write(LS.recipes, recipes); refreshBook(); refreshStats(); };
+const savePrefs   = () => write(LS.prefs, prefs);
+
+/* ─────────────── helpers ─────────────── */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const norm = s => String(s ?? '').toLowerCase().trim();
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function weekKey(d = new Date()){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return t.getUTCFullYear() + '-W' + String(Math.ceil(((t - y0) / 86400000 + 1) / 7)).padStart(2, '0');
+}
+function daysToMonday(){
+  const d = new Date(), day = (d.getDay() + 6) % 7;   // Mon = 0
+  return 7 - day;
+}
+function hash(str){ let h = 2166136261; for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, rand){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmtDate(ts){ return ts ? new Date(ts).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'}) : ''; }
+function hostOf(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch { return ''; } }
+
+/* ─────────────── recipe model ─────────────── */
+function makeRecipe(o = {}){
+  return {
+    id: o.id || uid(),
+    title: o.title || 'Untitled recipe',
+    source: o.source || '',
+    image: o.image || '',
+    time: o.time || '',
+    serves: o.serves || '',
+    cuisine: o.cuisine || '',
+    category: o.category || '',
+    tags: (o.tags || []).filter(Boolean),
+    ingredients: o.ingredients || [],
+    steps: o.steps || [],
+    notes: o.notes || '',
+    rating: o.rating || 0,
+    favorite: !!o.favorite,
+    cooked: o.cooked || 0,
+    lastCooked: o.lastCooked || null,
+    added: o.added || Date.now(),
+    extId: o.extId || null          // TheMealDB id, so we never re-suggest a saved dish
+  };
+}
+const savedExtIds = () => new Set(recipes.map(r => r.extId).filter(Boolean));
+
+/* ─────────────── views ─────────────── */
+function show(view){
+  $$('.view').forEach(v => v.hidden = v.id !== 'view-' + view);
+  $$('#tabs button').forEach(b => b.setAttribute('aria-current', String(b.dataset.view === view)));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (view === 'picks') ensurePicks();
+  if (view === 'prefs') refreshStats();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.view); });
+document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) show(g.dataset.goto); });
+
+/* theme */
+function applyTheme(t){ document.documentElement.dataset.theme = t; write(LS.theme, t); }
+applyTheme(read(LS.theme, matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ═══════════════ COOKBOOK ═══════════════ */
+let filterTag = null, favOnly = false;
+
+function allTags(){
+  const m = new Map();
+  recipes.forEach(r => (r.tags || []).forEach(t => m.set(t, (m.get(t) || 0) + 1)));
+  return Array.from(m.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+function refreshBook(){
+  const q = norm($('#search').value);
+  let list = recipes.slice();
+
+  if (q) list = list.filter(r => norm([r.title, r.notes, r.cuisine, r.category, (r.tags||[]).join(' '),
+    (r.ingredients||[]).join(' ')].join(' ')).includes(q));
+  if (filterTag) list = list.filter(r => (r.tags || []).includes(filterTag));
+  if (favOnly) list = list.filter(r => r.favorite);
+
+  const by = $('#sortBy').value;
+  const cmp = {
+    added:  (a,b) => b.added - a.added,
+    alpha:  (a,b) => a.title.localeCompare(b.title),
+    rating: (a,b) => (b.rating - a.rating) || (b.added - a.added),
+    cooked: (a,b) => (b.cooked - a.cooked) || (b.added - a.added),
+    recent: (a,b) => (b.lastCooked || 0) - (a.lastCooked || 0)
+  }[by];
+  list.sort(cmp);
+
+  $('#bookCount').textContent = recipes.length
+    ? `${recipes.length} recipe${recipes.length === 1 ? '' : 's'} saved · showing ${list.length}`
+    : 'No recipes saved yet — import a link or add one by hand.';
+
+  // tag filter chips
+  const tf = $('#tagFilter');
+  const tags = allTags();
+  tf.innerHTML = tags.length
+    ? tags.map(([t, n]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${t === filterTag}">${esc(t)} <span class="muted">${n}</span></button>`).join('')
+    : '<span class="tiny muted">Tags you add to recipes show up here as filters.</span>';
+
+  const grid = $('#bookGrid');
+  if (!list.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      <div class="big">🥣</div>
+      <p>${recipes.length ? 'Nothing matches that filter.' : 'Your cookbook is empty.'}</p>
+      <button class="btn primary" data-goto="${recipes.length ? 'book' : 'add'}" style="margin-top:6px">
+        ${recipes.length ? 'Clear filters' : 'Add your first recipe'}</button></div>`;
+    if (recipes.length) grid.querySelector('.btn').onclick = () => {
+      $('#search').value = ''; filterTag = null; favOnly = false;
+      $('#favOnly').setAttribute('aria-pressed','false'); refreshBook();
+    };
+    return;
+  }
+  grid.innerHTML = list.map(r => cardHTML(r, false)).join('');
+}
+function cardHTML(r, isPick){
+  const img = r.image
+    ? `<img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;>🍽️</div>'">`
+    : `<div class="ph">🍽️</div>`;
+  const stars = r.rating ? `<span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>` : '';
+  const bits = [r.time, r.serves ? `serves ${r.serves}` : '', r.cuisine || r.category].filter(Boolean);
+  const host = r.source ? hostOf(r.source) : '';
+  return `<article class="card" data-id="${esc(r.id)}">
+    <div class="thumb" data-act="open">${img}
+      ${isPick ? `<span class="badge">${esc(r.cuisine || r.category || 'idea')}</span>`
+               : (r.favorite ? '<span class="badge right">★</span>' : '')}
+    </div>
+    <div class="card-body">
+      <div class="card-title" data-act="open">${esc(r.title)}</div>
+      <div class="meta">${bits.map(b => `<span>${esc(b)}</span>`).join('<span>·</span>')}${stars}
+        ${r.cooked ? `<span>· cooked ${r.cooked}×</span>` : ''}</div>
+      ${host ? `<div class="tiny muted">🔗 ${esc(host)}</div>` : ''}
+      <div class="card-actions">
+        ${isPick
+          ? `<button class="btn sm primary" data-act="save">＋ Save</button>
+             <button class="btn sm" data-act="open">Details</button>
+             <button class="btn sm ghost" data-act="skip" title="Not for us — never suggest again">✕</button>`
+          : `<button class="btn sm" data-act="open">Open</button>
+             ${r.source ? `<a class="btn sm" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Web ↗</a>` : ''}
+             <button class="btn sm ghost" data-act="fav" title="Favorite">${r.favorite ? '★' : '☆'}</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+$('#search').addEventListener('input', refreshBook);
+$('#sortBy').addEventListener('change', refreshBook);
+$('#favOnly').addEventListener('click', e => {
+  favOnly = !favOnly; e.currentTarget.setAttribute('aria-pressed', String(favOnly)); refreshBook();
+});
+$('#tagFilter').addEventListener('click', e => {
+  const c = e.target.closest('[data-tag]'); if (!c) return;
+  filterTag = filterTag === c.dataset.tag ? null : c.dataset.tag; refreshBook();
+});
+$('#bookGrid').addEventListener('click', e => {
+  const card = e.target.closest('.card'); const act = e.target.closest('[data-act]'); if (!card || !act) return;
+  const r = recipes.find(x => x.id === card.dataset.id); if (!r) return;
+  if (act.dataset.act === 'open') openRecipe(r);
+  if (act.dataset.act === 'fav'){ r.favorite = !r.favorite; saveRecipes(); }
+});
+
+/* ═══════════════ RECIPE DIALOG ═══════════════ */
+const dlg = $('#recipeDlg');
+$('#dClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+function openRecipe(r, opts = {}){
+  const isPick = !!opts.pick;
+  $('#dTitle').textContent = r.title;
+  const meta = [r.time, r.serves ? `Serves ${r.serves}` : '', r.cuisine, r.category].filter(Boolean).join(' · ');
+
+  $('#dBody').innerHTML = `
+    ${r.image ? `<img class="hero" src="${esc(r.image)}" alt="" onerror="this.remove()">` : ''}
+    ${meta ? `<p class="muted small" style="margin-top:-6px">${esc(meta)}</p>` : ''}
+    ${r.source ? `<p style="margin:6px 0 14px"><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">
+        Open original on ${esc(hostOf(r.source) || 'the web')} ↗</a></p>` : ''}
+    ${!isPick ? `<div class="row no-print" style="margin-bottom:14px">
+        <span class="small muted">Rate:</span>
+        <span id="rateRow">${[1,2,3,4,5].map(n =>
+          `<button class="chip" data-rate="${n}" style="padding:2px 7px">${n <= r.rating ? '★' : '☆'}</button>`).join('')}</span>
+        <button class="btn sm" id="cookedBtn">🍳 Cooked it${r.cooked ? ` (${r.cooked})` : ''}</button>
+        ${r.lastCooked ? `<span class="tiny muted">last: ${fmtDate(r.lastCooked)}</span>` : ''}
+      </div>` : ''}
+    ${(r.tags || []).length ? `<div class="chips" style="margin-bottom:14px">${
+        r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
+    <div class="cols">
+      <div>
+        <h3>Ingredients</h3>
+        ${(r.ingredients || []).length
+          ? `<ul class="ing">${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`
+          : `<p class="muted small">Not captured — use the source link.</p>`}
+      </div>
+      <div>
+        <h3>Steps</h3>
+        ${(r.steps || []).length
+          ? `<ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`
+          : `<p class="muted small">Not captured — use the source link.</p>`}
+      </div>
+    </div>
+    ${!isPick ? `<hr><label for="dNotes">Family notes</label>
+      <textarea id="dNotes" style="min-height:80px" placeholder="What worked, what to change next time…">${esc(r.notes)}</textarea>` : ''}
+  `;
+
+  $('#dFoot').innerHTML = isPick
+    ? `<button class="btn primary" id="fSave">＋ Save to cookbook</button>
+       ${r.source ? `<a class="btn" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Open recipe ↗</a>` : ''}
+       <button class="btn ghost" id="fSkip">Not for us</button>
+       <button class="btn ghost" style="margin-left:auto" id="fClose">Close</button>`
+    : `<button class="btn" id="fFav">${r.favorite ? '★ Favorited' : '☆ Favorite'}</button>
+       <button class="btn" id="fEdit">✎ Edit</button>
+       <button class="btn no-print" id="fPrint">🖨 Print</button>
+       <button class="btn danger" id="fDel">🗑 Delete</button>
+       <button class="btn primary" style="margin-left:auto" id="fClose">Done</button>`;
+
+  const close = () => dlg.close();
+  $('#fClose').onclick = () => {
+    if (!isPick){ const n = $('#dNotes'); if (n && n.value !== r.notes){ r.notes = n.value; saveRecipes(); } }
+    close();
+  };
+
+  if (isPick){
+    $('#fSave').onclick = () => { savePick(r); close(); };
+    $('#fSkip').onclick = () => { skipPick(r); close(); };
+  } else {
+    $('#rateRow').onclick = e => {
+      const b = e.target.closest('[data-rate]'); if (!b) return;
+      const n = +b.dataset.rate;
+      r.rating = r.rating === n ? 0 : n; saveRecipes(); openRecipe(r);
+    };
+    $('#cookedBtn').onclick = () => { r.cooked++; r.lastCooked = Date.now(); saveRecipes(); openRecipe(r); toast('Nice — logged it.'); };
+    $('#fFav').onclick  = () => { r.favorite = !r.favorite; saveRecipes(); openRecipe(r); };
+    $('#fEdit').onclick = () => { close(); editRecipe(r); };
+    $('#fPrint').onclick = () => window.print();
+    $('#fDel').onclick  = () => {
+      if (!confirm(`Delete “${r.title}” from the cookbook? This can't be undone.`)) return;
+      recipes = recipes.filter(x => x.id !== r.id); saveRecipes(); close(); toast('Deleted.');
+    };
+  }
+  if (!dlg.open) dlg.showModal();
+  $('.dlg-body').scrollTop = 0;
+}
+
+function editRecipe(r){
+  show('add');
+  $('#mTitle').value = r.title; $('#mSource').value = r.source; $('#mImage').value = r.image;
+  $('#mTime').value = r.time; $('#mServes').value = r.serves; $('#mTags').value = (r.tags || []).join(', ');
+  $('#mIng').value = (r.ingredients || []).join('\n'); $('#mSteps').value = (r.steps || []).join('\n\n');
+  $('#mNotes').value = r.notes;
+  $('#manualForm').dataset.editing = r.id;
+  $('#manualForm').querySelector('button[type=submit]').textContent = 'Update recipe';
+  $('#mTitle').scrollIntoView({behavior:'smooth', block:'center'});
+  toast('Editing — save to update.');
+}
+
+/* ═══════════════ ADD / MANUAL ═══════════════ */
+$('#manualForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const lines = v => v.split('\n').map(s => s.trim()).filter(Boolean);
+  const steps = $('#mSteps').value.split(/\n\s*\n|\n/).map(s => s.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
+  const data = {
+    title: $('#mTitle').value.trim(),
+    source: $('#mSource').value.trim(),
+    image: $('#mImage').value.trim(),
+    time: $('#mTime').value.trim(),
+    serves: $('#mServes').value.trim(),
+    tags: $('#mTags').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
+    ingredients: lines($('#mIng').value),
+    steps,
+    notes: $('#mNotes').value.trim()
+  };
+  const editing = f.dataset.editing;
+  if (editing){
+    const r = recipes.find(x => x.id === editing);
+    Object.assign(r, data);
+    delete f.dataset.editing;
+    f.querySelector('button[type=submit]').textContent = 'Save to cookbook';
+    saveRecipes(); toast('Recipe updated.');
+  } else {
+    recipes.unshift(makeRecipe(data)); saveRecipes(); toast('Saved to your cookbook.');
+  }
+  f.reset(); show('book');
+});
+
+/* ═══════════════ IMPORT ═══════════════ */
+function status(el, html, kind){ $(el).innerHTML = html ? `<div class="note ${kind || ''}">${html}</div>` : ''; }
+
+/* The "Grab Recipe" bookmarklet. It runs on the recipe page itself, so there is no cross-origin
+   problem to work around — the thing that makes fetching from a local file so unreliable.
+   Extraction order mirrors the parsers below: cooked.wiki DOM → JSON-LD → visible lists. */
+const BOOKMARKLET = "(function(){var d=document," +
+ "T=function(e){return (e.textContent||'').replace(/\\s+/g,' ').trim()}," +
+ "A=function(s){return Array.prototype.slice.call(d.querySelectorAll(s))}," +
+ "M=function(p){var m=d.querySelector('meta[property=\"'+p+'\"]');return m?m.content:''}," +
+ "S=function(v){return v?(v.push?S(v[0]):(typeof v==='object'?(v.url||v.name||v.text||''):v)):''}," +
+ "o={__familyCookbook:1,source:location.href,title:'',image:'',time:'',serves:'',tags:[],ingredients:[],steps:[]};" +
+ "var F=function(v){if(!v)return [];if(typeof v==='string')return v.split(/\\r?\\n+/).map(function(s){" +
+   "return s.replace(/<[^>]+>/g,'').replace(/\\s+/g,' ').trim()}).filter(function(s){return s.length>3});" +
+   "if(v.push){var r=[];for(var i=0;i<v.length;i++)r=r.concat(F(v[i]));return r}" +
+   "if(v['@type']==='HowToSection'&&v.itemListElement)return F(v.itemListElement);return F(v.text||v.name||'')};" +
+ "var C=function(e){var c=e.cloneNode(true);Array.prototype.slice.call(" +
+     "c.querySelectorAll('.summary,.narrative-ingredients')).forEach(function(x){x.parentNode.removeChild(x)});return T(c)};" +
+ "var ci=A('ul.ingredients li.ingredient, ul.ingredients li').map(T).filter(Boolean)," +
+     "cs=A('ol.steps > li').map(C).filter(Boolean);" +
+ "if(ci.length||cs.length){o.ingredients=ci;o.steps=cs;o.tags=['cooked.wiki'];" +
+   "o.title=M('og:title')||d.title.replace(/^Cooked\\s*-\\s*/,'').replace(/\\s*-\\s*New Recipe$/,'');" +
+   "o.image=M('og:image');var ex=A('a[href^=\"http\"]').map(function(a){return a.href})" +
+     ".filter(function(h){return h.indexOf('cooked.wiki')<0});if(ex.length)o.source=ex[0];}" +
+ "else{var N=[];A('script[type=\"application/ld+json\"]').forEach(function(s){try{var j=JSON.parse(s.textContent);" +
+     "(j.push?j:[j]).forEach(function(n){N.push(n);if(n['@graph'])n['@graph'].forEach(function(g){N.push(g)})})}catch(e){}});" +
+   "var r=null;N.forEach(function(n){if(!r&&n&&n['@type']&&JSON.stringify(n['@type']).indexOf('Recipe')>-1)r=n});" +
+   "if(r){o.title=S(r.name);o.image=S(r.image);o.serves=String(S(r.recipeYield)||'');" +
+     "o.tags=[S(r.recipeCuisine),S(r.recipeCategory)].filter(Boolean);" +
+     "var D=function(x){var m=/^P(?:([\\d.]+)D)?(?:T(?:([\\d.]+)H)?(?:([\\d.]+)M)?)?/.exec(x||'');" +
+       "if(!m)return 0;return (+m[1]||0)*1440+(+m[2]||0)*60+(+m[3]||0)};" +
+     "var mn=D(r.totalTime)||D(r.cookTime)||D(r.prepTime);" +
+     "if(mn)o.time=(mn>=60?Math.floor(mn/60)+' hr ':'')+(mn%60?mn%60+' min':'');" +
+     "o.ingredients=(r.recipeIngredient||r.ingredients||[]).map(function(i){return String(i).replace(/\\s+/g,' ').trim()});" +
+     "o.steps=F(r.recipeInstructions);}" +
+   "else{o.title=M('og:title')||T(d.querySelector('h1')||{})||d.title;o.image=M('og:image');" +
+     "var li=A('li').map(T).filter(Boolean);" +
+     "o.ingredients=li.filter(function(t){return t.length<140&&/^[\\d\\u00bc-\\u00be\\u2150-\\u215e]|\\b(cup|tbsp|tsp|tablespoon|teaspoon|gram|oz|ounce|pound|lb|ml|clove|pinch|can|slice|package)\\b/i.test(t)});" +
+     "o.steps=li.filter(function(t){return t.length>=90});}}" +
+ "var b=d.createElement('textarea');b.innerHTML=o.title;o.title=b.value||o.title;" +
+ "if(!o.ingredients.length&&!o.steps.length){alert('Grab Recipe: no recipe found on this page.');return}" +
+ "var s=JSON.stringify(o),ok=function(){alert('Copied: '+o.title+'\\n'+o.ingredients.length+' ingredients, '" +
+   "+o.steps.length+' steps.\\n\\nNow paste it into Family Cookbook.')};" +
+ "var manual=function(){var w=d.createElement('div');w.setAttribute('style','position:fixed;inset:0;z-index:2147483647;" +
+   "background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center');" +
+   "w.innerHTML='<div style=\"background:#fff;color:#000;padding:16px;border-radius:12px;max-width:560px;width:90%;" +
+   "font:14px sans-serif\"><b>Copy this, then paste it into Family Cookbook:</b>" +
+   "<textarea id=fcOut style=\"width:100%;height:180px;margin:10px 0\"></textarea>" +
+   "<button id=fcX style=\"padding:8px 14px\">Close</button></div>';" +
+   "d.body.appendChild(w);var ta=w.querySelector('#fcOut');ta.value=s;ta.select();" +
+   "try{d.execCommand('copy')}catch(e){}w.querySelector('#fcX').onclick=function(){w.remove()}};" +
+ "if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,manual)}else{manual()}" +
+ "})()";
+
+$('#bmk').href = 'javascript:' + BOOKMARKLET;
+$('#bmk').addEventListener('click', e => {
+  e.preventDefault();
+  toast('Drag this button up to your bookmarks bar — then click it on a recipe page.');
+});
+
+/* What the bookmarklet hands back. */
+function fromPayload(text){
+  const t = String(text || '').trim();
+  if (t[0] !== '{') return null;
+  try {
+    const o = JSON.parse(t);
+    if (!o || !o.__familyCookbook) return null;
+    return {
+      title: o.title || 'Imported recipe', image: o.image || '', source: o.source || '',
+      time: o.time || '', serves: String(o.serves || '').replace(/servings?/i,'').trim(),
+      cuisine: o.cuisine || '', category: o.category || '',
+      tags: (o.tags || []).map(s => String(s).trim().toLowerCase()).filter(Boolean).slice(0, 6),
+      ingredients: (o.ingredients || []).map(decode).filter(Boolean),
+      steps: (o.steps || []).map(decode).filter(Boolean)
+    };
+  } catch { return null; }
+}
+
+/* Fetch a page's HTML. Local files can't read cross-origin, so fall back to public read proxies. */
+async function fetchPage(url){
+  const relay = (prefs.relay || '').trim().replace(/\/+$/,'');
+  const routes = [
+    ...(relay ? [{label:'your relay', url: relay + '/?url=' + encodeURIComponent(url), kind:'html', ms:30000}] : []),
+    {label:'direct', url, kind:'html', ms:12000},
+    {label:'allorigins', url:'https://api.allorigins.win/raw?url=' + encodeURIComponent(url), kind:'html', ms:30000},
+    {label:'codetabs', url:'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url), kind:'html', ms:30000},
+    {label:'corsproxy', url:'https://corsproxy.io/?url=' + encodeURIComponent(url), kind:'html', ms:20000}
+  ];
+  const errors = [];
+  for (const r of routes){
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), r.ms);
+      const res = await fetch(r.url, {signal: ctl.signal, redirect:'follow'});
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.text();
+      if (body && body.length > 200) return {body, kind: r.kind, via: r.label};
+      throw new Error('empty response');
+    } catch(err){ errors.push(`${r.label}: ${err.message}`); }
+  }
+  throw new Error(errors.join(' · '));
+}
+
+const entBox = document.createElement('textarea');
+function decode(s){
+  s = String(s ?? '');
+  if (!/&[#a-z0-9]+;/i.test(s)) return s.replace(/\s+/g,' ').trim();
+  entBox.innerHTML = s;
+  return (entBox.value || s).replace(/\s+/g,' ').trim();
+}
+const isoDur = s => {
+  const m = /^P(?:([\d.]+)D)?(?:T(?:([\d.]+)H)?(?:([\d.]+)M)?)?/.exec(s || '');
+  if (!m) return '';
+  const mins = (+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0);
+  if (!mins) return '';
+  const h = Math.floor(mins / 60), mm = mins % 60;
+  return (h ? h + ' hr ' : '') + (mm ? mm + ' min' : '').trim() || mins + ' min';
+};
+const firstStr = v => Array.isArray(v) ? firstStr(v[0]) : (v && typeof v === 'object' ? (v.url || v.name || v.text || '') : (v || ''));
+
+function flattenSteps(v){
+  if (!v) return [];
+  if (typeof v === 'string'){
+    return v.split(/\r?\n+|(?<=[.!?])\s{2,}/).map(s => s.replace(/<[^>]+>/g,'').trim()).filter(s => s.length > 3);
+  }
+  if (Array.isArray(v)) return v.flatMap(flattenSteps);
+  if (typeof v === 'object'){
+    if (v['@type'] === 'HowToSection' && v.itemListElement) return flattenSteps(v.itemListElement);
+    return flattenSteps(v.text || v.name || '');
+  }
+  return [];
+}
+
+function fromJsonLd(doc, url){
+  const nodes = [];
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
+    try {
+      const j = JSON.parse(s.textContent.trim());
+      (Array.isArray(j) ? j : [j]).forEach(n => { nodes.push(n); if (n['@graph']) nodes.push(...n['@graph']); });
+    } catch {}
+  });
+  const isRecipe = n => n && (Array.isArray(n['@type']) ? n['@type'].includes('Recipe') : n['@type'] === 'Recipe');
+  const r = nodes.find(isRecipe);
+  if (!r) return null;
+  const time = isoDur(r.totalTime) || isoDur(r.cookTime) || isoDur(r.prepTime);
+  const kw = typeof r.keywords === 'string' ? r.keywords.split(',') : (Array.isArray(r.keywords) ? r.keywords : []);
+  return {
+    title: decode(firstStr(r.name)) || decode(doc.title) || 'Imported recipe',
+    image: firstStr(r.image),
+    source: url,
+    time,
+    serves: decode(String(firstStr(r.recipeYield) || '')).replace(/servings?/i,'').trim(),
+    cuisine: decode(firstStr(r.recipeCuisine)),
+    category: decode(firstStr(r.recipeCategory)),
+    tags: [firstStr(r.recipeCuisine), firstStr(r.recipeCategory), ...kw]
+            .map(t => decode(t).toLowerCase()).filter(Boolean).slice(0, 6),
+    ingredients: (r.recipeIngredient || r.ingredients || []).map(decode).filter(Boolean),
+    steps: flattenSteps(r.recipeInstructions).map(decode).filter(Boolean)
+  };
+}
+
+/* cooked.wiki saved pages (/saved/…, /user/…) are server-rendered with a stable structure. */
+function fromCookedWiki(doc, url){
+  const txt = el => decode(el.textContent);
+  // Each step repeats itself in a .summary span; drop it or every step reads twice.
+  const stepTxt = el => { const c = el.cloneNode(true);
+    c.querySelectorAll('.summary, .narrative-ingredients').forEach(x => x.remove()); return decode(c.textContent); };
+  const ingredients = Array.from(doc.querySelectorAll('ul.ingredients li.ingredient, ul.ingredients li')).map(txt).filter(Boolean);
+  const steps = Array.from(doc.querySelectorAll('ol.steps > li')).map(stepTxt).filter(Boolean);
+  if (!ingredients.length && !steps.length) return null;
+  const meta = p => { const m = doc.querySelector(`meta[property="${p}"]`); return m ? decode(m.content) : ''; };
+  const orig = Array.from(doc.querySelectorAll('a[href^="http"]'))
+    .map(a => a.getAttribute('href')).find(h => h && !/cooked\.wiki/i.test(h));
+  return {
+    title: meta('og:title') || decode(doc.title).replace(/^Cooked\s*-\s*/i,'') || 'Imported recipe',
+    image: meta('og:image'), source: orig || url, cookedUrl: url,
+    time: '', serves: '', tags: ['cooked.wiki'],
+    ingredients: [...new Set(ingredients)], steps
+  };
+}
+const isCooked = u => /(^|\/\/)([a-z0-9-]+\.)?cooked\.wiki\//i.test(u);
+const isCookedShell = html => /Generating recipe|Cooked - Loading/i.test(html);
+
+/* cooked.wiki and other pages without JSON-LD: read headings + lists. */
+function fromDom(doc, url){
+  const txt = el => decode(el.textContent || '');
+  const title = txt(doc.querySelector('h1') || doc.querySelector('title') || {textContent:''}) || 'Imported recipe';
+  let ingredients = [], steps = [];
+
+  const heads = Array.from(doc.querySelectorAll('h1,h2,h3,h4,[class*="ingredient" i],[class*="instruction" i],[class*="direction" i],[class*="step" i]'));
+  for (const h of heads){
+    const label = norm(txt(h) + ' ' + (h.className || ''));
+    const wantIng = /ingredient/.test(label);
+    const wantStep = /instruction|direction|method|step|preparation/.test(label);
+    if (!wantIng && !wantStep) continue;
+    let scope = h, items = [];
+    for (let i = 0; i < 4 && scope; i++){
+      items = Array.from(scope.querySelectorAll('li')).map(txt).filter(Boolean);
+      if (items.length >= 2) break;
+      let sib = scope.nextElementSibling, guard = 0;
+      while (sib && guard++ < 5){
+        const li = Array.from(sib.querySelectorAll('li')).map(txt).filter(Boolean);
+        if (li.length >= 2){ items = li; break; }
+        sib = sib.nextElementSibling;
+      }
+      if (items.length >= 2) break;
+      scope = scope.parentElement;
+    }
+    if (wantIng && items.length > ingredients.length) ingredients = items;
+    if (wantStep && items.length > steps.length) steps = items;
+  }
+  if (!ingredients.length){
+    const all = Array.from(doc.querySelectorAll('li')).map(txt).filter(Boolean);
+    ingredients = all.filter(t => t.length < 140 && /\d|\b(cup|tbsp|tsp|tablespoon|teaspoon|gram|g\b|oz|pound|lb|ml|clove|pinch|can|slice)\b/i.test(t));
+  }
+  if (!ingredients.length && !steps.length) return null;
+  const og = doc.querySelector('meta[property="og:image"]');
+  return {title, image: og ? og.content : '', source: url, time:'', serves:'', tags:[],
+          ingredients: ingredients.slice(0, 60), steps: steps.slice(0, 40)};
+}
+
+/* Plain text / markdown (r.jina.ai reader output, or a page the user copied). */
+function fromText(text, url){
+  const lines = text.split(/\r?\n/).map(l => l.replace(/^[\s>*#-]*\**\s*/,'').replace(/\*\*/g,'').trim());
+  let title = '';
+  const tm = /^Title:\s*(.+)$/mi.exec(text);
+  if (tm) title = tm[1].trim();
+  if (!title) title = lines.find(l => l.length > 3 && l.length < 90) || 'Imported recipe';
+
+  const ingredients = [], steps = [];
+  let mode = null;
+  for (const raw of lines){
+    const l = raw.trim();
+    if (!l) continue;
+    const low = norm(l);
+    if (/^ingredients?\b/.test(low) && l.length < 40){ mode = 'ing'; continue; }
+    if (/^(instructions?|directions?|method|steps|preparation)\b/.test(low) && l.length < 40){ mode = 'step'; continue; }
+    if (/^(notes?|nutrition|reviews?|comments?|related|you may also|equipment)\b/.test(low) && l.length < 40){ mode = null; continue; }
+    if (mode === 'ing' && l.length < 160) ingredients.push(l);
+    else if (mode === 'step' && l.length > 12) steps.push(l.replace(/^\s*(step\s*)?\d+[.):]?\s*/i, ''));
+  }
+
+  // Pages like cooked.wiki render no "Ingredients" heading at all. Fall back to shape:
+  // short quantity-led lines are ingredients, long prose lines are steps.
+  if (!ingredients.length && !steps.length){
+    const junk = /^(home|pricing|community|my recipes|save|retry|breakdown|full width|nutrition|sort|units|qr code|pdf|login|sign up|print|share|jump to|advertisement|cookie)/i;
+    const qty = /^[\d¼-¾⅐-⅞]|^(a|an|one|two|three|half)\s|\b(cups?|tbsps?|tsps?|tablespoons?|teaspoons?|grams?|g|kg|oz|ounces?|pounds?|lbs?|ml|l|cloves?|pinch|cans?|slices?|packages?|pkg|sprigs?|bunch)\b/i;
+    for (const raw of lines){
+      const l = raw.trim();
+      if (!l || junk.test(l) || l.length > 400) continue;
+      if (l.length < 110 && qty.test(l)) ingredients.push(l);
+      else if (l.length >= 60) steps.push(l.replace(/^\s*(step\s*)?\d+[.):]?\s*/i, ''));
+    }
+  }
+  if (!ingredients.length && !steps.length) return null;
+  return {title, image:'', source: url, time:'', serves:'', tags:[],
+          ingredients: ingredients.slice(0, 60), steps: steps.slice(0, 40)};
+}
+
+function parseAny(body, kind, url){
+  const payload = fromPayload(body);
+  if (payload) return payload;
+  if (kind === 'html' && /<\/?[a-z][\s\S]*>/i.test(body)){
+    const doc = new DOMParser().parseFromString(body, 'text/html');
+    return fromCookedWiki(doc, url) || fromJsonLd(doc, url) || fromDom(doc, url)
+        || fromText(doc.body ? doc.body.innerText || doc.body.textContent : body, url);
+  }
+  return fromText(body, url);
+}
+
+$('#fetchBtn').addEventListener('click', async () => {
+  const raw = $('#importUrl').value.trim();
+  if (!raw) return toast('Paste a link first.');
+  const url = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+
+  const btn = $('#fetchBtn'); btn.disabled = true;
+  status('#fetchStatus', `<span class="spinner"></span> Reading ${esc(hostOf(url))}…`, '');
+
+  let found = null, log = [], shell = false;
+  try {
+    const {body, kind, via} = await fetchPage(url);
+    if (isCooked(url) && isCookedShell(body)) shell = true;
+    const parsed = parseAny(body, kind, url);
+    if (parsed && (parsed.ingredients.length || parsed.steps.length)){ found = parsed; log.push('via ' + via); }
+    else log.push('page loaded but no recipe markup found');
+  } catch(err){ log.push(err.message); }
+  btn.disabled = false;
+
+  if (found){
+    status('#fetchStatus', `Found <b>${esc(found.title)}</b> — ${found.ingredients.length} ingredients,
+      ${found.steps.length} steps (${esc(log.join(', '))}). Loaded into the form below — review and save.`, 'ok');
+    fillManual(found);
+    return;
+  }
+
+  // Expected outcome for most sites: the browser won't let a local file read them. Point at what works.
+  $('#mSource').value = url;
+  status('#fetchStatus',
+    `Couldn't read that page — your browser blocks a local file from fetching it, and the public relays
+     didn't come through either.<br><span class="tiny">${esc(log.join(' · '))}</span><br><br>
+     <b>Use 🥄 Grab Recipe instead</b> — open
+     <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">the recipe page ↗</a>${
+       shell ? ' (wait for cooked.wiki to finish generating)' : ''}, click the bookmarklet, and paste it up above.
+     That path doesn't depend on any of this.`, 'err');
+});
+
+function importPaste(quiet){
+  const src = $('#pasteSrc').value.trim();
+  if (!src){ if (!quiet) toast('Paste the recipe first.'); return; }
+  const parsed = parseAny(src, /<\/?[a-z][\s\S]*>/i.test(src) ? 'html' : 'text', $('#pasteUrl').value.trim());
+  if (!parsed){
+    if (!quiet) status('#pasteStatus', `Couldn't find ingredients or steps in that. If you used
+      <b>🥄 Grab Recipe</b>, paste the whole thing it copied. Otherwise fill the form in below by hand.`, 'err');
+    return;
+  }
+  if (!parsed.source && $('#pasteUrl').value.trim()) parsed.source = $('#pasteUrl').value.trim();
+  status('#pasteStatus', `Got <b>${esc(parsed.title)}</b> — ${parsed.ingredients.length} ingredients,
+    ${parsed.steps.length} steps. Loaded into the form below; review and save.`, 'ok');
+  fillManual(parsed);
+}
+$('#parsePasteBtn').addEventListener('click', () => importPaste(false));
+$('#pasteSrc').addEventListener('paste', () => setTimeout(() => importPaste(true), 30));
+
+function fillManual(r){
+  $('#mTitle').value = r.title || ''; $('#mSource').value = r.source || ''; $('#mImage').value = r.image || '';
+  $('#mTime').value = r.time || ''; $('#mServes').value = r.serves || '';
+  $('#mTags').value = (r.tags || []).join(', ');
+  $('#mIng').value = (r.ingredients || []).join('\n');
+  $('#mSteps').value = (r.steps || []).join('\n\n');
+  $('#mTitle').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ═══════════════ PREFERENCES UI ═══════════════ */
+function chipRow(el, options, selected, onToggle){
+  el.innerHTML = options.map(o =>
+    `<button class="chip" data-v="${esc(o)}" aria-pressed="${selected.includes(o)}">${esc(o)}</button>`).join('');
+  el.onclick = e => { const c = e.target.closest('[data-v]'); if (!c) return; onToggle(c.dataset.v); };
+}
+function tagEditor(listEl, arr, onChange){
+  listEl.innerHTML = arr.length
+    ? arr.map((v, i) => `<span class="x">${esc(v)}<button data-i="${i}" title="Remove">×</button></span>`).join('')
+    : '<span class="tiny muted">None yet.</span>';
+  listEl.onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; arr.splice(+b.dataset.i, 1); onChange(); };
+}
+function renderPrefs(){
+  chipRow($('#cuisineChips'), CUISINES, prefs.cuisines, v => {
+    const i = prefs.cuisines.indexOf(v); i < 0 ? prefs.cuisines.push(v) : prefs.cuisines.splice(i, 1); renderPrefs();
+  });
+  chipRow($('#categoryChips'), CATEGORIES, prefs.categories, v => {
+    const i = prefs.categories.indexOf(v); i < 0 ? prefs.categories.push(v) : prefs.categories.splice(i, 1); renderPrefs();
+  });
+  $('#dietGrid').innerHTML = DIET_RULES.map(d =>
+    `<label class="check"><input type="checkbox" data-d="${d.key}" ${prefs.diet[d.key] ? 'checked' : ''}>${esc(d.label)}</label>`).join('');
+  $('#dietGrid').onchange = e => { if (e.target.dataset.d) prefs.diet[e.target.dataset.d] = e.target.checked; };
+
+  tagEditor($('#memberList'), prefs.members, renderPrefs);
+  tagEditor($('#avoidList'), prefs.avoid, renderPrefs);
+  tagEditor($('#loveList'),  prefs.love,  renderPrefs);
+
+  $('#adventure').value = prefs.adventure;
+  $('#advLabel').textContent = prefs.adventure <= 20 ? 'familiar' : prefs.adventure <= 50 ? 'balanced'
+                             : prefs.adventure <= 80 ? 'exploring' : 'wide open';
+  $('#weeklyCount').value = prefs.weeklyCount;
+  $('#repeatWeeks').value = String(prefs.repeatWeeks);
+  $('#relayUrl').value = prefs.relay || '';
+}
+const addTo = (arr, input) => {
+  const v = input.value.trim(); if (!v) return;
+  v.split(',').map(s => s.trim()).filter(Boolean).forEach(s => { if (!arr.includes(s)) arr.push(s); });
+  input.value = ''; renderPrefs();
+};
+$('#addMember').onclick = () => addTo(prefs.members, $('#memberInput'));
+$('#addAvoid').onclick  = () => addTo(prefs.avoid,  $('#avoidInput'));
+$('#addLove').onclick   = () => addTo(prefs.love,   $('#loveInput'));
+[['memberInput','addMember'],['avoidInput','addAvoid'],['loveInput','addLove']].forEach(([input, btn]) =>
+  $('#' + input).addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); $('#' + btn).click(); }
+  }));
+$('#adventure').addEventListener('input', e => { prefs.adventure = +e.target.value; renderPrefs(); });
+
+function commitPrefs(){
+  prefs.weeklyCount = Math.min(20, Math.max(3, +$('#weeklyCount').value || 10));
+  prefs.repeatWeeks = +$('#repeatWeeks').value;
+  prefs.relay = $('#relayUrl').value.trim().replace(/\/+$/,'');
+  savePrefs(); renderPrefs();
+}
+
+/* Prove the relay works before trusting it with an import. */
+$('#testRelay').addEventListener('click', async () => {
+  const relay = $('#relayUrl').value.trim().replace(/\/+$/,'');
+  if (!relay) return status('#relayStatus', 'Paste your Worker address first.', 'err');
+  if (!/^https?:\/\//i.test(relay)) return status('#relayStatus', 'That should start with https://', 'err');
+  status('#relayStatus', '<span class="spinner"></span> Asking your relay to fetch a test recipe…', '');
+  const probe = 'https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/';
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    const res = await fetch(relay + '/?url=' + encodeURIComponent(probe), {signal: ctl.signal});
+    clearTimeout(timer);
+    const body = await res.text();
+    if (!res.ok) throw new Error('relay answered HTTP ' + res.status + ' — ' + body.slice(0, 120));
+    const parsed = parseAny(body, 'html', probe);
+    if (!parsed || !parsed.ingredients.length) throw new Error('relay answered, but no recipe came back');
+    prefs.relay = relay; savePrefs();
+    status('#relayStatus', `Working — it read <b>${esc(parsed.title)}</b> (${parsed.ingredients.length} ingredients).
+      Saved, and <b>Fetch a link</b> will use it from now on.`, 'ok');
+  } catch(err){
+    status('#relayStatus', `No luck: ${esc(err.message)}<br>
+      <span class="tiny">Check the address ends in <code>.workers.dev</code>, and that you hit <b>Deploy</b>
+      after pasting the code.</span>`, 'err');
+  }
+});
+$('#savePrefs').onclick = () => { commitPrefs(); $('#prefsSaved').textContent = 'Saved ✓'; setTimeout(() => $('#prefsSaved').textContent = '', 2200); };
+$('#savePicks').onclick = () => { commitPrefs(); picks = null; write(LS.picks, null); show('picks'); buildPicks(true); };
+
+/* ═══════════════ WEEKLY PICKS ═══════════════ */
+const cache = new Map();
+async function api(path){
+  if (cache.has(path)) return cache.get(path);
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(API + path, {signal: ctl.signal});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    cache.set(path, j);
+    return j;
+  } finally { clearTimeout(timer); }
+}
+function mealToRecipe(m){
+  const ing = [];
+  for (let i = 1; i <= 20; i++){
+    const n = (m['strIngredient' + i] || '').trim(), q = (m['strMeasure' + i] || '').trim();
+    if (n) ing.push((q ? q + ' ' : '') + n);
+  }
+  const steps = (m.strInstructions || '').split(/\r?\n+/).map(s => s.replace(/^\s*(step\s*)?\d+[.):]?\s*/i,'').trim())
+    .filter(s => s.length > 4);
+  return makeRecipe({
+    title: m.strMeal, image: m.strMealThumb,
+    source: m.strSource || m.strYoutube || `https://www.themealdb.com/meal/${m.idMeal}`,
+    cuisine: m.strArea || '', category: m.strCategory || '',
+    tags: [m.strArea, m.strCategory, ...(m.strTags ? m.strTags.split(',') : [])]
+            .map(t => String(t || '').trim().toLowerCase()).filter(Boolean),
+    ingredients: ing, steps, extId: m.idMeal
+  });
+}
+function violatesDiet(r){
+  const hay = norm(r.ingredients.join(' | ') + ' | ' + r.title + ' | ' + r.category)
+    .replace(/\b(?:red |white |rice )?wine vinegar\b/g, 'vinegar');   // not actually booze
+  for (const rule of DIET_RULES){
+    if (prefs.diet[rule.key] && rule.rx.test(hay)) return true;
+  }
+  const avoid = prefs.avoid.filter(Boolean);
+  return avoid.length ? termRx(avoid.map(norm)).test(hay) : false;
+}
+/* "Fettuccine Alfredo" and "Fettucine alfredo" are the same dinner — collapse them. */
+const dishKey = t => norm(t).replace(/[^a-z0-9 ]/g,'').replace(/\b(the|a|an|with|and|of|style|easy|best|homemade)\b/g,'')
+  .replace(/([a-z])\1+/g,'$1').replace(/\s+/g,'');
+function scoreRecipe(r, rand){
+  let s = rand() * 2;                                          // tie-breaking jitter
+  if (prefs.cuisines.length) s += prefs.cuisines.includes(r.cuisine) ? 5 : -1.5;
+  if (prefs.categories.length) s += prefs.categories.includes(r.category) ? 4 : -1;
+  const hay = norm(r.ingredients.join(' ') + ' ' + r.title);
+  prefs.love.forEach(l => { if (l && hay.includes(norm(l))) s += 2.5; });
+  // adventurousness flattens the preference pull
+  return s * (1 - prefs.adventure / 140) + (prefs.adventure / 100) * rand() * 3;
+}
+
+async function buildPicks(force){
+  const wk = weekKey();
+  const grid = $('#picksGrid'), n = prefs.weeklyCount;
+  grid.innerHTML = Array.from({length: n}, () => '<div class="skel"></div>').join('');
+  status('#picksStatus', `<span class="spinner"></span> Finding ${n} ideas that fit your family…`, '');
+
+  const seedBase = wk + '|' + (force ? Date.now() : '') + '|' + JSON.stringify([prefs.cuisines, prefs.categories, prefs.diet, prefs.love, prefs.adventure]);
+  const rand = rng(hash(seedBase));
+
+  // Which ideas are off-limits: already saved, or suggested recently.
+  const cutoff = prefs.repeatWeeks >= 999 ? -Infinity : Date.now() - prefs.repeatWeeks * 7 * 864e5;
+  const blocked = new Set([...savedExtIds()]);
+  seen.forEach(s => { if (s.skipped || s.at > cutoff) blocked.add(s.id); });
+
+  try {
+    // 1. Build a candidate pool from liked cuisines/categories, plus random picks for variety.
+    const areas = prefs.cuisines.length ? prefs.cuisines : ['Italian','American','Mexican','Indian','Chinese','Greek','French','Japanese','Thai','British'];
+    const cats  = prefs.categories.length ? prefs.categories : [];
+    const wander = Math.max(1, Math.round(prefs.adventure / 25));
+    const extraAreas = shuffle(CUISINES.filter(c => !areas.includes(c)), rand).slice(0, wander);
+
+    // Dietary rules knock out most of a meat-heavy area, so widen the net when they're on.
+    const strict = Object.values(prefs.diet).some(Boolean) || prefs.avoid.length > 0;
+    const dietCats = prefs.diet.vegan ? ['Vegan','Vegetarian'] : prefs.diet.vegetarian ? ['Vegetarian','Vegan'] : [];
+
+    const queries = [
+      ...shuffle(areas, rand).slice(0, 7).map(a => ({q:'filter.php?a=' + encodeURIComponent(a), pref:true})),
+      ...shuffle(cats, rand).slice(0, 4).map(c => ({q:'filter.php?c=' + encodeURIComponent(c), pref:true})),
+      ...dietCats.map(c => ({q:'filter.php?c=' + encodeURIComponent(c), pref:true})),
+      ...extraAreas.map(a => ({q:'filter.php?a=' + encodeURIComponent(a), pref:false}))
+    ];
+    const results = await Promise.allSettled(queries.map(x => api(x.q)));
+
+    // Keep each query's results in its own bucket, then draw round-robin. Random sampling across a
+    // merged pool lets one big bucket (e.g. "Vegetarian") crowd out every cuisine the family picked.
+    const claimed = new Set();
+    const groups = results.map((r, i) => {
+      const ids = [];
+      if (r.status === 'fulfilled' && r.value && r.value.meals)
+        r.value.meals.forEach(m => {
+          if (blocked.has(m.idMeal) || claimed.has(m.idMeal)) return;
+          claimed.add(m.idMeal); ids.push(m.idMeal);
+        });
+      return {pref: queries[i].pref, ids: shuffle(ids, rand)};
+    }).filter(g => g.ids.length);
+    if (!claimed.size) throw new Error('no candidates');
+
+    const drawFrom = (buckets, want) => {
+      const out = [];
+      for (let round = 0; out.length < want; round++){
+        let moved = false;
+        for (const g of buckets){
+          if (round >= g.ids.length) continue;
+          out.push(g.ids[round]); moved = true;
+          if (out.length === want) break;
+        }
+        if (!moved) break;
+      }
+      return out;
+    };
+    const budget = strict ? 64 : 44;
+    const wanderSlots = Math.round(budget * (0.15 + prefs.adventure / 400));
+    const shortlist = [
+      ...drawFrom(groups.filter(g => g.pref), budget - wanderSlots),
+      ...drawFrom(groups.filter(g => !g.pref), wanderSlots)
+    ];
+
+    // 2. Pull full details, drop anything breaking a hard rule, then score what's left.
+    const details = await Promise.allSettled(shortlist.map(id => api('lookup.php?i=' + id)));
+    const known = new Set(recipes.map(r => dishKey(r.title)));
+    const cands = [];
+    details.forEach(d => {
+      if (d.status !== 'fulfilled' || !d.value || !d.value.meals) return;
+      const r = mealToRecipe(d.value.meals[0]);
+      if (violatesDiet(r) || known.has(dishKey(r.title))) return;
+      cands.push(r);
+    });
+    if (!cands.length) throw new Error('everything filtered out');
+
+    cands.forEach(r => r._score = scoreRecipe(r, rand));
+    cands.sort((a, b) => b._score - a._score);
+
+    // 3. Fill the batch, capping any one cuisine so a week isn't ten plates of the same thing.
+    const cap = Math.max(2, Math.ceil(n / 3));
+    const taken = new Set(), byCuisine = new Map(), chosen = [];
+    const add = r => { taken.add(dishKey(r.title)); byCuisine.set(r.cuisine, (byCuisine.get(r.cuisine) || 0) + 1);
+                       delete r._score; chosen.push(r); };
+    for (const r of cands){
+      if (chosen.length === n) break;
+      if (taken.has(dishKey(r.title))) continue;              // no near-duplicate dishes
+      if ((byCuisine.get(r.cuisine) || 0) >= cap) continue;
+      add(r);
+    }
+    for (const r of cands){                                    // second pass: fill remaining slots
+      if (chosen.length === n) break;
+      if (!taken.has(dishKey(r.title))) add(r);
+    }
+
+    picks = {week: wk, at: Date.now(), offline: false, items: chosen};
+    write(LS.picks, picks);
+    chosen.forEach(r => { if (r.extId && !seen.some(s => s.id === r.extId)) seen.push({id: r.extId, at: Date.now()}); });
+    write(LS.seen, seen);
+    renderPicks();
+    if (chosen.length < n)
+      status('#picksStatus', `Only ${chosen.length} ideas cleared your filters this week. Loosening a dietary rule or
+        turning up “adventurous” widens the net.`, '');
+  } catch(err){
+    // Offline / API down / everything filtered → bundled fallback so the week is never empty.
+    const rand2 = rng(hash(seedBase + '|fb'));
+    const okCuisine = c => !prefs.cuisines.length || prefs.cuisines.includes(c);
+    const knownFb = new Set(recipes.map(r => dishKey(r.title)));
+    const toRecipe = ([t, cat, cui]) => makeRecipe({
+      title: t, category: cat, cuisine: cui,
+      tags: [cui.toLowerCase(), cat.toLowerCase()],
+      source: 'https://www.google.com/search?q=' + encodeURIComponent(t + ' recipe'),
+      extId: 'fb:' + norm(t)
+    });
+    // Apply the dietary rules before trimming to n, or strict households get a short list.
+    let fb = FALLBACK.filter(([t]) => !knownFb.has(dishKey(t)) &&
+        !seen.some(s => s.skipped && s.id === 'fb:' + norm(t)))
+      .map(toRecipe).filter(r => !violatesDiet(r));
+    let liked = fb.filter(r => okCuisine(r.cuisine) ||
+        (prefs.categories.length && prefs.categories.includes(r.category)));
+    if (liked.length < n) liked = fb;
+    const chosen = shuffle(liked, rand2).slice(0, n);
+
+    picks = {week: wk, at: Date.now(), offline: true, items: chosen};
+    write(LS.picks, picks);
+    renderPicks();
+    status('#picksStatus', `Couldn't reach the recipe service (${esc(err.message)}), so these are
+      built-in ideas — each links to a web search. Hit <b>New batch</b> once you're back online for live recipes.`, 'err');
+  }
+}
+
+function renderPicks(){
+  const grid = $('#picksGrid');
+  if (!picks || !picks.items || !picks.items.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🗓️</div>
+      <p>No picks yet.</p></div>`;
+    return;
+  }
+  grid.innerHTML = picks.items.map(r => cardHTML(r, true)).join('');
+  const d = daysToMonday();
+  $('#weekLine').textContent = `Week of ${weekKey()} · ${picks.items.length} ideas` +
+    (picks.offline ? ' · offline list' : '') +
+    ` · refreshes in ${d} day${d === 1 ? '' : 's'}. Save the keepers, dismiss the rest.`;
+  if (!picks.offline) status('#picksStatus', '', '');
+}
+function ensurePicks(){
+  if (picks && picks.week === weekKey() && picks.items && picks.items.length){ renderPicks(); return; }
+  buildPicks(false);
+}
+function savePick(r){
+  if (recipes.some(x => (x.extId && x.extId === r.extId) || dishKey(x.title) === dishKey(r.title)))
+    return toast('Already in your cookbook.');
+  const copy = makeRecipe(Object.assign({}, r, {id: uid(), added: Date.now()}));
+  delete copy._score;
+  recipes.unshift(copy); saveRecipes();
+  picks.items = picks.items.filter(x => x.extId !== r.extId || x.title !== r.title);
+  write(LS.picks, picks); renderPicks();
+  toast(`Saved “${r.title}”.`);
+}
+function skipPick(r){
+  if (r.extId) { seen = seen.filter(s => s.id !== r.extId); seen.push({id: r.extId, at: Date.now(), skipped: true}); write(LS.seen, seen); }
+  picks.items = picks.items.filter(x => x !== r && x.extId !== r.extId);
+  write(LS.picks, picks); renderPicks();
+  toast('Got it — we won\'t suggest that again.');
+}
+$('#picksGrid').addEventListener('click', e => {
+  const card = e.target.closest('.card'); const act = e.target.closest('[data-act]'); if (!card || !act) return;
+  const r = picks.items.find(x => x.id === card.dataset.id); if (!r) return;
+  ({open: () => openRecipe(r, {pick:true}), save: () => savePick(r), skip: () => skipPick(r)}[act.dataset.act] || (()=>{}))();
+});
+$('#reshuffleBtn').onclick = () => buildPicks(true);
+
+/* ═══════════════ BACKUP / RESTORE ═══════════════ */
+function doExport(){
+  const blob = new Blob([JSON.stringify({app:'family-cookbook', version:1, exported:new Date().toISOString(),
+    recipes, prefs, seen}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `family-cookbook-${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Backup downloaded.');
+}
+$('#exportBtn').onclick = $('#exportBtn2').onclick = doExport;
+$('#importBtn').onclick = $('#importBtn2').onclick = () => $('#importFile').click();
+$('#importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data.recipes)) throw new Error('not a cookbook backup');
+    const mode = recipes.length
+      ? (confirm(`Merge ${data.recipes.length} recipes into your ${recipes.length} existing ones?\n\nOK = merge · Cancel = replace everything`) ? 'merge' : 'replace')
+      : 'replace';
+    if (mode === 'replace') recipes = data.recipes.map(makeRecipe);
+    else {
+      const have = new Set(recipes.map(r => norm(r.title)));
+      data.recipes.forEach(r => { if (!have.has(norm(r.title))) recipes.push(makeRecipe(r)); });
+    }
+    if (data.prefs) { prefs = Object.assign({}, DEFAULT_PREFS, data.prefs); savePrefs(); renderPrefs(); }
+    if (Array.isArray(data.seen)) { seen = data.seen; write(LS.seen, seen); }
+    saveRecipes(); show('book'); toast(`Restored — ${recipes.length} recipes.`);
+  } catch(err){ alert('Could not read that backup: ' + err.message); }
+  e.target.value = '';
+});
+$('#wipeBtn').onclick = () => {
+  if (!confirm('Erase every recipe, preference, and pick from this browser? Download a backup first if you might want it back.')) return;
+  if (!confirm('Really erase everything? This cannot be undone.')) return;
+  Object.values(LS).forEach(k => localStorage.removeItem(k));
+  recipes = []; prefs = Object.assign({}, DEFAULT_PREFS); picks = null; seen = [];
+  renderPrefs(); saveRecipes(); renderPicks(); toast('Everything erased.');
+};
+
+function refreshStats(){
+  $('#stRecipes').textContent = recipes.length;
+  $('#stCooked').textContent  = recipes.reduce((n, r) => n + (r.cooked || 0), 0);
+  $('#stFav').textContent     = recipes.filter(r => r.favorite).length;
+  $('#stSeen').textContent    = seen.length;
+}
+
+/* ─────────────── first run ─────────────── */
+renderPrefs();
+refreshBook();
+refreshStats();
+if (!recipes.length && !read(LS.prefs, null)) show('prefs');
+</script>
+</body>
+</html>
