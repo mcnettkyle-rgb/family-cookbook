@@ -6,27 +6,27 @@
 <title>Family Cookbook</title>
 <style>
   :root{
-    --bg:#faf7f2; --panel:#ffffff; --panel-2:#f4efe7; --ink:#2c2622; --muted:#7a6f66;
+    --bg:#faf7f2; --panel:#fff; --panel-2:#f4efe7; --ink:#2c2622; --muted:#7a6f66;
     --line:#e6ddd0; --accent:#b4562f; --accent-ink:#fff; --accent-soft:#f6e7df;
-    --good:#3f7d54; --warn:#b0872a; --danger:#a33a34; --shadow:0 1px 2px rgba(44,38,34,.06),0 8px 24px rgba(44,38,34,.06);
-    --radius:14px;
+    --good:#3f7d54; --warn:#b0872a; --danger:#a33a34;
+    --shadow:0 1px 2px rgba(44,38,34,.06),0 8px 24px rgba(44,38,34,.06); --radius:14px;
   }
   html[data-theme="dark"]{
     --bg:#17140f; --panel:#211d18; --panel-2:#2a251f; --ink:#f0e9df; --muted:#a9a094;
     --line:#3a332b; --accent:#e0855c; --accent-ink:#1a1410; --accent-soft:#3a2a22;
-    --good:#7fbd93; --warn:#dcb45f; --danger:#e08a84; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    --good:#7fbd93; --warn:#dcb45f; --danger:#e08a84;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased}
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   h1,h2,h3{margin:0 0 .4em;line-height:1.2;font-weight:650}
   h1{font-size:22px} h2{font-size:19px} h3{font-size:16px}
   a{color:var(--accent)}
   button,input,select,textarea{font:inherit;color:inherit}
   input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
-  textarea{min-height:96px;resize:vertical;font-family:inherit}
+  textarea{min-height:90px;resize:vertical;font-family:inherit}
   label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 5px;
     text-transform:uppercase;letter-spacing:.04em}
   .btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
@@ -40,64 +40,76 @@
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .grow{flex:1;min-width:0}
-  .muted{color:var(--muted)}
-  .small{font-size:13px}
-  .tiny{font-size:12px}
+  .muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
 
   header.app{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-  .bar{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
-  .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
-    display:grid;place-items:center;font-size:16px}
-  nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-  nav.tabs button{background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 13px;
+  .bar{max-width:1160px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px}
+  .brand .mark{width:29px;height:29px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:15px}
+  nav.tabs{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}
+  nav.tabs button{background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 12px;
     cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);width:auto}
   nav.tabs button:hover{color:var(--ink);background:var(--panel-2)}
   nav.tabs button[aria-current="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
-  .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);
+  .icon-btn{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);
     background:var(--panel);cursor:pointer;flex:none}
   .icon-btn:hover{border-color:var(--accent)}
 
-  main{max-width:1120px;margin:0 auto;padding:22px 18px 80px}
+  main{max-width:1160px;margin:0 auto;padding:20px 18px 80px}
   .view[hidden]{display:none}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-  .panel + .panel{margin-top:16px}
+  .panel+.panel{margin-top:16px}
   .section-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
   .section-head .grow p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
 
   .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease}
+    display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
   .card:hover{transform:translateY(-2px);border-color:var(--accent)}
   .thumb{aspect-ratio:16/10;background:var(--panel-2);position:relative;cursor:pointer;overflow:hidden}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb .ph{width:100%;height:100%;display:grid;place-items:center;font-size:30px;opacity:.35}
   .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.62);color:#fff;border-radius:20px;
-    padding:3px 9px;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+    padding:3px 9px;font-size:11.5px;font-weight:600}
   .badge.right{left:auto;right:8px}
-  .card-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
   .card-title{font-weight:650;font-size:15px;line-height:1.3;cursor:pointer}
   .card-title:hover{color:var(--accent)}
-  .meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+  .meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+  .why{font-size:12px;color:var(--good);line-height:1.35}
   .card-actions{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:2px}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chip{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;
     cursor:pointer;user-select:none;width:auto;color:var(--muted)}
   .chip:hover{border-color:var(--accent);color:var(--accent)}
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .chip.static{cursor:default}
-  .chip.static:hover{border-color:var(--line);color:var(--muted)}
+  .chip.static{cursor:default} .chip.static:hover{border-color:var(--line);color:var(--muted)}
   .stars{color:var(--warn);letter-spacing:1px;font-size:13px}
+  .vote{display:inline-flex;gap:4px}
+  .vote button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 9px;
+    cursor:pointer;font-size:14px;width:auto;line-height:1}
+  .vote button:hover{border-color:var(--accent)}
+  .vote button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .vote button.down[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
 
-  .empty{text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty{text-align:center;padding:40px 20px;color:var(--muted)}
   .empty .big{font-size:34px;margin-bottom:8px;opacity:.5}
+  .who{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:4px 6px 4px 10px;cursor:pointer;width:auto;font-weight:600;font-size:13.5px}
+  .who:hover{border-color:var(--accent)}
+  .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+    color:#fff;font-weight:700;flex:none}
+  .person{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);
+    border-radius:10px;background:var(--panel-2);cursor:pointer;font-weight:600;font-size:14px}
+  .person[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 
-  dialog{border:none;padding:0;border-radius:16px;max-width:760px;width:calc(100% - 32px);background:var(--panel);
+  dialog{border:none;padding:0;border-radius:16px;max-width:780px;width:calc(100% - 32px);background:var(--panel);
     color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
-  dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(2px)}
+  dialog::backdrop{background:rgba(20,16,12,.55)}
   .dlg-head{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 18px;
     display:flex;gap:12px;align-items:center;z-index:2}
-  .dlg-body{padding:18px;max-height:min(72vh,760px);overflow:auto}
+  .dlg-body{padding:18px;max-height:min(72vh,780px);overflow:auto}
   .dlg-foot{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap;
     background:var(--panel-2);border-radius:0 0 16px 16px}
   .hero{width:100%;max-height:280px;object-fit:cover;border-radius:11px;margin-bottom:14px;display:block}
@@ -117,7 +129,7 @@
   .note.ok{border-left-color:var(--good);color:var(--good)}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
     background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:26px;font-weight:600;font-size:14px;
-    z-index:100;pointer-events:none;transition:.22s;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+    z-index:100;pointer-events:none;transition:.22s;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .spinner{width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;
     animation:spin .7s linear infinite;display:inline-block;flex:none}
@@ -126,7 +138,7 @@
     animation:sh 1.3s infinite;border-radius:var(--radius);height:250px}
   @keyframes sh{to{background-position:-200% 0}}
   .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
-  .stat b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+  .stat b{display:block;font-size:20px;font-weight:700;line-height:1.1}
   .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .taglist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .taglist .x{border:1px solid var(--line);background:var(--panel-2);border-radius:20px;padding:4px 8px 4px 11px;
@@ -135,682 +147,1313 @@
     line-height:1;padding:0 2px;width:auto}
   .taglist .x button:hover{color:var(--danger)}
   hr{border:none;border-top:1px solid var(--line);margin:18px 0}
-  @media (max-width:720px){
+  @media (max-width:760px){
     .cols,.two,.three{grid-template-columns:1fr}
     .bar{flex-wrap:wrap;padding:10px 14px}
-    nav.tabs{width:100%;margin-left:0;order:3;overflow-x:auto}
+    nav.tabs{width:100%;margin-left:0;order:4;overflow-x:auto}
     main{padding:16px 14px 70px}
   }
+
+  /* ───────── the printed recipe book ───────── */
+  #book{display:none}
+  #book .bk-cover{text-align:center;padding:22vh 10% 0}
+  #book .bk-cover h1{font-size:44px;letter-spacing:-.02em;margin-bottom:10px}
+  #book .bk-cover p{color:var(--muted);font-size:15px}
+  #book .bk-rule{width:70px;height:3px;background:var(--accent);margin:20px auto}
+  #book .bk-toc{padding:0 4%}
+  #book .bk-toc h2{border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:22px}
+  #book .bk-toc ol{columns:2;column-gap:34px;padding-left:20px}
+  #book .bk-toc li{margin-bottom:5px;break-inside:avoid}
+  #book .bk-recipe{padding:0 4%}
+  #book .bk-recipe h2{font-size:25px;margin-bottom:4px}
+  #book .bk-src{font-size:11.5px;color:var(--muted);word-break:break-all;margin:6px 0 12px}
+  #book .bk-img{width:100%;max-height:290px;object-fit:cover;border-radius:10px;margin:10px 0 14px}
+  #book .bk-img.thumb-only{max-height:150px;width:auto;max-width:46%;float:right;margin:0 0 12px 16px}
+  #book .bk-facts{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:14px}
+  #book .bk-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:26px}
+  #book .bk-note{margin-top:14px;padding:10px 13px;background:var(--panel-2);border-left:3px solid var(--accent);
+    border-radius:7px;font-size:13.5px}
+  body.previewing #book{display:block;background:var(--panel);max-width:900px;margin:0 auto;
+    padding:30px 0 60px;border-radius:12px}
+  body.previewing main,body.previewing header.app{display:none}
+  #previewBar{display:none;position:sticky;top:0;z-index:60;background:var(--accent);color:var(--accent-ink);
+    padding:10px 18px;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  body.previewing #previewBar{display:flex}
+
   @media print{
-    header.app,nav.tabs,.dlg-head,.dlg-foot,.card-actions,.no-print{display:none!important}
-    dialog{position:static;max-width:none;width:auto;box-shadow:none;border:none}
-    .dlg-body{max-height:none;overflow:visible}
-    body{background:#fff}
+    /* Scoped to the preview, so a stray Ctrl+P still prints the page you're
+       looking at rather than a blank sheet where the book would go. */
+    body.previewing header.app,body.previewing main,#previewBar,.toast,dialog{display:none!important}
+    body{background:#fff;color:#000}
+    body.previewing #book{display:block!important;max-width:none;margin:0;padding:0;background:#fff;border-radius:0}
+    #book .bk-page{break-after:page}
+    #book .bk-recipe{break-inside:avoid-page}
+    #book .bk-cover{padding-top:26vh}
+    #book a{color:#000;text-decoration:none}
+    #book .bk-facts{border-color:#bbb}
+    #book .bk-note{background:#f4f4f4;border-left-color:#888}
+    @page{margin:14mm}
   }
 </style>
 </head>
 <body>
 
+<div id="previewBar">
+  <b>Recipe book preview</b>
+  <button class="btn sm" id="pvPrint">🖨 Save as PDF</button>
+  <button class="btn sm ghost" id="pvClose">Close preview</button>
+  <span class="tiny" id="pvCount"></span>
+</div>
+
 <header class="app">
   <div class="bar">
     <div class="brand"><span class="mark">🍲</span><span>Family Cookbook</span></div>
+    <button class="who" id="whoBtn" title="Who's cooking / rating"></button>
     <nav class="tabs" id="tabs">
-      <button data-view="book" aria-current="true">Cookbook</button>
-      <button data-view="picks">Weekly Picks</button>
-      <button data-view="add">Add Recipe</button>
-      <button data-view="prefs">Preferences</button>
+      <button data-view="discover" aria-current="true">Discover</button>
+      <button data-view="surprise">Surprise Me</button>
+      <button data-view="book">Cookbook</button>
+      <button data-view="family">Family</button>
+      <button data-view="add">Add</button>
     </nav>
-    <button class="icon-btn" id="themeBtn" title="Toggle light / dark">◐</button>
+    <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    <button class="icon-btn" id="themeBtn" title="Light / dark">◐</button>
   </div>
 </header>
 
 <main>
-  <!-- ══════════════ COOKBOOK ══════════════ -->
-  <section class="view" id="view-book">
-    <div class="section-head">
-      <div class="grow">
-        <h1>Our Cookbook</h1>
-        <p id="bookCount">No recipes saved yet.</p>
+  <!-- ══════════ DISCOVER ══════════ -->
+  <section class="view" id="view-discover">
+    <div class="section-head"><div class="grow">
+      <h1>Discover</h1>
+      <p>Search every source at once, ranked by what your family actually likes.</p>
+    </div></div>
+
+    <div class="panel">
+      <div class="row">
+        <div class="grow"><input id="q" placeholder="Search any dish, ingredient or idea…"></div>
+        <button class="btn primary" id="searchBtn">Search</button>
       </div>
-      <button class="btn" id="exportBtn">⬇ Backup</button>
-      <button class="btn" id="importBtn">⬆ Restore</button>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-      <button class="btn primary" data-goto="add">+ Add Recipe</button>
+      <div class="three" style="margin-top:12px">
+        <div><label for="fCuisine">Cuisine</label><select id="fCuisine"></select></div>
+        <div><label for="fDish">Dish type</label><select id="fDish"></select></div>
+        <div><label for="fDiet">Diet</label><select id="fDiet"></select></div>
+      </div>
+      <div class="three" style="margin-top:4px">
+        <div><label for="fTime">Ready within</label><select id="fTime">
+          <option value="">Any time</option><option value="20">20 minutes</option>
+          <option value="30">30 minutes</option><option value="45">45 minutes</option>
+          <option value="60">1 hour</option><option value="120">2 hours</option></select></div>
+        <div><label for="fCx">Effort at most</label><select id="fCx">
+          <option value="">Any effort</option>
+          <option value="1">1 · barely cooking</option><option value="2">2 · easy weeknight</option>
+          <option value="3">3 · a bit of work</option><option value="4">4 · involved</option></select></div>
+        <div><label for="fSteps">Instructions</label><select id="fSteps">
+          <option value="">Any</option><option value="1">Only full recipes</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sm ghost" id="clearFilters">Clear filters</button>
+        <span class="grow"></span>
+        <span class="tiny muted" id="quotaLine"></span>
+      </div>
     </div>
 
-    <div class="panel no-print" style="margin-bottom:16px">
+    <div id="discoverStatus" style="margin-top:14px"></div>
+    <div class="grid" id="discoverGrid" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ══════════ SURPRISE ══════════ -->
+  <section class="view" id="view-surprise" hidden>
+    <div class="section-head">
+      <div class="grow"><h1>Surprise Me</h1>
+        <p>A random shortlist built from the tastes of whoever's eating. Roll again for a fresh set.</p></div>
+      <button class="btn primary" id="rollBtn">🎲 Roll a new list</button>
+    </div>
+    <div class="panel">
       <div class="row">
-        <div class="grow"><input id="search" placeholder="Search titles, ingredients, tags, notes…"></div>
-        <select id="sortBy" style="width:auto;min-width:170px">
-          <option value="added">Newest first</option>
-          <option value="alpha">A → Z</option>
-          <option value="rating">Highest rated</option>
-          <option value="cooked">Most cooked</option>
-          <option value="recent">Recently cooked</option>
+        <div><label for="sCount">How many</label>
+          <select id="sCount" style="width:auto"><option>5</option><option selected>10</option><option>15</option></select></div>
+        <div class="grow"><label>Who's eating tonight?</label><div class="chips" id="eatingChips"></div></div>
+      </div>
+    </div>
+    <div id="surpriseStatus" style="margin-top:14px"></div>
+    <div class="grid" id="surpriseGrid" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ══════════ COOKBOOK ══════════ -->
+  <section class="view" id="view-book" hidden>
+    <div class="section-head">
+      <div class="grow"><h1>Our Cookbook</h1><p id="bookCount">Nothing saved yet.</p></div>
+      <button class="btn primary" id="makeBookBtn">📕 Make recipe book</button>
+    </div>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="row">
+        <div class="grow"><input id="search" placeholder="Search saved recipes…"></div>
+        <select id="sortBy" style="width:auto;min-width:165px">
+          <option value="added">Newest first</option><option value="alpha">A → Z</option>
+          <option value="rating">Highest rated</option><option value="cooked">Most cooked</option>
+          <option value="time">Quickest first</option>
         </select>
         <button class="chip" id="favOnly" aria-pressed="false">★ Favorites</button>
       </div>
       <div class="chips" id="tagFilter" style="margin-top:11px"></div>
     </div>
-
     <div class="grid" id="bookGrid"></div>
   </section>
 
-  <!-- ══════════════ WEEKLY PICKS ══════════════ -->
-  <section class="view" id="view-picks" hidden>
-    <div class="section-head">
-      <div class="grow">
-        <h1>This Week's 10 Picks</h1>
-        <p id="weekLine">—</p>
-      </div>
-      <button class="btn" id="reshuffleBtn">🎲 New batch</button>
-      <button class="btn" data-goto="prefs">⚙ Tune preferences</button>
-    </div>
-    <div id="picksStatus"></div>
-    <div class="grid" id="picksGrid" style="margin-top:14px"></div>
-  </section>
-
-  <!-- ══════════════ ADD RECIPE ══════════════ -->
-  <section class="view" id="view-add" hidden>
+  <!-- ══════════ FAMILY ══════════ -->
+  <section class="view" id="view-family" hidden>
     <div class="section-head"><div class="grow">
-      <h1>Add a Recipe</h1>
-      <p>Grab one from any site with the bookmarklet, try a link directly, or type it in by hand.</p>
+      <h1>Family</h1><p>Each person has their own tastes. No logins — just pick who you're setting up.</p>
     </div></div>
 
     <div class="panel">
-      <h2>Grab a recipe from any site <span class="chip static" style="vertical-align:middle">recommended</span></h2>
-      <p class="muted small" style="margin:0 0 14px">
-        Browsers won't let a local file read other websites, so the sure-fire way is to grab the recipe from the page
-        you're already looking at. One-time setup, then it's a single click on any recipe — <b>cooked.wiki included</b>.
-      </p>
+      <h2>Everyone</h2>
+      <div class="row"><input id="newPerson" class="grow" placeholder="Add someone — e.g. Ellie">
+        <button class="btn" id="addPerson">Add person</button></div>
+      <div class="grid" id="peopleGrid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:14px"></div>
+    </div>
+
+    <div class="panel" id="personPanel">
+      <h2 id="personTitle">Preferences</h2>
+      <p class="muted small" style="margin:-6px 0 14px" id="personSub"></p>
+
+      <h3>Absolute rules</h3>
+      <p class="muted small" style="margin:0 0 10px">Allergies and hard limits. Nothing matching these is ever
+        suggested to anyone eating with this person — the taste model can't override them.</p>
+      <div class="grid" id="dietGrid" style="grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px"></div>
+      <div class="field" style="margin-top:14px"><label>Never show these ingredients</label>
+        <div class="row"><input id="avoidInput" class="grow" placeholder="cilantro, blue cheese, mushrooms…">
+          <button class="btn" id="addAvoid" type="button">Add</button></div>
+        <div class="taglist" id="avoidList"></div></div>
+      <hr>
+      <h3>Soft preferences</h3>
+      <div class="field"><label>Loves these</label>
+        <div class="row"><input id="loveInput" class="grow" placeholder="garlic, lemon, feta…">
+          <button class="btn" id="addLove" type="button">Add</button></div>
+        <div class="taglist" id="loveList"></div></div>
+      <div class="field"><label>Favourite cuisines — thumbs up teaches this too</label>
+        <div class="chips" id="cuisineChips"></div></div>
+      <div class="row"><button class="btn primary" id="savePerson">Save</button>
+        <button class="btn danger ghost" id="deletePerson">Delete this person</button>
+        <span class="small" style="color:var(--good)" id="personSaved"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>What we've learned</h2>
+      <p class="muted small" style="margin:-6px 0 12px">Built from thumbs up and down. Rate a few dishes and this
+        fills in — it's what ranks your Discover and Surprise results.</p>
+      <div id="tasteReport"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ADD ══════════ -->
+  <section class="view" id="view-add" hidden>
+    <div class="section-head"><div class="grow">
+      <h1>Add a Recipe</h1><p>Grab one from any website, or type it in by hand.</p>
+    </div></div>
+
+    <div class="panel">
+      <h2>Grab from any site <span class="chip static" style="vertical-align:middle">recommended</span></h2>
+      <p class="muted small" style="margin:0 0 14px">A browser won't let this page read another website, so grab the
+        recipe from the page you're on. Works everywhere, cooked.wiki included.</p>
       <ol class="small" style="margin:0 0 14px;padding-left:20px;line-height:2">
-        <li>Show your bookmarks bar (<b>Ctrl+Shift+B</b>), then drag this button onto it:
+        <li>Show your bookmarks bar (<b>Ctrl+Shift+B</b>) and drag this onto it:
           &nbsp;<a id="bmk" class="btn primary sm" style="cursor:grab">🥄 Grab Recipe</a></li>
-        <li>Open any recipe page and click <b>🥄 Grab Recipe</b> in your bookmarks bar. It copies the recipe.</li>
-        <li>Come back here, click the box below and paste (<b>Ctrl+V</b>).</li>
+        <li>On any recipe page, click <b>🥄 Grab Recipe</b>. It copies the recipe.</li>
+        <li>Come back, click below and paste (<b>Ctrl+V</b>).</li>
       </ol>
-      <textarea id="pasteSrc" style="min-height:70px"
-        placeholder="Paste here (Ctrl+V) — imports the moment you do…"></textarea>
+      <textarea id="pasteSrc" style="min-height:70px" placeholder="Paste here (Ctrl+V) — imports as soon as you do…"></textarea>
       <div class="row" style="margin-top:9px">
-        <input id="pasteUrl" class="grow" placeholder="Original URL (optional — only used if the paste has no link)">
+        <input id="pasteUrl" class="grow" placeholder="Original URL (optional)">
         <button class="btn" id="parsePasteBtn">Import pasted recipe</button>
       </div>
       <div id="pasteStatus" style="margin-top:12px"></div>
-      <p class="tiny muted" style="margin:10px 0 0">
-        The button also works on plain copied page text (Ctrl+A, Ctrl+C on the recipe) — just messier.
-        Nothing leaves your computer either way.
-      </p>
     </div>
 
     <div class="panel">
-      <h2>Or try fetching a link</h2>
-      <p class="muted small" style="margin:0 0 12px">
-        Quicker when it works. Websites refuse to be read directly by another page, so this falls back to public
-        read-only relays, which are often slow or rate-limited — expect failures on plenty of sites.
-        Set up your own relay in <b>Preferences</b> and this becomes dependable. Only the URL you paste is ever sent.
-      </p>
-      <div class="row">
-        <div class="grow"><input id="importUrl" placeholder="https://cooked.wiki/… or https://any-recipe-site.com/…"></div>
-        <button class="btn primary" id="fetchBtn">Fetch recipe</button>
-      </div>
-      <div id="fetchStatus" style="margin-top:12px"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Or enter it manually</h2>
+      <h2>Enter it by hand</h2>
       <form id="manualForm">
-        <div class="field"><label for="mTitle">Recipe title *</label>
-          <input id="mTitle" required placeholder="Grandma's Sunday Gravy"></div>
+        <div class="field"><label for="mTitle">Title *</label><input id="mTitle" required placeholder="Grandma's Sunday Gravy"></div>
         <div class="two">
-          <div class="field"><label for="mSource">Source link</label>
-            <input id="mSource" type="url" placeholder="https://…"></div>
-          <div class="field"><label for="mImage">Image URL</label>
-            <input id="mImage" type="url" placeholder="https://…"></div>
+          <div class="field"><label for="mSource">Source link</label><input id="mSource" type="url" placeholder="https://…"></div>
+          <div class="field"><label for="mImage">Image URL</label><input id="mImage" type="url" placeholder="https://…"></div>
         </div>
         <div class="three">
-          <div class="field"><label for="mTime">Total time</label><input id="mTime" placeholder="45 min"></div>
+          <div class="field"><label for="mTime">Minutes</label><input id="mTime" type="number" min="1" placeholder="45"></div>
           <div class="field"><label for="mServes">Servings</label><input id="mServes" placeholder="4"></div>
-          <div class="field"><label for="mTags">Tags (comma separated)</label>
-            <input id="mTags" placeholder="italian, weeknight, kid-approved"></div>
+          <div class="field"><label for="mTags">Tags</label><input id="mTags" placeholder="italian, weeknight"></div>
         </div>
         <div class="field"><label for="mIng">Ingredients — one per line *</label>
-          <textarea id="mIng" required placeholder="2 tbsp olive oil&#10;1 lb ground beef&#10;28 oz crushed tomatoes"></textarea></div>
-        <div class="field"><label for="mSteps">Steps — one per line (blank line = new step)</label>
-          <textarea id="mSteps" placeholder="Brown the beef in a heavy pot.&#10;Add tomatoes, simmer 3 hours."></textarea></div>
-        <div class="field"><label for="mNotes">Family notes</label>
-          <textarea id="mNotes" style="min-height:64px" placeholder="Double the garlic. Kids skip the olives."></textarea></div>
+          <textarea id="mIng" required placeholder="2 tbsp olive oil&#10;1 lb ground beef"></textarea></div>
+        <div class="field"><label for="mSteps">Steps — one per line</label><textarea id="mSteps"></textarea></div>
+        <div class="field"><label for="mNotes">Family notes</label><textarea id="mNotes" style="min-height:60px"></textarea></div>
         <button class="btn primary" type="submit">Save to cookbook</button>
       </form>
-    </div>
-  </section>
-
-  <!-- ══════════════ PREFERENCES ══════════════ -->
-  <section class="view" id="view-prefs" hidden>
-    <div class="section-head"><div class="grow">
-      <h1>Family Preferences</h1>
-      <p>Change these any time — next batch of picks uses them immediately.</p>
-    </div></div>
-
-    <div class="panel">
-      <h2>Who's eating</h2>
-      <div class="field"><label>Household members</label>
-        <div class="row"><input id="memberInput" class="grow" placeholder="Name + note, e.g. “Ellie — no spice”">
-          <button class="btn" id="addMember" type="button">Add</button></div>
-        <div class="taglist" id="memberList"></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>Cuisines we love</h2>
-      <p class="muted small" style="margin:-6px 0 12px">Picks lean toward these. Leave all off for anything goes.</p>
-      <div class="chips" id="cuisineChips"></div>
-      <hr>
-      <h3>Dish types we want more of</h3>
-      <div class="chips" id="categoryChips" style="margin-top:8px"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Dietary rules</h2>
-      <p class="muted small" style="margin:-6px 0 12px">Hard filters — any recipe matching an excluded ingredient is dropped.</p>
-      <div class="grid" id="dietGrid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px"></div>
-      <hr>
-      <div class="two">
-        <div class="field"><label>Ingredients to avoid</label>
-          <div class="row"><input id="avoidInput" class="grow" placeholder="cilantro, blue cheese, mushrooms…">
-            <button class="btn" id="addAvoid" type="button">Add</button></div>
-          <div class="taglist" id="avoidList"></div></div>
-        <div class="field"><label>Ingredients we love</label>
-          <div class="row"><input id="loveInput" class="grow" placeholder="garlic, lemon, feta…">
-            <button class="btn" id="addLove" type="button">Add</button></div>
-          <div class="taglist" id="loveList"></div></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>How adventurous?</h2>
-      <div class="field">
-        <input type="range" id="adventure" min="0" max="100" step="10" style="padding:0">
-        <div class="row" style="justify-content:space-between;margin-top:6px">
-          <span class="tiny muted">Stick to what we like</span>
-          <span class="tiny muted" id="advLabel"></span>
-          <span class="tiny muted">Surprise us</span>
-        </div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="weeklyCount">Picks per week</label>
-          <input id="weeklyCount" type="number" min="3" max="20" step="1"></div>
-        <div class="field"><label for="repeatWeeks">Don't repeat a suggestion for</label>
-          <select id="repeatWeeks">
-            <option value="4">4 weeks</option><option value="8">8 weeks</option>
-            <option value="12">12 weeks</option><option value="26">6 months</option>
-            <option value="999">Forever</option>
-          </select></div>
-      </div>
-      <div class="row" style="margin-top:4px">
-        <button class="btn primary" id="savePrefs">Save preferences</button>
-        <button class="btn" id="savePicks">Save &amp; get fresh picks</button>
-        <span id="prefsSaved" class="small" style="color:var(--good)"></span>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>Recipe fetch relay <span class="chip static" style="vertical-align:middle">optional</span></h2>
-      <p class="muted small" style="margin:-6px 0 12px">
-        Websites refuse to be read directly by another page — that's why <b>Fetch a link</b> fails so often.
-        Your own free Cloudflare Worker fixes it properly. Setup steps are in
-        <code>cloudflare-worker.js</code> next to this app; paste the resulting address here.
-        Leave blank to rely on the 🥄 Grab Recipe bookmarklet, which needs no relay at all.
-      </p>
-      <div class="row">
-        <div class="grow"><input id="relayUrl" placeholder="https://recipe-relay.your-name.workers.dev"></div>
-        <button class="btn" id="testRelay" type="button">Test it</button>
-      </div>
-      <div id="relayStatus" style="margin-top:12px"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Data</h2>
-      <p class="muted small">Everything lives in this browser only — nothing is uploaded. Back up regularly, and share
-      the backup file with family to sync their copy.</p>
-      <div class="row" style="margin-top:10px">
-        <button class="btn" id="exportBtn2">⬇ Download backup</button>
-        <button class="btn" id="importBtn2">⬆ Restore from backup</button>
-        <button class="btn danger" id="wipeBtn">Erase everything</button>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:14px">
-        <div class="stat"><b id="stRecipes">0</b><span>Recipes</span></div>
-        <div class="stat"><b id="stCooked">0</b><span>Times cooked</span></div>
-        <div class="stat"><b id="stFav">0</b><span>Favorites</span></div>
-        <div class="stat"><b id="stSeen">0</b><span>Ideas seen</span></div>
-      </div>
     </div>
   </section>
 </main>
 
 <dialog id="recipeDlg">
-  <div class="dlg-head">
-    <h2 class="grow" id="dTitle" style="margin:0"></h2>
-    <button class="icon-btn" id="dClose" aria-label="Close">✕</button>
-  </div>
+  <div class="dlg-head"><h2 class="grow" id="dTitle" style="margin:0"></h2>
+    <button class="icon-btn" id="dClose">✕</button></div>
   <div class="dlg-body" id="dBody"></div>
   <div class="dlg-foot" id="dFoot"></div>
 </dialog>
 
+<dialog id="setDlg">
+  <div class="dlg-head"><h2 class="grow" style="margin:0">Settings</h2>
+    <button class="icon-btn" id="setClose">✕</button></div>
+  <div class="dlg-body">
+    <h3>Recipe sources</h3>
+    <p class="muted small" style="margin:0 0 12px">TheMealDB is free and needs nothing, but it's small — 472 recipes,
+      with no American, French or Indian at all. Add a key to unlock the big catalogues. Keys stay on this device;
+      they are never part of the published page.</p>
+    <div class="field"><label class="check" style="text-transform:none;letter-spacing:0">
+      <input type="checkbox" id="srcMdb"> TheMealDB — free, no key, 472 recipes</label></div>
+    <div class="field"><label for="spoonKey">Spoonacular key —
+        <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">get one free ↗</a></label>
+      <input id="spoonKey" placeholder="Real cook times and full instructions">
+      <p class="tiny muted" style="margin:6px 0 0">Free plan: 50 points/day. Results are cached, so each recipe
+        costs a point only once.</p></div>
+    <div class="two">
+      <div class="field"><label for="edamamId">Edamam app ID</label><input id="edamamId" placeholder="optional"></div>
+      <div class="field"><label for="edamamKey">Edamam app key</label><input id="edamamKey" placeholder="optional"></div>
+    </div>
+    <p class="tiny muted" style="margin:-6px 0 0">Edamam adds ~2.3M recipes with real times, but doesn't license
+      cooking steps — those results link out to the original site to cook from.</p>
+    <div id="setStatus" style="margin-top:12px"></div>
+    <hr>
+    <h3>Data</h3>
+    <p class="muted small">Everything is stored in this browser only. Back up regularly.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="exportBtn">⬇ Backup</button>
+      <button class="btn" id="importBtn">⬆ Restore</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn" id="clearCache">Clear recipe cache</button>
+      <button class="btn danger" id="wipeBtn">Erase everything</button>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:14px">
+      <div class="stat"><b id="stSaved">0</b><span>Saved</span></div>
+      <div class="stat"><b id="stRated">0</b><span>Ratings</span></div>
+      <div class="stat"><b id="stPeople">0</b><span>People</span></div>
+      <div class="stat"><b id="stCache">0</b><span>Cached</span></div>
+    </div>
+  </div>
+  <div class="dlg-foot"><button class="btn primary" id="setSave">Save settings</button>
+    <button class="btn ghost" id="setTest">Test sources</button></div>
+</dialog>
+
+<dialog id="bookDlg">
+  <div class="dlg-head"><h2 class="grow" style="margin:0">Make a recipe book</h2>
+    <button class="icon-btn" id="bkClose">✕</button></div>
+  <div class="dlg-body">
+    <div class="field"><label for="bkTitle">Book title</label><input id="bkTitle" value="Our Family Cookbook"></div>
+    <div class="two">
+      <div class="field"><label for="bkWhich">Include</label><select id="bkWhich">
+        <option value="all">Every saved recipe</option><option value="fav">Favorites only</option>
+        <option value="person">One person's favorites</option></select></div>
+      <div class="field"><label for="bkPerson">Whose</label><select id="bkPerson"></select></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="bkImages">Photos</label><select id="bkImages">
+        <option value="full">Large photo per recipe</option><option value="thumb">Small photo</option>
+        <option value="none">No photos (saves ink)</option></select></div>
+      <div class="field"><label for="bkGroup">Organise by</label><select id="bkGroup">
+        <option value="dish">Course</option><option value="cuisine">Cuisine</option><option value="alpha">A → Z</option></select></div>
+    </div>
+    <label class="check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="bkNotes" checked>
+      Include our notes and ratings</label>
+    <div class="note" style="margin-top:14px">Photos are pulled live from the recipe sources, so stay online while
+      the book builds. Every recipe keeps its web link — clickable in the PDF, and printed underneath for paper.</div>
+    <div id="bkStatus" style="margin-top:12px"></div>
+  </div>
+  <div class="dlg-foot"><button class="btn primary" id="bkBuild">Build the book</button>
+    <span class="grow"></span><button class="btn ghost" id="bkCancel">Cancel</button></div>
+</dialog>
+
+<div id="book"></div>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-/* ══════════════════════════════════════════════════════════════════
-   Family Cookbook — single-file recipe keeper + weekly suggester.
-   Storage: localStorage. Suggestions: TheMealDB (free public API),
-   with a bundled offline fallback list.
-   ══════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════════
+   Family Cookbook — recipe discovery, per-person taste, printable book.
+   Single device by design: everything lives in this browser, API keys
+   included, so there is no server, no login and nothing to sync.
+   ══════════════════════════════════════════════════════════════════════ */
 
 const LS = {
-  recipes: 'fc.recipes.v1',
-  prefs:   'fc.prefs.v1',
-  picks:   'fc.picks.v1',
-  seen:    'fc.seen.v1',
-  theme:   'fc.theme.v1'
-};
-const API = 'https://www.themealdb.com/api/json/v1/1/';
-
-const CUISINES = ['American','British','Canadian','Chinese','Croatian','Dutch','Egyptian','Filipino','French',
-  'Greek','Indian','Irish','Italian','Jamaican','Japanese','Kenyan','Malaysian','Mexican','Moroccan','Polish',
-  'Portuguese','Russian','Spanish','Thai','Tunisian','Turkish','Vietnamese'];
-const CATEGORIES = ['Beef','Chicken','Pork','Lamb','Seafood','Pasta','Vegetarian','Vegan','Side','Starter',
-  'Breakfast','Dessert','Miscellaneous','Goat'];
-
-/* Hard dietary filters. A rule drops a recipe when any of its terms appears in the ingredients.
-   Matching is word-start anchored with a short suffix window, so "ham" won't hit "graham"
-   and "egg" won't hit "eggplant", while "anchov" still catches "anchovies". */
-const FISH      = ['fish','salmon','tuna','cod','haddock','anchov','sardine','pilchard','mackerel','trout',
-                   'herring','kipper','halibut','snapper','tilapia','bass','pollock','whitebait','caviar','roe'];
-const SHELLFISH = ['shrimp','prawn','crab','lobster','clam','mussel','oyster','scallop','crayfish','squid',
-                   'calamari','octopus','cockle','langoustine'];
-const MEAT      = ['beef','steak','chicken','pork','bacon','ham','gammon','lamb','mutton','veal','turkey','duck',
-                   'sausage','chorizo','pancetta','prosciutto','pepperoni','salami','goat','venison','rabbit',
-                   'brisket','oxtail','liver','kidney','tripe','lard','gelatin','suet','meat','poultry',
-                   'chicken stock','beef stock','worcestershire'];
-const DIET_RULES = [
-  {key:'vegetarian', label:'Vegetarian',      terms:[...MEAT, ...FISH, ...SHELLFISH]},
-  {key:'vegan',      label:'Vegan',           terms:[...MEAT, ...FISH, ...SHELLFISH,'milk','cream','butter','cheese','yogurt','yoghurt','egg','honey','ghee','custard','mayonnaise']},
-  {key:'noPork',     label:'No pork',         terms:['pork','bacon','ham','prosciutto','pancetta','chorizo','lard','pepperoni','salami','gammon']},
-  {key:'noBeef',     label:'No beef',         terms:['beef','steak','veal','brisket','oxtail','ground beef']},
-  {key:'noSeafood',  label:'No fish/seafood', terms:[...FISH, ...SHELLFISH]},
-  {key:'noShellfish',label:'No shellfish',    terms:SHELLFISH},
-  {key:'noDairy',    label:'No dairy',        terms:['milk','cream','butter','cheese','yogurt','yoghurt','ghee','custard','mozzarella','parmesan','cheddar','ricotta','mascarpone','creme fraiche']},
-  {key:'noEggs',     label:'No eggs',         terms:['egg','mayonnaise','meringue']},
-  {key:'noNuts',     label:'No nuts',         terms:['peanut','almond','cashew','walnut','pecan','pistachio','hazelnut','macadamia','nutella','praline','pine nut']},
-  {key:'noGluten',   label:'No gluten',       terms:['flour','bread','pasta','spaghetti','noodle','breadcrumb','couscous','barley','soy sauce','pastry','tortilla','cracker','panko','semolina','beer','biscuit','lasagne','lasagna']},
-  {key:'noSpicy',    label:'Not spicy',       terms:['chilli','chili','cayenne','jalapeno','habanero','sriracha','harissa','hot sauce','peri peri','scotch bonnet','red pepper flakes']},
-  {key:'noAlcohol',  label:'No alcohol',      terms:['wine','beer','rum','whisky','whiskey','vodka','brandy','sherry','bourbon','liqueur','cognac','marsala','vermouth']},
-  {key:'noMushroom', label:'No mushrooms',    terms:['mushroom','portobello','shiitake','porcini']}
-];
-const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const termRx = terms => new RegExp('\\b(?:' + terms.map(rxEsc).join('|') + ')[a-z]{0,3}\\b', 'i');
-DIET_RULES.forEach(r => r.rx = termRx(r.terms));
-
-/* Offline fallback ideas — links go to a web search, so they never 404. */
-const FALLBACK = [
-  ['Sheet-pan chicken thighs with lemon and potatoes','Chicken','American'],
-  ['Weeknight beef and broccoli','Beef','Chinese'],
-  ['Cacio e pepe','Pasta','Italian'],
-  ['Chicken tikka masala','Chicken','Indian'],
-  ['Black bean and sweet potato tacos','Vegetarian','Mexican'],
-  ['Shakshuka','Breakfast','Moroccan'],
-  ['Garlic butter shrimp scampi','Seafood','Italian'],
-  ['Chicken pot pie','Chicken','American'],
-  ['Pad thai','Pasta','Thai'],
-  ['Baked ziti','Pasta','Italian'],
-  ['Carnitas with quick pickled onions','Pork','Mexican'],
-  ['Chana masala','Vegetarian','Indian'],
-  ['Beef chili with cornbread','Beef','American'],
-  ['Teriyaki salmon rice bowls','Seafood','Japanese'],
-  ['Greek lemon chicken and orzo','Chicken','Greek'],
-  ['Mushroom risotto','Vegetarian','Italian'],
-  ['Pork banh mi bowls','Pork','Vietnamese'],
-  ['Chicken shawarma with garlic sauce','Chicken','Turkish'],
-  ['Butternut squash soup','Vegetarian','American'],
-  ['Fish tacos with slaw','Seafood','Mexican'],
-  ['Shepherd\'s pie','Lamb','Irish'],
-  ['Kung pao chicken','Chicken','Chinese'],
-  ['Margherita pizza','Vegetarian','Italian'],
-  ['Beef bulgogi','Beef','Japanese'],
-  ['Red lentil dal','Vegetarian','Indian'],
-  ['Croque monsieur','Pork','French'],
-  ['Chicken enchiladas verdes','Chicken','Mexican'],
-  ['Spanish tortilla','Vegetarian','Spanish'],
-  ['Coconut curry noodle soup','Pasta','Thai'],
-  ['Roast pork loin with apples','Pork','British'],
-  ['Falafel bowls with tahini','Vegetarian','Egyptian'],
-  ['Chicken adobo','Chicken','Filipino'],
-  ['Beef stroganoff','Beef','Russian'],
-  ['Lemon herb roast chicken','Chicken','French'],
-  ['Caprese orzo salad','Pasta','Italian'],
-  ['Jerk chicken with rice and peas','Chicken','Jamaican'],
-  ['Miso glazed eggplant','Vegetarian','Japanese'],
-  ['Sausage and peppers hoagies','Pork','American'],
-  ['Tuscan white bean stew','Vegetarian','Italian'],
-  ['Honey garlic pork chops','Pork','American']
-];
-
-const DEFAULT_PREFS = {
-  members: [], cuisines: [], categories: [],
-  diet: {}, avoid: [], love: [],
-  adventure: 40, weeklyCount: 10, repeatWeeks: 12,
-  relay: ''            // optional personal Cloudflare Worker that makes link-fetching reliable
+  saved:'fc2.saved', people:'fc2.people', votes:'fc2.votes', cfg:'fc2.cfg',
+  cache:'fc2.cache', quota:'fc2.quota', theme:'fc2.theme', ui:'fc2.ui'
 };
 
-/* ─────────────── storage ─────────────── */
-const read = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
-const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast('Storage full — export a backup and trim old recipes.'); } };
+/* ───────── vocabulary ─────────
+   [canonical, label, TheMealDB, Spoonacular/Edamam]. TheMealDB's area list is
+   mostly dead — of 195 areas only 29 hold recipes, and American, French and
+   Indian hold none. '' means "this source can't serve that", so we don't ask
+   and don't show an empty screen. */
+const CUISINES = [
+  ['american','American',            '',          'american'],
+  ['british','British',              'British',   'british'],
+  ['caribbean','Caribbean',          'Jamaican',  'caribbean'],
+  ['chinese','Chinese',              'Chinese',   'chinese'],
+  ['eastern european','Eastern European','Polish','eastern european'],
+  ['french','French',                '',          'french'],
+  ['german','German',                '',          'german'],
+  ['greek','Greek',                  'Greek',     'greek'],
+  ['indian','Indian',                '',          'indian'],
+  ['irish','Irish',                  'Irish',     'irish'],
+  ['italian','Italian',              'Italian',   'italian'],
+  ['japanese','Japanese',            'Japanese',  'japanese'],
+  ['korean','Korean',                '',          'korean'],
+  ['mediterranean','Mediterranean',  'Greek',     'mediterranean'],
+  ['mexican','Mexican',              'Mexican',   'mexican'],
+  ['middle eastern','Middle Eastern','Turkish',   'middle eastern'],
+  ['moroccan','Moroccan',            'Moroccan',  'african'],
+  ['nordic','Nordic',                '',          'nordic'],
+  ['filipino','Filipino',            'Filipino',  ''],
+  ['malaysian','Malaysian',          'Malaysian', ''],
+  ['portuguese','Portuguese',        'Portuguese',''],
+  ['russian','Russian',              'Russian',   'eastern european'],
+  ['spanish','Spanish',              'Spanish',   'spanish'],
+  ['thai','Thai',                    'Thai',      'thai'],
+  ['vietnamese','Vietnamese',        'Vietnamese','vietnamese']
+];
+const DISHES = [
+  ['main course','Main course','',          'main course'],
+  ['starter','Starter',        'Starter',   'appetizer'],
+  ['side','Side dish',         'Side',      'side dish'],
+  ['salad','Salad',            '',          'salad'],
+  ['soup','Soup',              '',          'soup'],
+  ['breakfast','Breakfast',    'Breakfast', 'breakfast'],
+  ['pasta','Pasta',            'Pasta',     'pasta'],
+  ['seafood','Seafood',        'Seafood',   ''],
+  ['chicken','Chicken',        'Chicken',   ''],
+  ['beef','Beef',              'Beef',      ''],
+  ['pork','Pork',              'Pork',      ''],
+  ['vegetarian','Vegetarian',  'Vegetarian',''],
+  ['dessert','Dessert',        'Dessert',   'dessert'],
+  ['bread','Bread',            '',          'bread']
+];
+const DIETS = [
+  ['vegetarian','Vegetarian','vegetarian','vegetarian'],
+  ['vegan','Vegan','vegan','vegan'],
+  ['gluten free','Gluten free','gluten free','gluten-free'],
+  ['dairy free','Dairy free','','dairy-free'],
+  ['pescatarian','Pescatarian','','pescatarian']
+];
 
-let recipes = read(LS.recipes, []);
-let prefs   = Object.assign({}, DEFAULT_PREFS, read(LS.prefs, {}));
-let picks   = read(LS.picks, null);            // {week, ids:[], items:[]}
-let seen    = read(LS.seen, []);               // [{id, week}]
+/* Hard filters. Word-start anchored with a short suffix window, so "ham"
+   misses "graham" and "egg" misses "eggplant", while "anchov" still catches
+   "anchovies". */
+const FISH = ['fish','salmon','tuna','cod','haddock','anchov','sardine','pilchard','mackerel','trout',
+  'herring','kipper','halibut','snapper','tilapia','pollock','caviar','roe'];
+const SHELL = ['shrimp','prawn','crab','lobster','clam','mussel','oyster','scallop','crayfish','squid',
+  'calamari','octopus','cockle'];
+const MEAT = ['beef','steak','chicken','pork','bacon','ham','gammon','lamb','mutton','veal','turkey','duck',
+  'sausage','chorizo','pancetta','prosciutto','pepperoni','salami','goat','venison','rabbit','brisket',
+  'oxtail','liver','kidney','tripe','lard','gelatin','suet','meat','poultry','worcestershire'];
+const RULES = [
+  {key:'vegetarian',label:'Vegetarian',terms:[...MEAT,...FISH,...SHELL]},
+  {key:'vegan',label:'Vegan',terms:[...MEAT,...FISH,...SHELL,'milk','cream','butter','cheese','yogurt','yoghurt','egg','honey','ghee','custard','mayonnaise']},
+  {key:'noPork',label:'No pork',terms:['pork','bacon','ham','prosciutto','pancetta','chorizo','lard','pepperoni','salami','gammon']},
+  {key:'noBeef',label:'No beef',terms:['beef','steak','veal','brisket','oxtail']},
+  {key:'noSeafood',label:'No fish or seafood',terms:[...FISH,...SHELL]},
+  {key:'noShellfish',label:'No shellfish',terms:SHELL},
+  {key:'noDairy',label:'No dairy',terms:['milk','cream','butter','cheese','yogurt','yoghurt','ghee','custard','mozzarella','parmesan','cheddar','ricotta','mascarpone']},
+  {key:'noEggs',label:'No eggs',terms:['egg','mayonnaise','meringue']},
+  {key:'noNuts',label:'No nuts',terms:['peanut','almond','cashew','walnut','pecan','pistachio','hazelnut','macadamia','nutella','praline','pine nut']},
+  {key:'noGluten',label:'No gluten',terms:['flour','bread','pasta','spaghetti','noodle','breadcrumb','couscous','barley','soy sauce','pastry','tortilla','cracker','panko','semolina','lasagne','lasagna']},
+  {key:'noSpicy',label:'Not spicy',terms:['chilli','chili','cayenne','jalapeno','habanero','sriracha','harissa','hot sauce','peri peri','scotch bonnet','red pepper flakes']},
+  {key:'noAlcohol',label:'No alcohol',terms:['wine','beer','rum','whisky','whiskey','vodka','brandy','sherry','bourbon','liqueur','cognac','marsala','vermouth']},
+  {key:'noMushroom',label:'No mushrooms',terms:['mushroom','portobello','shiitake','porcini']}
+];
+const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const termRx = t => new RegExp('\\b(?:'+t.map(rxEsc).join('|')+')[a-z]{0,3}\\b','i');
+RULES.forEach(r => r.rx = termRx(r.terms));
 
-const saveRecipes = () => { write(LS.recipes, recipes); refreshBook(); refreshStats(); };
-const savePrefs   = () => write(LS.prefs, prefs);
+/* Ingredients too common to say anything about taste. */
+const STAPLES = new Set(['salt','pepper','water','oil','sugar','flour','butter','milk','eggs','egg',
+  'olive oil','vegetable oil','sunflower oil','black pepper','plain flour','caster sugar','cold water',
+  'boiling water','sea salt','vinegar']);
+/* Stripped before naming an ingredient, so "1 lb skinless chicken breast" becomes
+   "chicken breast" rather than the meaningless "breast". */
+const MEASURE_WORDS = new Set(['cup','cups','tbsp','tbsps','tsp','tsps','tablespoon','tablespoons',
+  'teaspoon','teaspoons','gram','grams','g','kg','oz','ounce','ounces','pound','pounds','lb','lbs','ml',
+  'l','litre','litres','liter','pinch','dash','can','cans','tin','tins','jar','packet','package','pkg',
+  'slice','slices','clove','cloves','bunch','sprig','sprigs','handful','piece','pieces','large','small',
+  'medium','fresh','freshly','ground','chopped','sliced','diced','minced','grated','crushed','beaten',
+  'melted','softened','peeled','finely','roughly','thinly','extra','virgin','plain','whole','half',
+  'skinless','boneless','optional','to','of','a','an','the','and','or','for','into','cut','about']);
+/** The distinctive part of an ingredient line, e.g. "chicken breast". */
+function ingredientName(line){
+  const words = norm(line).replace(/\([^)]*\)/g,' ').replace(/[^a-z ]/g,' ').split(/\s+/)
+    .filter(w => w.length>2 && !MEASURE_WORDS.has(w));
+  if(!words.length) return '';
+  const name = words.slice(-2).join(' ');
+  return STAPLES.has(name) || STAPLES.has(words[words.length-1]) ? '' : name;
+}
 
-/* ─────────────── helpers ─────────────── */
-const $  = s => document.querySelector(s);
+/* ───────── storage ───────── */
+const read = (k,fb) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):fb; }catch{ return fb; } };
+const write = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }
+  catch(e){ toast('Storage full — clear the recipe cache in Settings.'); } };
+
+let saved  = read(LS.saved, []);
+let people = read(LS.people, []);
+let votes  = read(LS.votes, []);
+let cfg    = Object.assign({useMdb:true, spoonKey:'', edamamId:'', edamamKey:''}, read(LS.cfg,{}));
+let cache  = read(LS.cache, {});
+let ui     = Object.assign({activeId:null, eating:[]}, read(LS.ui,{}));
+
+const saveAll = () => { write(LS.saved,saved); write(LS.people,people); write(LS.votes,votes); write(LS.ui,ui); };
+
+/* ───────── helpers ───────── */
+const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const norm = s => String(s ?? '').toLowerCase().trim();
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const norm = s => String(s??'').toLowerCase().trim();
+const clean = s => String(s??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const hostOf = u => { try{ return new URL(u).hostname.replace(/^www\./,''); }catch{ return ''; } };
+const dishKey = t => norm(t).replace(/[^a-z0-9 ]/g,'')
+  .replace(/\b(the|a|an|with|and|of|style|easy|best|homemade|recipe)\b/g,'')
+  .replace(/([a-z])\1+/g,'$1').replace(/\s+/g,'');
+let toastT;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
+function status(sel,html,kind){ $(sel).innerHTML = html?`<div class="note ${kind||''}">${html}</div>`:''; }
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];} return a; };
 
-let toastTimer;
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-}
-function weekKey(d = new Date()){
-  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
-  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
-  return t.getUTCFullYear() + '-W' + String(Math.ceil(((t - y0) / 86400000 + 1) / 7)).padStart(2, '0');
-}
-function daysToMonday(){
-  const d = new Date(), day = (d.getDay() + 6) % 7;   // Mon = 0
-  return 7 - day;
-}
-function hash(str){ let h = 2166136261; for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function shuffle(arr, rand){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function fmtDate(ts){ return ts ? new Date(ts).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'}) : ''; }
-function hostOf(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch { return ''; } }
+/* ───────── derived fields ───────── */
+const HARD_TECH = [/\btemper/i,/\blaminat/i,/\bproof/i,/\bferment/i,/\bcaramelis|caramelize/i,/\bdeglaz/i,
+  /\bemulsif/i,/\bconfit\b/i,/\bclarif/i,/\brender/i,/\btruss/i,/\bfillet|debone|butterfly\b/i,
+  /\bjulienne|brunoise\b/i,/\breduce by\b/i,/\bflamb/i,/\bknead/i,/\bblind bake\b/i,
+  /\bdouble boiler|bain.?marie|water bath\b/i,/\bstiff peaks?\b/i,/\broux\b/i,/\bpipe|piping\b/i,
+  /\broll (out|into)\b/i,/\bbrais/i];
+const MILD_TECH = [/\bblanch/i,/\bfold (in|the|gently)/i,/\bwhip|whisk until\b/i,/\bseparate the eggs?\b/i,
+  /\bbrine\b/i,/\bstuff\b/i,/\blayer\b/i,/\bstrain\b/i,/\bsear\b/i,/\bmarinate\b/i,/\bskim\b/i];
+const APPLIANCE = /\b(stand mixer|food processor|thermometer|mandoline|piping bag|deep fryer|mortar|ramekin|springform)\b/i;
+const OVERNIGHT = /\b(overnight|next day|8 hours|12 hours|24 hours|at least (4|5|6|8|12) hours)\b/i;
+const PASSIVE = /\b(slow cooker|crock ?pot|pressure cooker|instant pot)\b/i;
 
-/* ─────────────── recipe model ─────────────── */
-function makeRecipe(o = {}){
+/* Sources format instructions wildly differently — some give 20 numbered steps,
+   others one wall of text. Without regrouping, step count measures the source's
+   formatting rather than the recipe, which would poison the effort score. */
+function splitSteps(raw){
+  const chunks = String(raw||'').split(/\r?\n+/)
+    .map(s=>s.replace(/^\s*(step\s*)?\d+[.):]?\s*/i,'').trim()).filter(s=>s.length>3);
+  const out=[];
+  for(const c of chunks){
+    if(c.length<=180){ out.push(c); continue; }
+    const sentences = c.match(/[^.!?]+[.!?]*/g)||[c];
+    let buf='';
+    for(const s of sentences){ buf+=s; if(buf.length>=110){ out.push(buf.trim()); buf=''; } }
+    if(buf.trim().length>3) out.push(buf.trim());
+  }
+  return out;
+}
+/** 1 (barely cooking) … 5 (weekend project). */
+function effortOf(ing, steps, minutes){
+  const body = steps.join(' ');
+  let s = 0;
+  s += ing.length<=5?0 : ing.length<=8?0.8 : ing.length<=11?1.5 : ing.length<=15?2.1 : 2.6;
+  s += steps.length<=3?0 : steps.length<=5?0.7 : steps.length<=8?1.4 : steps.length<=12?2.1 : 2.6;
+  const hard = HARD_TECH.reduce((n,rx)=>n+(rx.test(body)?1:0),0);
+  const mild = MILD_TECH.reduce((n,rx)=>n+(rx.test(body)?1:0),0);
+  s += Math.min(2.2, hard*0.5 + mild*0.22);
+  if(APPLIANCE.test(body)) s += 0.5;
+  // Long only counts against you if you have to stand there for it.
+  if(PASSIVE.test(body)) s += 0.25;
+  else if(OVERNIGHT.test(body)) s += 1.4;
+  else if(minutes>=180) s += 1.1;
+  else if(minutes>=90) s += 0.6;
+  else if(minutes>=45) s += 0.25;
+  return s<=1.5?1 : s<=3?2 : s<=4.4?3 : s<=5.8?4 : 5;
+}
+/** Last resort when a source gives no time: read the clock out of the steps. */
+function minutesOf(steps, ing){
+  const body = steps.join(' ');
+  let total=0, longest=0, m;
+  const re=/(\d+)\s*(?:to|-|–|or)?\s*(\d+)?\s*(hours?|hrs?|minutes?|mins?)/gi;
+  while((m=re.exec(body))){
+    const n=Math.max(+m[1]||0,+m[2]||0);
+    const mins=/h/i.test(m[3])?n*60:n;
+    if(mins>0&&mins<=720){ total+=mins; longest=Math.max(longest,mins); }
+  }
+  const cooking = total ? Math.round((total+longest)/2) : 0;
+  const guess = cooking + Math.min(30, Math.round(ing.length*1.5));
+  return guess>0 ? Math.min(600,guess) : null;
+}
+function normalize(o){
+  const ingredients=(o.ingredients||[]).map(clean).filter(Boolean);
+  const steps=(o.steps||[]).map(clean).filter(s=>s.length>3);
+  let minutes=o.minutes||null, timeEstimated=false;
+  if(!minutes){ minutes=minutesOf(steps,ingredients); timeEstimated=!!minutes; }
   return {
-    id: o.id || uid(),
-    title: o.title || 'Untitled recipe',
-    source: o.source || '',
-    image: o.image || '',
-    time: o.time || '',
-    serves: o.serves || '',
-    cuisine: o.cuisine || '',
-    category: o.category || '',
-    tags: (o.tags || []).filter(Boolean),
-    ingredients: o.ingredients || [],
-    steps: o.steps || [],
-    notes: o.notes || '',
-    rating: o.rating || 0,
-    favorite: !!o.favorite,
-    cooked: o.cooked || 0,
-    lastCooked: o.lastCooked || null,
-    added: o.added || Date.now(),
-    extId: o.extId || null          // TheMealDB id, so we never re-suggest a saved dish
+    id:o.id, source:o.source, title:clean(o.title), image:o.image||'', url:o.url||'',
+    cuisines:(o.cuisines||[]).map(norm).filter(Boolean),
+    dishTypes:(o.dishTypes||[]).map(norm).filter(Boolean),
+    diets:(o.diets||[]).map(norm).filter(Boolean),
+    minutes, timeEstimated, servings:o.servings||null,
+    ingredients, steps, hasSteps:steps.length>0,
+    effort:effortOf(ingredients,steps,minutes), attribution:o.attribution||null
   };
 }
-const savedExtIds = () => new Set(recipes.map(r => r.extId).filter(Boolean));
 
-/* ─────────────── views ─────────────── */
-function show(view){
-  $$('.view').forEach(v => v.hidden = v.id !== 'view-' + view);
-  $$('#tabs button').forEach(b => b.setAttribute('aria-current', String(b.dataset.view === view)));
-  window.scrollTo({top:0, behavior:'smooth'});
-  if (view === 'picks') ensurePicks();
-  if (view === 'prefs') refreshStats();
-}
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.view); });
-document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) show(g.dataset.goto); });
+/* ───────── sources (called straight from the browser) ───────── */
+const MDB='https://www.themealdb.com/api/json/v1/1/';
+const jget = async (u,h) => { const r=await fetch(u,{headers:h||{}});
+  if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); };
+const vlook = (rows,key,col) => { const r=rows.find(x=>x[0]===key); return r?r[col]:''; };
 
-/* theme */
-function applyTheme(t){ document.documentElement.dataset.theme = t; write(LS.theme, t); }
-applyTheme(read(LS.theme, matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-$('#themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-
-/* ═══════════════ COOKBOOK ═══════════════ */
-let filterTag = null, favOnly = false;
-
-function allTags(){
-  const m = new Map();
-  recipes.forEach(r => (r.tags || []).forEach(t => m.set(t, (m.get(t) || 0) + 1)));
-  return Array.from(m.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-}
-function refreshBook(){
-  const q = norm($('#search').value);
-  let list = recipes.slice();
-
-  if (q) list = list.filter(r => norm([r.title, r.notes, r.cuisine, r.category, (r.tags||[]).join(' '),
-    (r.ingredients||[]).join(' ')].join(' ')).includes(q));
-  if (filterTag) list = list.filter(r => (r.tags || []).includes(filterTag));
-  if (favOnly) list = list.filter(r => r.favorite);
-
-  const by = $('#sortBy').value;
-  const cmp = {
-    added:  (a,b) => b.added - a.added,
-    alpha:  (a,b) => a.title.localeCompare(b.title),
-    rating: (a,b) => (b.rating - a.rating) || (b.added - a.added),
-    cooked: (a,b) => (b.cooked - a.cooked) || (b.added - a.added),
-    recent: (a,b) => (b.lastCooked || 0) - (a.lastCooked || 0)
-  }[by];
-  list.sort(cmp);
-
-  $('#bookCount').textContent = recipes.length
-    ? `${recipes.length} recipe${recipes.length === 1 ? '' : 's'} saved · showing ${list.length}`
-    : 'No recipes saved yet — import a link or add one by hand.';
-
-  // tag filter chips
-  const tf = $('#tagFilter');
-  const tags = allTags();
-  tf.innerHTML = tags.length
-    ? tags.map(([t, n]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${t === filterTag}">${esc(t)} <span class="muted">${n}</span></button>`).join('')
-    : '<span class="tiny muted">Tags you add to recipes show up here as filters.</span>';
-
-  const grid = $('#bookGrid');
-  if (!list.length){
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
-      <div class="big">🥣</div>
-      <p>${recipes.length ? 'Nothing matches that filter.' : 'Your cookbook is empty.'}</p>
-      <button class="btn primary" data-goto="${recipes.length ? 'book' : 'add'}" style="margin-top:6px">
-        ${recipes.length ? 'Clear filters' : 'Add your first recipe'}</button></div>`;
-    if (recipes.length) grid.querySelector('.btn').onclick = () => {
-      $('#search').value = ''; filterTag = null; favOnly = false;
-      $('#favOnly').setAttribute('aria-pressed','false'); refreshBook();
-    };
-    return;
+function mdbNorm(m){
+  const ing=[];
+  for(let i=1;i<=20;i++){
+    const n=(m['strIngredient'+i]||'').trim(), q=(m['strMeasure'+i]||'').trim();
+    if(n) ing.push((q?q+' ':'')+n);
   }
-  grid.innerHTML = list.map(r => cardHTML(r, false)).join('');
+  return normalize({ id:'mdb:'+m.idMeal, source:'themealdb', title:m.strMeal, image:m.strMealThumb,
+    url:m.strSource||m.strYoutube||('https://www.themealdb.com/meal/'+m.idMeal),
+    cuisines:m.strArea?[m.strArea]:[], dishTypes:m.strCategory?[m.strCategory]:[],
+    ingredients:ing, steps:splitSteps(m.strInstructions),
+    attribution:{name:'TheMealDB',url:'https://www.themealdb.com'} });
 }
-function cardHTML(r, isPick){
+async function mdbSearch(f){
+  if(!cfg.useMdb) return [];
+  if(f.q){ const j=await jget(MDB+'search.php?s='+encodeURIComponent(f.q)); return (j.meals||[]).map(mdbNorm); }
+  const c = f.cuisine && vlook(CUISINES,f.cuisine,2);
+  const d = f.dish && vlook(DISHES,f.dish,2);
+  if(f.cuisine && !c) return [];             // this source simply has none
+  if(f.dish && !d && !c) return [];
+  const path = c ? 'filter.php?a='+encodeURIComponent(c)
+             : d ? 'filter.php?c='+encodeURIComponent(d) : 'search.php?s=';
+  const j = await jget(MDB+path);
+  const stubs = shuffle(j.meals||[]).slice(0, f.n||14);
+  const out = await Promise.all(stubs.map(async s=>{
+    const id='mdb:'+s.idMeal;
+    if(cache[id]) return cache[id];
+    try{ const d2=await jget(MDB+'lookup.php?i='+s.idMeal); return d2.meals?mdbNorm(d2.meals[0]):null; }
+    catch{ return null; }
+  }));
+  return out.filter(Boolean);
+}
+
+/* Spoonacular is the only source with real times AND full steps — and the only
+   one we have to ration (50 points/day free). */
+const QUOTA_CAP = 44;
+function quota(){
+  const q = read(LS.quota,{d:'',used:0});
+  const today = new Date().toISOString().slice(0,10);
+  return q.d===today ? q : {d:today, used:0};
+}
+function spend(points){
+  const q=quota();
+  if(q.used+points>QUOTA_CAP) return false;
+  q.used+=points; write(LS.quota,q); paintQuota();
+  return true;
+}
+async function spoonSearch(f){
+  if(!cfg.spoonKey) return [];
+  const n=Math.min(f.n||12,20);
+  const p=new URLSearchParams({apiKey:cfg.spoonKey,number:String(n),addRecipeInformation:'true',
+    fillIngredients:'true',instructionsRequired:'true',sort:f.q?'popularity':'random'});
+  if(f.q) p.set('query',f.q);
+  const c=f.cuisine&&vlook(CUISINES,f.cuisine,3); if(c) p.set('cuisine',c);
+  const d=f.dish&&vlook(DISHES,f.dish,3); if(d) p.set('type',d);
+  const di=f.diet&&vlook(DIETS,f.diet,2); if(di) p.set('diet',di);
+  if(f.maxTime) p.set('maxReadyTime',String(f.maxTime));
+  if(!spend(Math.ceil(1+n*0.02))) throw new Error('daily Spoonacular budget used up');
+  const j=await jget('https://api.spoonacular.com/recipes/complexSearch?'+p);
+  return (j.results||[]).map(r=>normalize({
+    id:'sp:'+r.id, source:'spoonacular', title:r.title, image:r.image,
+    url:r.sourceUrl||r.spoonacularSourceUrl, cuisines:r.cuisines, dishTypes:r.dishTypes,
+    diets:[...(r.diets||[]), r.vegetarian&&'vegetarian', r.vegan&&'vegan',
+           r.glutenFree&&'gluten free', r.dairyFree&&'dairy free'].filter(Boolean),
+    minutes:r.readyInMinutes, servings:r.servings,
+    ingredients:(r.extendedIngredients||[]).map(i=>i.original),
+    steps:(r.analyzedInstructions||[]).flatMap(b=>(b.steps||[]).map(s=>s.step)),
+    attribution:{name:'spoonacular',url:'https://spoonacular.com/food-api'} }));
+}
+/* Edamam doesn't license cooking steps — ingredients plus a link only. */
+async function edamamSearch(f){
+  if(!cfg.edamamId||!cfg.edamamKey) return [];
+  const p=new URLSearchParams({type:'public',app_id:cfg.edamamId,app_key:cfg.edamamKey,
+    q:f.q||f.cuisine||'dinner'});
+  const c=f.cuisine&&vlook(CUISINES,f.cuisine,3); if(c) p.append('cuisineType',c);
+  const d=f.dish&&vlook(DISHES,f.dish,3); if(d) p.append('dishType',d);
+  const di=f.diet&&vlook(DIETS,f.diet,3); if(di) p.append('health',di);
+  if(f.maxTime) p.append('time','1-'+f.maxTime);
+  const j=await jget('https://api.edamam.com/api/recipes/v2?'+p,{'Edamam-Account-User':'family-cookbook'});
+  return (j.hits||[]).slice(0,f.n||12).map(h=>{ const r=h.recipe;
+    return normalize({ id:'ed:'+((r.uri||'').split('#recipe_')[1]||uid()), source:'edamam',
+      title:r.label, image:r.image, url:r.url, cuisines:r.cuisineType, dishTypes:r.dishType,
+      diets:[...(r.dietLabels||[]),...(r.healthLabels||[])].slice(0,8),
+      minutes:r.totalTime>0?Math.round(r.totalTime):null, servings:r.yield?Math.round(r.yield):null,
+      ingredients:r.ingredientLines||[], steps:[],
+      attribution:{name:r.source||'Edamam',url:r.url} }); });
+}
+
+/* Browsed recipes are cached so re-searching is free; saved ones live in
+   `saved` and are never evicted. */
+function cacheAll(list){
+  list.forEach(r=>cache[r.id]=r);
+  const keys=Object.keys(cache);
+  if(keys.length>400) keys.slice(0,keys.length-400).forEach(k=>delete cache[k]);
+  write(LS.cache,cache);
+}
+async function searchAll(f){
+  const jobs=[['themealdb',mdbSearch(f)],['spoonacular',spoonSearch(f)],['edamam',edamamSearch(f)]];
+  const res=await Promise.allSettled(jobs.map(j=>j[1]));
+  const notes={}, all=[];
+  res.forEach((r,i)=>{ const name=jobs[i][0];
+    if(r.status==='fulfilled'){ if(r.value.length) notes[name]=r.value.length; all.push(...r.value); }
+    else notes[name]='⚠ '+r.reason.message; });
+  // Same dish twice: keep the copy with real instructions, then a real time.
+  const best=new Map();
+  for(const r of all){
+    const k=dishKey(r.title), prev=best.get(k);
+    const sc=x=>(x.hasSteps?2:0)+(x.minutes&&!x.timeEstimated?1:0);
+    if(!prev||sc(r)>sc(prev)) best.set(k,r);
+  }
+  let out=[...best.values()];
+  if(f.maxTime) out=out.filter(r=>!r.minutes||r.minutes<=f.maxTime);
+  if(f.maxEffort) out=out.filter(r=>r.effort<=f.maxEffort);
+  if(f.needSteps) out=out.filter(r=>r.hasSteps);
+  cacheAll(out);
+  return {results:out, notes};
+}
+
+/* ───────── people & taste ───────── */
+const COLORS=['#b4562f','#3f7d54','#3a6ea5','#8d5a9e','#b0872a','#ab4a68','#4b8f8c','#7a6f66'];
+const personById = id => people.find(p=>p.id===id);
+const activePerson = () => personById(ui.activeId) || people[0] || null;
+const eatingPeople = () => {
+  const list=(ui.eating||[]).map(personById).filter(Boolean);
+  return list.length ? list : (activePerson()?[activePerson()]:[]);
+};
+function addPerson(name){
+  const p={id:uid(), name:name.trim(), color:COLORS[people.length%COLORS.length],
+    diet:{}, avoid:[], love:[], cuisines:[]};
+  people.push(p); ui.activeId=p.id;
+  if(!(ui.eating||[]).length) ui.eating=[p.id];
+  saveAll(); return p;
+}
+
+/* Hard rules are the union of everyone eating — if one person can't have nuts,
+   nobody gets a nut dish. Soft tastes get blended instead. */
+function blockedFor(diners, r){
+  const hay = norm(r.ingredients.join(' | ')+' | '+r.title+' | '+r.dishTypes.join(' '))
+    .replace(/\b(?:red |white |rice )?wine vinegar\b/g,'vinegar');
+  for(const p of diners){
+    for(const rule of RULES) if(p.diet&&p.diet[rule.key]&&rule.rx.test(hay)) return rule.label+' — '+p.name;
+    const avoid=(p.avoid||[]).filter(Boolean);
+    if(avoid.length&&termRx(avoid.map(norm)).test(hay)) return p.name+' avoids an ingredient';
+  }
+  return null;
+}
+const voteKey = r => dishKey(r.title);
+const voteOf = (personId,r) => (votes.find(v=>v.personId===personId&&v.key===voteKey(r))||{}).v||0;
+
+/* Features a taste can attach to. Ingredient words are trimmed to distinctive
+   ones — learning that someone "likes salt" is noise. */
+function featuresOf(r){
+  const f=[];
+  r.cuisines.forEach(c=>f.push('cuisine:'+c));
+  r.dishTypes.forEach(d=>f.push('dish:'+d));
+  f.push('effort:'+r.effort);
+  if(r.minutes) f.push('time:'+(r.minutes<=20?'fast':r.minutes<=45?'medium':'slow'));
+  r.ingredients.forEach(line=>{ const n=ingredientName(line); if(n) f.push('ing:'+n); });
+  return [...new Set(f)];
+}
+/** Turn a feature key into something a person would actually say. */
+function prettyFeature(f){
+  const i=f.indexOf(':'), kind=f.slice(0,i), val=f.slice(i+1);
+  if(kind==='cuisine') return val+' food';
+  if(kind==='dish') return val.replace(/s$/,'')+' dishes';
+  if(kind==='effort') return 'effort '+val+'/5';
+  if(kind==='time') return val==='fast'?'quick meals' : val==='slow'?'longer cooks' : 'medium-length cooks';
+  return val;
+}
+function setVote(person, r, v){
+  const key=voteKey(r);
+  votes = votes.filter(x=>!(x.personId===person.id&&x.key===key));
+  if(v) votes.push({personId:person.id, key, v, at:Date.now(), f:featuresOf(r), title:r.title});
+  saveAll();
+}
+/** Confidence-weighted per-feature score, roughly -1…1. */
+function tasteModel(person){
+  const tally={};
+  votes.filter(v=>v.personId===person.id).forEach(v=>{
+    (v.f||[]).forEach(f=>{ const t=tally[f]||(tally[f]={l:0,d:0}); v.v>0?t.l++:t.d++; });
+  });
+  const w={};
+  for(const [f,t] of Object.entries(tally)) w[f]=(t.l-t.d)/Math.sqrt(t.l+t.d+1);
+  return {weights:w, tally, count:votes.filter(v=>v.personId===person.id).length};
+}
+/** Score a recipe for tonight's diners, with a human-readable reason. */
+function scoreFor(diners, r){
+  if(!diners.length) return {score:0, why:''};
+  let total=0; const reasons=[];
+  for(const p of diners){
+    const m=tasteModel(p);
+    let s=0; const hits=[];
+    for(const f of featuresOf(r)){
+      const w=m.weights[f];
+      if(w){ s+=w; if(w>0.6) hits.push({f,w}); }
+    }
+    (p.love||[]).forEach(l=>{ if(l&&norm(r.ingredients.join(' ')+' '+r.title).includes(norm(l))){
+      s+=1.2; hits.push({f:'ing:'+norm(l), w:1.2}); } });
+    (p.cuisines||[]).forEach(c=>{ if(r.cuisines.includes(c)){ s+=1; hits.push({f:'cuisine:'+c,w:1}); } });
+    total+=s;
+    // "likes Italian food" explains a pick better than "likes slow", so rank
+    // the reason by how meaningful its kind is before falling back to weight.
+    const rankKind = f => ({cuisine:3, dish:2, ing:1}[f.slice(0,f.indexOf(':'))] ?? 0);
+    hits.sort((a,b)=>(rankKind(b.f)-rankKind(a.f))||(b.w-a.w))
+        .slice(0,2).forEach(h=>reasons.push({p:p.name, f:h.f}));
+  }
+  const seen=new Set();
+  const why=reasons.filter(x=>!seen.has(x.f)&&seen.add(x.f)).slice(0,2)
+    .map(x=>`${x.p} likes ${prettyFeature(x.f)}`).join(' · ');
+  return {score:total/diners.length, why};
+}
+function rank(list, diners){
+  return list.map(r=>{
+    const {score,why}=scoreFor(diners,r);
+    return Object.assign({}, r, {_score:score + Math.random()*0.35, _why:why});
+  }).sort((a,b)=>b._score-a._score);
+}
+
+/* ───────── views ───────── */
+function show(v){
+  $$('.view').forEach(x=>x.hidden = x.id!=='view-'+v);
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v)));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='book') paintBook();
+  if(v==='family') paintFamily();
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) show(b.dataset.view);});
+function applyTheme(t){ document.documentElement.dataset.theme=t; write(LS.theme,t); }
+applyTheme(read(LS.theme, matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#themeBtn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+function paintWho(){
+  const p=activePerson();
+  $('#whoBtn').innerHTML = p
+    ? `<span class="dot" style="background:${p.color}">${esc(p.name[0].toUpperCase())}</span>${esc(p.name)}<span class="muted">▾</span>`
+    : `<span class="muted">＋ Add someone</span>`;
+}
+$('#whoBtn').onclick=()=>{
+  if(!people.length){ show('family'); return; }
+  const i=people.findIndex(p=>p.id===ui.activeId);
+  ui.activeId=people[(i+1)%people.length].id; write(LS.ui,ui);
+  paintWho(); toast('Now rating as '+activePerson().name);
+};
+function paintQuota(){
+  const q=quota();
+  $('#quotaLine').innerHTML = cfg.spoonKey
+    ? `Spoonacular today: ${q.used}/${QUOTA_CAP} points`
+    : `<a href="#" id="openSet">Add a source key</a> for far more recipes`;
+  const a=$('#openSet'); if(a) a.onclick=e=>{e.preventDefault(); openSettings();};
+}
+
+/* ───────── cards ───────── */
+function cardHTML(r, mode){
   const img = r.image
-    ? `<img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;>🍽️</div>'">`
+    ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;>🍽️</div>'">`
     : `<div class="ph">🍽️</div>`;
-  const stars = r.rating ? `<span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>` : '';
-  const bits = [r.time, r.serves ? `serves ${r.serves}` : '', r.cuisine || r.category].filter(Boolean);
-  const host = r.source ? hostOf(r.source) : '';
+  const bits=[];
+  if(r.minutes) bits.push((r.timeEstimated?'~':'')+r.minutes+' min');
+  bits.push('effort '+r.effort+'/5');
+  if(r.cuisines[0]) bits.push(r.cuisines[0]);
+  const p=activePerson(), v=p?voteOf(p.id,r):0;
+  const isSaved = saved.some(s=>dishKey(s.title)===dishKey(r.title));
   return `<article class="card" data-id="${esc(r.id)}">
     <div class="thumb" data-act="open">${img}
-      ${isPick ? `<span class="badge">${esc(r.cuisine || r.category || 'idea')}</span>`
-               : (r.favorite ? '<span class="badge right">★</span>' : '')}
-    </div>
+      ${!r.hasSteps?`<span class="badge">link only</span>`:''}
+      ${isSaved&&mode!=='saved'?`<span class="badge right">saved ✓</span>`:''}
+      ${mode==='saved'&&r.favorite?`<span class="badge right">★</span>`:''}</div>
     <div class="card-body">
       <div class="card-title" data-act="open">${esc(r.title)}</div>
-      <div class="meta">${bits.map(b => `<span>${esc(b)}</span>`).join('<span>·</span>')}${stars}
-        ${r.cooked ? `<span>· cooked ${r.cooked}×</span>` : ''}</div>
-      ${host ? `<div class="tiny muted">🔗 ${esc(host)}</div>` : ''}
+      <div class="meta">${bits.map(b=>`<span>${esc(b)}</span>`).join('<span>·</span>')}</div>
+      ${r._why?`<div class="why">✓ ${esc(r._why)}</div>`:''}
       <div class="card-actions">
-        ${isPick
-          ? `<button class="btn sm primary" data-act="save">＋ Save</button>
-             <button class="btn sm" data-act="open">Details</button>
-             <button class="btn sm ghost" data-act="skip" title="Not for us — never suggest again">✕</button>`
-          : `<button class="btn sm" data-act="open">Open</button>
-             ${r.source ? `<a class="btn sm" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Web ↗</a>` : ''}
-             <button class="btn sm ghost" data-act="fav" title="Favorite">${r.favorite ? '★' : '☆'}</button>`}
+        ${mode==='saved'
+          ? `<button class="btn sm" data-act="open">Open</button>
+             ${r.url?`<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">Web ↗</a>`:''}
+             <button class="btn sm ghost" data-act="fav">${r.favorite?'★':'☆'}</button>`
+          : `<button class="btn sm ${isSaved?'':'primary'}" data-act="save" ${isSaved?'disabled':''}>
+               ${isSaved?'Saved':'＋ Save'}</button>
+             <span class="vote">
+               <button data-act="up" aria-pressed="${v===1}" title="More like this">👍</button>
+               <button class="down" data-act="down" aria-pressed="${v===-1}" title="Less like this">👎</button>
+             </span>`}
       </div>
-    </div>
-  </article>`;
+    </div></article>`;
+}
+function wireGrid(sel, getList, mode){
+  $(sel).addEventListener('click',e=>{
+    const card=e.target.closest('.card'), act=e.target.closest('[data-act]');
+    if(!card||!act) return;
+    const r=getList().find(x=>x.id===card.dataset.id); if(!r) return;
+    const a=act.dataset.act;
+    if(a==='open') openRecipe(r, mode);
+    else if(a==='save') saveRecipe(r, card, mode);
+    else if(a==='fav'){ r.favorite=!r.favorite; saveAll(); paintBook(); }
+    else if(a==='up'||a==='down'){
+      const p=activePerson();
+      if(!p){ toast('Add a family member first.'); show('family'); return; }
+      const cur=voteOf(p.id,r), v=a==='up'?1:-1;
+      setVote(p,r,cur===v?0:v);
+      card.outerHTML=cardHTML(r,mode);
+      toast(cur===v?'Rating cleared' : v>0?`${p.name} likes it — noted`:`Noted — less of that for ${p.name}`);
+    }
+  });
+}
+function saveRecipe(r, card, mode){
+  if(saved.some(s=>dishKey(s.title)===dishKey(r.title))) return toast('Already in your cookbook.');
+  saved.unshift(Object.assign({}, r, {savedId:uid(), added:Date.now(), favorite:false,
+    rating:0, cooked:0, lastCooked:null, notes:'', tags:[...r.cuisines,...r.dishTypes].slice(0,4)}));
+  saveAll(); toast(`Saved “${r.title}”.`);
+  if(card) card.outerHTML=cardHTML(r,mode);
 }
 
-$('#search').addEventListener('input', refreshBook);
-$('#sortBy').addEventListener('change', refreshBook);
-$('#favOnly').addEventListener('click', e => {
-  favOnly = !favOnly; e.currentTarget.setAttribute('aria-pressed', String(favOnly)); refreshBook();
-});
-$('#tagFilter').addEventListener('click', e => {
-  const c = e.target.closest('[data-tag]'); if (!c) return;
-  filterTag = filterTag === c.dataset.tag ? null : c.dataset.tag; refreshBook();
-});
-$('#bookGrid').addEventListener('click', e => {
-  const card = e.target.closest('.card'); const act = e.target.closest('[data-act]'); if (!card || !act) return;
-  const r = recipes.find(x => x.id === card.dataset.id); if (!r) return;
-  if (act.dataset.act === 'open') openRecipe(r);
-  if (act.dataset.act === 'fav'){ r.favorite = !r.favorite; saveRecipes(); }
-});
+/* ───────── discover ───────── */
+let lastResults=[];
+function fillSelect(sel, rows, blank){
+  $(sel).innerHTML = `<option value="">${blank}</option>` +
+    rows.map(r=>`<option value="${esc(r[0])}">${esc(r[1])}</option>`).join('');
+}
+fillSelect('#fCuisine',CUISINES,'Any cuisine');
+fillSelect('#fDish',DISHES,'Any dish type');
+fillSelect('#fDiet',DIETS,'Any diet');
 
-/* ═══════════════ RECIPE DIALOG ═══════════════ */
-const dlg = $('#recipeDlg');
-$('#dClose').onclick = () => dlg.close();
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+const currentFilters = () => ({
+  q:$('#q').value.trim(), cuisine:$('#fCuisine').value||null, dish:$('#fDish').value||null,
+  diet:$('#fDiet').value||null, maxTime:+$('#fTime').value||null, maxEffort:+$('#fCx').value||null,
+  needSteps:$('#fSteps').value==='1', n:14 });
 
-function openRecipe(r, opts = {}){
-  const isPick = !!opts.pick;
-  $('#dTitle').textContent = r.title;
-  const meta = [r.time, r.serves ? `Serves ${r.serves}` : '', r.cuisine, r.category].filter(Boolean).join(' · ');
-
-  $('#dBody').innerHTML = `
-    ${r.image ? `<img class="hero" src="${esc(r.image)}" alt="" onerror="this.remove()">` : ''}
-    ${meta ? `<p class="muted small" style="margin-top:-6px">${esc(meta)}</p>` : ''}
-    ${r.source ? `<p style="margin:6px 0 14px"><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">
-        Open original on ${esc(hostOf(r.source) || 'the web')} ↗</a></p>` : ''}
-    ${!isPick ? `<div class="row no-print" style="margin-bottom:14px">
-        <span class="small muted">Rate:</span>
-        <span id="rateRow">${[1,2,3,4,5].map(n =>
-          `<button class="chip" data-rate="${n}" style="padding:2px 7px">${n <= r.rating ? '★' : '☆'}</button>`).join('')}</span>
-        <button class="btn sm" id="cookedBtn">🍳 Cooked it${r.cooked ? ` (${r.cooked})` : ''}</button>
-        ${r.lastCooked ? `<span class="tiny muted">last: ${fmtDate(r.lastCooked)}</span>` : ''}
-      </div>` : ''}
-    ${(r.tags || []).length ? `<div class="chips" style="margin-bottom:14px">${
-        r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
-    <div class="cols">
-      <div>
-        <h3>Ingredients</h3>
-        ${(r.ingredients || []).length
-          ? `<ul class="ing">${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`
-          : `<p class="muted small">Not captured — use the source link.</p>`}
-      </div>
-      <div>
-        <h3>Steps</h3>
-        ${(r.steps || []).length
-          ? `<ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`
-          : `<p class="muted small">Not captured — use the source link.</p>`}
-      </div>
-    </div>
-    ${!isPick ? `<hr><label for="dNotes">Family notes</label>
-      <textarea id="dNotes" style="min-height:80px" placeholder="What worked, what to change next time…">${esc(r.notes)}</textarea>` : ''}
-  `;
-
-  $('#dFoot').innerHTML = isPick
-    ? `<button class="btn primary" id="fSave">＋ Save to cookbook</button>
-       ${r.source ? `<a class="btn" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Open recipe ↗</a>` : ''}
-       <button class="btn ghost" id="fSkip">Not for us</button>
-       <button class="btn ghost" style="margin-left:auto" id="fClose">Close</button>`
-    : `<button class="btn" id="fFav">${r.favorite ? '★ Favorited' : '☆ Favorite'}</button>
-       <button class="btn" id="fEdit">✎ Edit</button>
-       <button class="btn no-print" id="fPrint">🖨 Print</button>
-       <button class="btn danger" id="fDel">🗑 Delete</button>
-       <button class="btn primary" style="margin-left:auto" id="fClose">Done</button>`;
-
-  const close = () => dlg.close();
-  $('#fClose').onclick = () => {
-    if (!isPick){ const n = $('#dNotes'); if (n && n.value !== r.notes){ r.notes = n.value; saveRecipes(); } }
-    close();
-  };
-
-  if (isPick){
-    $('#fSave').onclick = () => { savePick(r); close(); };
-    $('#fSkip').onclick = () => { skipPick(r); close(); };
-  } else {
-    $('#rateRow').onclick = e => {
-      const b = e.target.closest('[data-rate]'); if (!b) return;
-      const n = +b.dataset.rate;
-      r.rating = r.rating === n ? 0 : n; saveRecipes(); openRecipe(r);
-    };
-    $('#cookedBtn').onclick = () => { r.cooked++; r.lastCooked = Date.now(); saveRecipes(); openRecipe(r); toast('Nice — logged it.'); };
-    $('#fFav').onclick  = () => { r.favorite = !r.favorite; saveRecipes(); openRecipe(r); };
-    $('#fEdit').onclick = () => { close(); editRecipe(r); };
-    $('#fPrint').onclick = () => window.print();
-    $('#fDel').onclick  = () => {
-      if (!confirm(`Delete “${r.title}” from the cookbook? This can't be undone.`)) return;
-      recipes = recipes.filter(x => x.id !== r.id); saveRecipes(); close(); toast('Deleted.');
-    };
+async function runSearch(){
+  const f=currentFilters(), diners=eatingPeople();
+  $('#discoverGrid').innerHTML=Array.from({length:8},()=>'<div class="skel"></div>').join('');
+  status('#discoverStatus','<span class="spinner"></span> Searching…','');
+  try{
+    const {results,notes}=await searchAll(f);
+    const allowed=[]; let blocked=0;
+    results.forEach(r=>{ blockedFor(diners,r)?blocked++:allowed.push(r); });
+    lastResults=rank(allowed,diners);
+    paintResults('#discoverGrid',lastResults,'discover');
+    const src=Object.entries(notes).map(([k,v])=>`${k}: ${v}`).join(' · ')||'nothing came back';
+    status('#discoverStatus',
+      `${lastResults.length} result${lastResults.length===1?'':'s'} · ${esc(src)}` +
+      (blocked?` · ${blocked} hidden by dietary rules`:'') +
+      (!cfg.spoonKey&&!cfg.edamamId?` · <a href="#" id="needKeys">add a source</a> for far more`:''),
+      lastResults.length?'':'err');
+    const a=$('#needKeys'); if(a) a.onclick=e=>{e.preventDefault(); openSettings();};
+  }catch(err){
+    $('#discoverGrid').innerHTML='';
+    status('#discoverStatus','Search failed: '+esc(err.message),'err');
   }
-  if (!dlg.open) dlg.showModal();
-  $('.dlg-body').scrollTop = 0;
 }
-
-function editRecipe(r){
-  show('add');
-  $('#mTitle').value = r.title; $('#mSource').value = r.source; $('#mImage').value = r.image;
-  $('#mTime').value = r.time; $('#mServes').value = r.serves; $('#mTags').value = (r.tags || []).join(', ');
-  $('#mIng').value = (r.ingredients || []).join('\n'); $('#mSteps').value = (r.steps || []).join('\n\n');
-  $('#mNotes').value = r.notes;
-  $('#manualForm').dataset.editing = r.id;
-  $('#manualForm').querySelector('button[type=submit]').textContent = 'Update recipe';
-  $('#mTitle').scrollIntoView({behavior:'smooth', block:'center'});
-  toast('Editing — save to update.');
+function paintResults(sel,list,mode){
+  $(sel).innerHTML = list.length
+    ? list.map(r=>cardHTML(r,mode)).join('')
+    : `<div class="empty" style="grid-column:1/-1"><div class="big">🍳</div>
+       <p>Nothing matched. Try loosening a filter.</p></div>`;
 }
+$('#searchBtn').onclick=runSearch;
+$('#q').addEventListener('keydown',e=>{ if(e.key==='Enter') runSearch(); });
+['#fCuisine','#fDish','#fDiet','#fTime','#fCx','#fSteps'].forEach(s=>$(s).addEventListener('change',runSearch));
+$('#clearFilters').onclick=()=>{ ['#fCuisine','#fDish','#fDiet','#fTime','#fCx','#fSteps'].forEach(s=>$(s).value='');
+  $('#q').value=''; runSearch(); };
+wireGrid('#discoverGrid',()=>lastResults,'discover');
 
-/* ═══════════════ ADD / MANUAL ═══════════════ */
-$('#manualForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  const lines = v => v.split('\n').map(s => s.trim()).filter(Boolean);
-  const steps = $('#mSteps').value.split(/\n\s*\n|\n/).map(s => s.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
-  const data = {
-    title: $('#mTitle').value.trim(),
-    source: $('#mSource').value.trim(),
-    image: $('#mImage').value.trim(),
-    time: $('#mTime').value.trim(),
-    serves: $('#mServes').value.trim(),
-    tags: $('#mTags').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
-    ingredients: lines($('#mIng').value),
-    steps,
-    notes: $('#mNotes').value.trim()
-  };
-  const editing = f.dataset.editing;
-  if (editing){
-    const r = recipes.find(x => x.id === editing);
-    Object.assign(r, data);
-    delete f.dataset.editing;
-    f.querySelector('button[type=submit]').textContent = 'Save to cookbook';
-    saveRecipes(); toast('Recipe updated.');
-  } else {
-    recipes.unshift(makeRecipe(data)); saveRecipes(); toast('Saved to your cookbook.');
-  }
-  f.reset(); show('book');
+/* ───────── surprise ───────── */
+let surprise=[];
+function paintEating(){
+  $('#eatingChips').innerHTML = people.length
+    ? people.map(p=>`<button class="chip" data-p="${p.id}" aria-pressed="${(ui.eating||[]).includes(p.id)}">
+        ${esc(p.name)}</button>`).join('')
+    : '<span class="tiny muted">Add family members to tailor this.</span>';
+}
+$('#eatingChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]'); if(!b) return;
+  const id=b.dataset.p; ui.eating=ui.eating||[];
+  ui.eating = ui.eating.includes(id) ? ui.eating.filter(x=>x!==id) : [...ui.eating,id];
+  write(LS.ui,ui); paintEating();
 });
+async function roll(){
+  const want=+$('#sCount').value||10, diners=eatingPeople();
+  $('#surpriseGrid').innerHTML=Array.from({length:want},()=>'<div class="skel"></div>').join('');
+  status('#surpriseStatus','<span class="spinner"></span> Rolling…','');
+  // Two cuisines the diners lean toward, plus a wildcard for variety.
+  const liked=[...new Set(diners.flatMap(p=>p.cuisines||[]))];
+  const picks=shuffle(liked.length?liked:CUISINES.map(c=>c[0])).slice(0,2);
+  picks.push(shuffle(CUISINES.map(c=>c[0]))[0]);
+  try{
+    const batches=await Promise.all([...new Set(picks)].map(c=>
+      searchAll({cuisine:c,n:10}).catch(()=>({results:[]}))));
+    // Already in the cookbook isn't a new idea, so leave those out.
+    const seen=new Set(saved.map(s=>dishKey(s.title))), pooled=[];
+    batches.flatMap(b=>b.results).forEach(r=>{
+      const k=dishKey(r.title); if(seen.has(k)) return; seen.add(k);
+      if(!blockedFor(diners,r)) pooled.push(r);
+    });
+    surprise=rank(pooled,diners).slice(0,want);
+    paintResults('#surpriseGrid',surprise,'surprise');
+    status('#surpriseStatus', surprise.length
+      ? `${surprise.length} ideas for ${diners.map(d=>d.name).join(', ')||'everyone'}.`
+      : 'Nothing cleared your rules — try loosening one.', surprise.length?'':'err');
+  }catch(err){
+    $('#surpriseGrid').innerHTML='';
+    status('#surpriseStatus','Could not build a list: '+esc(err.message),'err');
+  }
+}
+$('#rollBtn').onclick=roll;
+wireGrid('#surpriseGrid',()=>surprise,'surprise');
 
-/* ═══════════════ IMPORT ═══════════════ */
-function status(el, html, kind){ $(el).innerHTML = html ? `<div class="note ${kind || ''}">${html}</div>` : ''; }
+/* ───────── cookbook ───────── */
+let filterTag=null, favOnly=false;
+function paintBook(){
+  const q=norm($('#search').value);
+  let list=saved.slice();
+  if(q) list=list.filter(r=>norm([r.title,r.notes,(r.tags||[]).join(' '),
+    (r.ingredients||[]).join(' ')].join(' ')).includes(q));
+  if(filterTag) list=list.filter(r=>(r.tags||[]).includes(filterTag));
+  if(favOnly) list=list.filter(r=>r.favorite);
+  list.sort({added:(a,b)=>b.added-a.added, alpha:(a,b)=>a.title.localeCompare(b.title),
+    rating:(a,b)=>(b.rating-a.rating)||(b.added-a.added),
+    cooked:(a,b)=>(b.cooked-a.cooked)||(b.added-a.added),
+    time:(a,b)=>(a.minutes||999)-(b.minutes||999)}[$('#sortBy').value]);
+  $('#bookCount').textContent = saved.length
+    ? `${saved.length} saved · showing ${list.length}` : 'Nothing saved yet — find something in Discover.';
+  const tags=new Map(); saved.forEach(r=>(r.tags||[]).forEach(t=>tags.set(t,(tags.get(t)||0)+1)));
+  $('#tagFilter').innerHTML = tags.size
+    ? [...tags.entries()].sort((a,b)=>b[1]-a[1]).map(([t,n])=>
+        `<button class="chip" data-tag="${esc(t)}" aria-pressed="${t===filterTag}">${esc(t)} <span class="muted">${n}</span></button>`).join('')
+    : '<span class="tiny muted">Tags appear here as you save recipes.</span>';
+  $('#bookGrid').innerHTML = list.length
+    ? list.map(r=>cardHTML(r,'saved')).join('')
+    : `<div class="empty" style="grid-column:1/-1"><div class="big">🥣</div><p>Nothing here yet.</p></div>`;
+}
+$('#search').addEventListener('input',paintBook);
+$('#sortBy').addEventListener('change',paintBook);
+$('#favOnly').onclick=e=>{ favOnly=!favOnly; e.currentTarget.setAttribute('aria-pressed',String(favOnly)); paintBook(); };
+$('#tagFilter').addEventListener('click',e=>{ const c=e.target.closest('[data-tag]'); if(!c) return;
+  filterTag = filterTag===c.dataset.tag?null:c.dataset.tag; paintBook(); });
+wireGrid('#bookGrid',()=>saved,'saved');
 
-/* The "Grab Recipe" bookmarklet. It runs on the recipe page itself, so there is no cross-origin
-   problem to work around — the thing that makes fetching from a local file so unreliable.
-   Extraction order mirrors the parsers below: cooked.wiki DOM → JSON-LD → visible lists. */
+/* ───────── recipe dialog ───────── */
+const dlg=$('#recipeDlg');
+$('#dClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+function openRecipe(r,mode){
+  const isSaved = mode==='saved';
+  $('#dTitle').textContent=r.title;
+  const facts=[ r.minutes?(r.timeEstimated?'about ':'')+r.minutes+' min':'', 'Effort '+r.effort+'/5',
+    r.servings?'Serves '+r.servings:'', r.cuisines[0]||'' ].filter(Boolean).join(' · ');
+  const p=activePerson(), v=p?voteOf(p.id,r):0;
+  $('#dBody').innerHTML=`
+    ${r.image?`<img class="hero" src="${esc(r.image)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`:''}
+    <p class="muted small" style="margin-top:-4px">${esc(facts)}${r.timeEstimated?' · time estimated from the steps':''}</p>
+    ${r.url?`<p style="margin:6px 0 14px"><a href="${esc(r.url)}" target="_blank" rel="noopener">
+       Open on ${esc(hostOf(r.url)||'the web')} ↗</a></p>`:''}
+    ${p?`<div class="row" style="margin-bottom:14px"><span class="small muted">${esc(p.name)}:</span>
+      <span class="vote"><button data-v="1" aria-pressed="${v===1}">👍 More like this</button>
+      <button class="down" data-v="-1" aria-pressed="${v===-1}">👎 Not for me</button></span></div>`:''}
+    ${isSaved?`<div class="row" style="margin-bottom:14px"><span class="small muted">Rate:</span>
+      <span id="rateRow">${[1,2,3,4,5].map(n=>`<button class="chip" data-rate="${n}" style="padding:2px 7px">${n<=r.rating?'★':'☆'}</button>`).join('')}</span>
+      <button class="btn sm" id="cookedBtn">🍳 Cooked it${r.cooked?` (${r.cooked})`:''}</button></div>`:''}
+    ${!r.hasSteps?`<div class="note">This source doesn't publish the method — ingredients are below, and the
+       link above has the full instructions.</div>`:''}
+    <div class="cols" style="margin-top:14px">
+      <div><h3>Ingredients</h3>${r.ingredients.length
+        ?`<ul class="ing">${r.ingredients.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
+        :'<p class="muted small">Not listed.</p>'}</div>
+      <div><h3>Method</h3>${r.steps.length
+        ?`<ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`
+        :'<p class="muted small">Use the link above.</p>'}</div>
+    </div>
+    ${isSaved?`<hr><label for="dNotes">Family notes</label>
+      <textarea id="dNotes" style="min-height:70px">${esc(r.notes||'')}</textarea>`:''}
+    ${r.attribution?`<p class="tiny muted" style="margin-top:14px">Recipe data via
+      <a href="${esc(r.attribution.url)}" target="_blank" rel="noopener">${esc(r.attribution.name)}</a></p>`:''}`;
+  $('#dFoot').innerHTML = isSaved
+    ? `<button class="btn" id="fFav">${r.favorite?'★ Favorited':'☆ Favorite'}</button>
+       <button class="btn danger" id="fDel">🗑 Remove</button>
+       <button class="btn primary" style="margin-left:auto" id="fClose">Done</button>`
+    : `<button class="btn primary" id="fSave">＋ Save to cookbook</button>
+       ${r.url?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Open ↗</a>`:''}
+       <button class="btn ghost" style="margin-left:auto" id="fClose">Close</button>`;
+  const vote=$('#dBody').querySelector('.vote');
+  if(vote) vote.onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b||!p) return;
+    const nv=+b.dataset.v; setVote(p,r,voteOf(p.id,r)===nv?0:nv); openRecipe(r,mode); };
+  if(isSaved){
+    $('#rateRow').onclick=e=>{ const b=e.target.closest('[data-rate]'); if(!b) return;
+      r.rating = r.rating===+b.dataset.rate?0:+b.dataset.rate; saveAll(); openRecipe(r,mode); };
+    $('#cookedBtn').onclick=()=>{ r.cooked=(r.cooked||0)+1; r.lastCooked=Date.now();
+      saveAll(); openRecipe(r,mode); };
+    $('#fFav').onclick=()=>{ r.favorite=!r.favorite; saveAll(); openRecipe(r,mode); paintBook(); };
+    $('#fDel').onclick=()=>{ if(!confirm(`Remove “${r.title}” from the cookbook?`)) return;
+      saved=saved.filter(x=>x.savedId!==r.savedId); saveAll(); dlg.close(); paintBook(); toast('Removed.'); };
+  } else $('#fSave').onclick=()=>{ saveRecipe(r); dlg.close(); runSearchRepaint(); };
+  $('#fClose').onclick=()=>{ const n=$('#dNotes');
+    if(n&&isSaved&&n.value!==r.notes){ r.notes=n.value; saveAll(); } dlg.close(); };
+  if(!dlg.open) dlg.showModal();
+  $('.dlg-body').scrollTop=0;
+}
+const runSearchRepaint=()=>{ if(lastResults.length) paintResults('#discoverGrid',lastResults,'discover');
+  if(surprise.length) paintResults('#surpriseGrid',surprise,'surprise'); };
+
+/* ───────── family ───────── */
+function paintFamily(){
+  $('#peopleGrid').innerHTML = people.length
+    ? people.map(p=>`<button class="person" data-p="${p.id}" aria-pressed="${p.id===ui.activeId}">
+        <span class="dot" style="background:${p.color}">${esc(p.name[0].toUpperCase())}</span>
+        <span class="grow" style="text-align:left">${esc(p.name)}
+          <span class="tiny muted" style="display:block;font-weight:400">
+            ${votes.filter(v=>v.personId===p.id).length} ratings</span></span></button>`).join('')
+    : '<p class="muted small">No one yet. Add whoever eats here.</p>';
+  const p=activePerson();
+  $('#personPanel').style.display = p?'':'none';
+  if(!p) return;
+  $('#personTitle').textContent = p.name+"'s preferences";
+  $('#personSub').textContent = 'Thumbs up and down while browsing teaches this automatically.';
+  $('#dietGrid').innerHTML = RULES.map(d=>
+    `<label class="check"><input type="checkbox" data-d="${d.key}" ${p.diet&&p.diet[d.key]?'checked':''}>${esc(d.label)}</label>`).join('');
+  $('#cuisineChips').innerHTML = CUISINES.map(c=>
+    `<button class="chip" data-c="${esc(c[0])}" aria-pressed="${(p.cuisines||[]).includes(c[0])}">${esc(c[1])}</button>`).join('');
+  tagEditor('#avoidList', p.avoid=p.avoid||[], paintFamily);
+  tagEditor('#loveList', p.love=p.love||[], paintFamily);
+  paintTaste();
+}
+function tagEditor(sel, arr, after){
+  $(sel).innerHTML = arr.length
+    ? arr.map((v,i)=>`<span class="x">${esc(v)}<button data-i="${i}">×</button></span>`).join('')
+    : '<span class="tiny muted">None.</span>';
+  $(sel).onclick=e=>{ const b=e.target.closest('button[data-i]'); if(!b) return;
+    arr.splice(+b.dataset.i,1); saveAll(); after(); };
+}
+$('#dietGrid').addEventListener('change',e=>{
+  const p=activePerson(); if(!p||!e.target.dataset.d) return;
+  p.diet=p.diet||{}; p.diet[e.target.dataset.d]=e.target.checked; saveAll();
+});
+$('#cuisineChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]'), p=activePerson(); if(!b||!p) return;
+  p.cuisines=p.cuisines||[];
+  const c=b.dataset.c;
+  p.cuisines = p.cuisines.includes(c) ? p.cuisines.filter(x=>x!==c) : [...p.cuisines,c];
+  saveAll(); paintFamily();
+});
+$('#peopleGrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]'); if(!b) return;
+  ui.activeId=b.dataset.p; write(LS.ui,ui); paintFamily(); paintWho();
+});
+$('#addPerson').onclick=()=>{
+  const n=$('#newPerson').value.trim(); if(!n) return toast('Type a name first.');
+  addPerson(n); $('#newPerson').value=''; paintFamily(); paintWho(); paintEating();
+};
+$('#newPerson').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); $('#addPerson').click();} });
+const pushTag=(field,inputSel)=>{
+  const p=activePerson(); if(!p) return;
+  const v=$(inputSel).value.trim(); if(!v) return;
+  p[field]=p[field]||[];
+  v.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>{ if(!p[field].includes(s)) p[field].push(s); });
+  $(inputSel).value=''; saveAll(); paintFamily();
+};
+$('#addAvoid').onclick=()=>pushTag('avoid','#avoidInput');
+$('#addLove').onclick=()=>pushTag('love','#loveInput');
+$('#avoidInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); $('#addAvoid').click();} });
+$('#loveInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); $('#addLove').click();} });
+$('#savePerson').onclick=()=>{ saveAll(); $('#personSaved').textContent='Saved ✓';
+  setTimeout(()=>$('#personSaved').textContent='',2000); };
+$('#deletePerson').onclick=()=>{
+  const p=activePerson(); if(!p) return;
+  if(!confirm(`Delete ${p.name} and their ${votes.filter(v=>v.personId===p.id).length} ratings?`)) return;
+  people=people.filter(x=>x.id!==p.id);
+  votes=votes.filter(v=>v.personId!==p.id);
+  ui.eating=(ui.eating||[]).filter(x=>x!==p.id);
+  ui.activeId=people[0]?people[0].id:null;
+  saveAll(); paintFamily(); paintWho(); paintEating();
+};
+function paintTaste(){
+  const p=activePerson(); if(!p){ $('#tasteReport').innerHTML=''; return; }
+  const m=tasteModel(p);
+  if(!m.count){ $('#tasteReport').innerHTML=
+    `<p class="muted small">No ratings from ${esc(p.name)} yet. Thumb a few dishes in Discover.</p>`; return; }
+  const rows=Object.entries(m.weights).sort((a,b)=>b[1]-a[1]);
+  const pretty=prettyFeature;
+  const top=rows.filter(r=>r[1]>0).slice(0,6), bottom=rows.filter(r=>r[1]<0).slice(-4).reverse();
+  $('#tasteReport').innerHTML=`
+    <p class="small"><b>${esc(p.name)}</b> · ${m.count} rating${m.count===1?'':'s'}</p>
+    <div class="two" style="margin-top:10px">
+      <div><h3 style="color:var(--good)">Leaning toward</h3>${top.length
+        ?`<ul class="small">${top.map(([f,w])=>`<li>${esc(pretty(f))} <span class="muted">+${w.toFixed(1)}</span></li>`).join('')}</ul>`
+        :'<p class="muted small">Nothing clear yet.</p>'}</div>
+      <div><h3 style="color:var(--danger)">Leaning away</h3>${bottom.length
+        ?`<ul class="small">${bottom.map(([f,w])=>`<li>${esc(pretty(f))} <span class="muted">${w.toFixed(1)}</span></li>`).join('')}</ul>`
+        :'<p class="muted small">Nothing clear yet.</p>'}</div>
+    </div>`;
+}
+
+/* ───────── the printable recipe book ───────── */
+function bookRecipes(){
+  const which=$('#bkWhich').value;
+  if(which==='fav') return saved.filter(r=>r.favorite);
+  if(which==='person'){
+    const id=$('#bkPerson').value;
+    const liked=new Set(votes.filter(v=>v.personId===id&&v.v>0).map(v=>v.key));
+    return saved.filter(r=>liked.has(dishKey(r.title))||r.favorite);
+  }
+  return saved.slice();
+}
+function groupRecipes(list, mode){
+  if(mode==='alpha') return [['All recipes', list.slice().sort((a,b)=>a.title.localeCompare(b.title))]];
+  const key = r => mode==='cuisine' ? ((r.cuisines||[])[0]||'Other') : ((r.dishTypes||[])[0]||'Other');
+  const g=new Map();
+  list.forEach(r=>{ const k=key(r); if(!g.has(k)) g.set(k,[]); g.get(k).push(r); });
+  return [...g.entries()].sort((a,b)=>a[0].localeCompare(b[0]))
+    .map(([k,v])=>[k[0].toUpperCase()+k.slice(1), v.sort((a,b)=>a.title.localeCompare(b.title))]);
+}
+async function buildBook(){
+  const list=bookRecipes();
+  if(!list.length){ status('#bkStatus','Nothing to put in the book yet — save some recipes first.','err'); return; }
+  const imgMode=$('#bkImages').value, withNotes=$('#bkNotes').checked;
+  const groups=groupRecipes(list,$('#bkGroup').value);
+  const title=$('#bkTitle').value.trim()||'Our Family Cookbook';
+  status('#bkStatus','<span class="spinner"></span> Laying out '+list.length+' recipes…','');
+  const dateStr=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});
+
+  let html=`<section class="bk-page bk-cover">
+      <h1>${esc(title)}</h1><div class="bk-rule"></div>
+      <p>${list.length} recipe${list.length===1?'':'s'} · ${esc(dateStr)}</p>
+      <p style="margin-top:26px;font-size:13px">Every recipe keeps its link to the original.</p>
+    </section>
+    <section class="bk-page bk-toc"><h1>Contents</h1>`;
+  groups.forEach(([name,rs])=>{
+    html+=`<h2>${esc(name)}</h2><ol>${rs.map(r=>`<li>${esc(r.title)}</li>`).join('')}</ol>`;
+  });
+  html+='</section>';
+
+  const ordered=groups.flatMap(g=>g[1]);
+  ordered.forEach((r,i)=>{
+    const facts=[ r.minutes?(r.timeEstimated?'about ':'')+r.minutes+' min':'', 'Effort '+(r.effort||'?')+'/5',
+      r.servings?'Serves '+r.servings:'', (r.cuisines||[])[0]||'' ].filter(Boolean);
+    const stars=r.rating?'★'.repeat(r.rating)+'☆'.repeat(5-r.rating):'';
+    html+=`<section class="bk-recipe ${i<ordered.length-1?'bk-page':''}">
+      <h2>${esc(r.title)}</h2>
+      ${r.url?`<div class="bk-src"><a href="${esc(r.url)}">${esc(r.url)}</a></div>`:''}
+      ${(imgMode!=='none'&&r.image)?`<img class="bk-img ${imgMode==='thumb'?'thumb-only':''}"
+         src="${esc(r.image)}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none'">`:''}
+      <div class="bk-facts">${facts.map(f=>`<span>${esc(f)}</span>`).join('')}
+        ${stars?`<span>${stars}</span>`:''}${r.cooked?`<span>cooked ${r.cooked}×</span>`:''}</div>
+      <div class="bk-cols">
+        <div><h3>Ingredients</h3><ul>${(r.ingredients||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><h3>Method</h3>${(r.steps||[]).length
+          ? `<ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`
+          : `<p><i>Full method at the link above.</i></p>`}</div>
+      </div>
+      ${(withNotes&&r.notes)?`<div class="bk-note"><b>Our notes:</b> ${esc(r.notes)}</div>`:''}
+    </section>`;
+  });
+  $('#book').innerHTML=html;
+
+  // Printing before images finish is the classic way to get a book full of gaps.
+  const imgs=Array.from($('#book').querySelectorAll('img'));
+  if(imgs.length){
+    status('#bkStatus',`<span class="spinner"></span> Fetching ${imgs.length} photos…`,'');
+    await Promise.all(imgs.map(im=>im.complete ? Promise.resolve()
+      : new Promise(res=>{ im.addEventListener('load',res,{once:true});
+                           im.addEventListener('error',res,{once:true});
+                           setTimeout(res,8000); })));
+  }
+  $('#bookDlg').close();
+  document.body.classList.add('previewing');
+  $('#pvCount').textContent=`${list.length} recipes${imgs.length?` · ${imgs.length} photos`:''}`;
+  window.scrollTo({top:0});
+}
+function openBookDlg(){
+  $('#bkPerson').innerHTML = people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')
+    || '<option value="">(no one yet)</option>';
+  status('#bkStatus','','');
+  $('#bookDlg').showModal();
+}
+$('#makeBookBtn').onclick=openBookDlg;
+$('#bkClose').onclick=$('#bkCancel').onclick=()=>$('#bookDlg').close();
+$('#bkBuild').onclick=buildBook;
+$('#pvPrint').onclick=()=>window.print();
+$('#pvClose').onclick=()=>{ document.body.classList.remove('previewing'); $('#book').innerHTML=''; };
+
+/* ───────── settings ───────── */
+function openSettings(){
+  $('#srcMdb').checked=cfg.useMdb; $('#spoonKey').value=cfg.spoonKey;
+  $('#edamamId').value=cfg.edamamId; $('#edamamKey').value=cfg.edamamKey;
+  $('#stSaved').textContent=saved.length; $('#stRated').textContent=votes.length;
+  $('#stPeople').textContent=people.length; $('#stCache').textContent=Object.keys(cache).length;
+  status('#setStatus','','');
+  $('#setDlg').showModal();
+}
+function readKeyFields(){
+  cfg.useMdb=$('#srcMdb').checked; cfg.spoonKey=$('#spoonKey').value.trim();
+  cfg.edamamId=$('#edamamId').value.trim(); cfg.edamamKey=$('#edamamKey').value.trim();
+}
+$('#settingsBtn').onclick=openSettings;
+$('#setClose').onclick=()=>$('#setDlg').close();
+$('#setSave').onclick=()=>{ readKeyFields(); write(LS.cfg,cfg); paintQuota();
+  $('#setDlg').close(); toast('Settings saved.'); runSearch(); };
+$('#setTest').onclick=async()=>{
+  readKeyFields();
+  status('#setStatus','<span class="spinner"></span> Testing each source…','');
+  const out=[];
+  for(const [name,fn] of [['TheMealDB',mdbSearch],['Spoonacular',spoonSearch],['Edamam',edamamSearch]]){
+    try{ const r=await fn({q:'chicken',n:3});
+      out.push(`${name}: ${r.length?'✓ '+r.length+' results':'— not configured'}`); }
+    catch(e){ out.push(`${name}: ⚠ ${e.message}`); }
+  }
+  status('#setStatus',out.map(esc).join('<br>'), out.some(o=>o.includes('⚠'))?'err':'ok');
+};
+$('#clearCache').onclick=()=>{ cache={}; write(LS.cache,cache); $('#stCache').textContent=0; toast('Cache cleared.'); };
+$('#exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:'family-cookbook',version:2,exported:new Date().toISOString(),
+    saved,people,votes},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`family-cookbook-${new Date().toISOString().slice(0,10)}.json`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Backup downloaded (API keys not included).');
+};
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text());
+    const incoming=d.saved||d.recipes;
+    if(!Array.isArray(incoming)) throw new Error('not a cookbook backup');
+    if(saved.length&&!confirm(`Merge ${incoming.length} recipes into your ${saved.length}?\n\nOK = merge · Cancel = replace`))
+      saved=[];
+    const have=new Set(saved.map(r=>dishKey(r.title)));
+    incoming.forEach(r=>{ if(have.has(dishKey(r.title))) return;
+      saved.push(Object.assign({savedId:uid(),added:Date.now(),favorite:false,rating:0,cooked:0,notes:'',
+        tags:[],ingredients:[],steps:[],cuisines:[],dishTypes:[],diets:[],effort:2,minutes:null,
+        hasSteps:false,image:'',url:''},r)); });
+    if(Array.isArray(d.people)) people=d.people;
+    if(Array.isArray(d.votes)) votes=d.votes;
+    saveAll(); paintAll(); toast(`Restored — ${saved.length} recipes.`);
+    $('#setDlg').close();
+  }catch(err){ alert('Could not read that backup: '+err.message); }
+  e.target.value='';
+});
+$('#wipeBtn').onclick=()=>{
+  if(!confirm('Erase every recipe, person and rating on this device?')) return;
+  if(!confirm('Really erase everything? This cannot be undone.')) return;
+  Object.values(LS).forEach(k=>localStorage.removeItem(k));
+  saved=[]; people=[]; votes=[]; cache={}; ui={activeId:null,eating:[]};
+  cfg={useMdb:true,spoonKey:'',edamamId:'',edamamKey:''};
+  $('#setDlg').close(); paintAll(); toast('Everything erased.');
+};
+
+/* ───────── import: bookmarklet + manual ───────── */
 const BOOKMARKLET = "(function(){var d=document," +
  "T=function(e){return (e.textContent||'').replace(/\\s+/g,' ').trim()}," +
  "A=function(s){return Array.prototype.slice.call(d.querySelectorAll(s))}," +
@@ -822,7 +1465,7 @@ const BOOKMARKLET = "(function(){var d=document," +
    "if(v.push){var r=[];for(var i=0;i<v.length;i++)r=r.concat(F(v[i]));return r}" +
    "if(v['@type']==='HowToSection'&&v.itemListElement)return F(v.itemListElement);return F(v.text||v.name||'')};" +
  "var C=function(e){var c=e.cloneNode(true);Array.prototype.slice.call(" +
-     "c.querySelectorAll('.summary,.narrative-ingredients')).forEach(function(x){x.parentNode.removeChild(x)});return T(c)};" +
+   "c.querySelectorAll('.summary,.narrative-ingredients')).forEach(function(x){x.parentNode.removeChild(x)});return T(c)};" +
  "var ci=A('ul.ingredients li.ingredient, ul.ingredients li').map(T).filter(Boolean)," +
      "cs=A('ol.steps > li').map(C).filter(Boolean);" +
  "if(ci.length||cs.length){o.ingredients=ci;o.steps=cs;o.tags=['cooked.wiki'];" +
@@ -836,13 +1479,12 @@ const BOOKMARKLET = "(function(){var d=document," +
      "o.tags=[S(r.recipeCuisine),S(r.recipeCategory)].filter(Boolean);" +
      "var D=function(x){var m=/^P(?:([\\d.]+)D)?(?:T(?:([\\d.]+)H)?(?:([\\d.]+)M)?)?/.exec(x||'');" +
        "if(!m)return 0;return (+m[1]||0)*1440+(+m[2]||0)*60+(+m[3]||0)};" +
-     "var mn=D(r.totalTime)||D(r.cookTime)||D(r.prepTime);" +
-     "if(mn)o.time=(mn>=60?Math.floor(mn/60)+' hr ':'')+(mn%60?mn%60+' min':'');" +
+     "o.time=String(D(r.totalTime)||D(r.cookTime)||D(r.prepTime)||'');" +
      "o.ingredients=(r.recipeIngredient||r.ingredients||[]).map(function(i){return String(i).replace(/\\s+/g,' ').trim()});" +
      "o.steps=F(r.recipeInstructions);}" +
    "else{o.title=M('og:title')||T(d.querySelector('h1')||{})||d.title;o.image=M('og:image');" +
      "var li=A('li').map(T).filter(Boolean);" +
-     "o.ingredients=li.filter(function(t){return t.length<140&&/^[\\d\\u00bc-\\u00be\\u2150-\\u215e]|\\b(cup|tbsp|tsp|tablespoon|teaspoon|gram|oz|ounce|pound|lb|ml|clove|pinch|can|slice|package)\\b/i.test(t)});" +
+     "o.ingredients=li.filter(function(t){return t.length<140&&/^[\\d\\u00bc-\\u00be]|\\b(cup|tbsp|tsp|tablespoon|teaspoon|gram|oz|ounce|pound|lb|ml|clove|pinch|can|slice|package)\\b/i.test(t)});" +
      "o.steps=li.filter(function(t){return t.length>=90});}}" +
  "var b=d.createElement('textarea');b.innerHTML=o.title;o.title=b.value||o.title;" +
  "if(!o.ingredients.length&&!o.steps.length){alert('Grab Recipe: no recipe found on this page.');return}" +
@@ -858,648 +1500,64 @@ const BOOKMARKLET = "(function(){var d=document," +
    "try{d.execCommand('copy')}catch(e){}w.querySelector('#fcX').onclick=function(){w.remove()}};" +
  "if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,manual)}else{manual()}" +
  "})()";
+$('#bmk').href='javascript:'+BOOKMARKLET;
+$('#bmk').addEventListener('click',e=>{ e.preventDefault();
+  toast('Drag this up to your bookmarks bar, then click it on a recipe page.'); });
 
-$('#bmk').href = 'javascript:' + BOOKMARKLET;
-$('#bmk').addEventListener('click', e => {
-  e.preventDefault();
-  toast('Drag this button up to your bookmarks bar — then click it on a recipe page.');
-});
-
-/* What the bookmarklet hands back. */
-function fromPayload(text){
-  const t = String(text || '').trim();
-  if (t[0] !== '{') return null;
-  try {
-    const o = JSON.parse(t);
-    if (!o || !o.__familyCookbook) return null;
-    return {
-      title: o.title || 'Imported recipe', image: o.image || '', source: o.source || '',
-      time: o.time || '', serves: String(o.serves || '').replace(/servings?/i,'').trim(),
-      cuisine: o.cuisine || '', category: o.category || '',
-      tags: (o.tags || []).map(s => String(s).trim().toLowerCase()).filter(Boolean).slice(0, 6),
-      ingredients: (o.ingredients || []).map(decode).filter(Boolean),
-      steps: (o.steps || []).map(decode).filter(Boolean)
-    };
-  } catch { return null; }
+const entBox=document.createElement('textarea');
+function decode(s){ s=String(s??''); if(!/&[#a-z0-9]+;/i.test(s)) return clean(s);
+  entBox.innerHTML=s; return clean(entBox.value||s); }
+function fromPayload(txt){
+  const t=String(txt||'').trim(); if(t[0]!=='{') return null;
+  try{
+    const o=JSON.parse(t); if(!o||!o.__familyCookbook) return null;
+    return normalize({ id:'man:'+uid(), source:'imported', title:decode(o.title)||'Imported recipe',
+      image:o.image||'', url:o.source||'', minutes:+o.time||null,
+      servings:String(o.serves||'').replace(/servings?/i,'').trim()||null,
+      cuisines:[], dishTypes:[],
+      ingredients:(o.ingredients||[]).map(decode).filter(Boolean),
+      steps:(o.steps||[]).map(decode).filter(Boolean) });
+  }catch{ return null; }
 }
-
-/* Fetch a page's HTML. Local files can't read cross-origin, so fall back to public read proxies. */
-async function fetchPage(url){
-  const relay = (prefs.relay || '').trim().replace(/\/+$/,'');
-  const routes = [
-    ...(relay ? [{label:'your relay', url: relay + '/?url=' + encodeURIComponent(url), kind:'html', ms:30000}] : []),
-    {label:'direct', url, kind:'html', ms:12000},
-    {label:'allorigins', url:'https://api.allorigins.win/raw?url=' + encodeURIComponent(url), kind:'html', ms:30000},
-    {label:'codetabs', url:'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url), kind:'html', ms:30000},
-    {label:'corsproxy', url:'https://corsproxy.io/?url=' + encodeURIComponent(url), kind:'html', ms:20000}
-  ];
-  const errors = [];
-  for (const r of routes){
-    try {
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), r.ms);
-      const res = await fetch(r.url, {signal: ctl.signal, redirect:'follow'});
-      clearTimeout(timer);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const body = await res.text();
-      if (body && body.length > 200) return {body, kind: r.kind, via: r.label};
-      throw new Error('empty response');
-    } catch(err){ errors.push(`${r.label}: ${err.message}`); }
-  }
-  throw new Error(errors.join(' · '));
-}
-
-const entBox = document.createElement('textarea');
-function decode(s){
-  s = String(s ?? '');
-  if (!/&[#a-z0-9]+;/i.test(s)) return s.replace(/\s+/g,' ').trim();
-  entBox.innerHTML = s;
-  return (entBox.value || s).replace(/\s+/g,' ').trim();
-}
-const isoDur = s => {
-  const m = /^P(?:([\d.]+)D)?(?:T(?:([\d.]+)H)?(?:([\d.]+)M)?)?/.exec(s || '');
-  if (!m) return '';
-  const mins = (+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0);
-  if (!mins) return '';
-  const h = Math.floor(mins / 60), mm = mins % 60;
-  return (h ? h + ' hr ' : '') + (mm ? mm + ' min' : '').trim() || mins + ' min';
-};
-const firstStr = v => Array.isArray(v) ? firstStr(v[0]) : (v && typeof v === 'object' ? (v.url || v.name || v.text || '') : (v || ''));
-
-function flattenSteps(v){
-  if (!v) return [];
-  if (typeof v === 'string'){
-    return v.split(/\r?\n+|(?<=[.!?])\s{2,}/).map(s => s.replace(/<[^>]+>/g,'').trim()).filter(s => s.length > 3);
-  }
-  if (Array.isArray(v)) return v.flatMap(flattenSteps);
-  if (typeof v === 'object'){
-    if (v['@type'] === 'HowToSection' && v.itemListElement) return flattenSteps(v.itemListElement);
-    return flattenSteps(v.text || v.name || '');
-  }
-  return [];
-}
-
-function fromJsonLd(doc, url){
-  const nodes = [];
-  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
-    try {
-      const j = JSON.parse(s.textContent.trim());
-      (Array.isArray(j) ? j : [j]).forEach(n => { nodes.push(n); if (n['@graph']) nodes.push(...n['@graph']); });
-    } catch {}
-  });
-  const isRecipe = n => n && (Array.isArray(n['@type']) ? n['@type'].includes('Recipe') : n['@type'] === 'Recipe');
-  const r = nodes.find(isRecipe);
-  if (!r) return null;
-  const time = isoDur(r.totalTime) || isoDur(r.cookTime) || isoDur(r.prepTime);
-  const kw = typeof r.keywords === 'string' ? r.keywords.split(',') : (Array.isArray(r.keywords) ? r.keywords : []);
-  return {
-    title: decode(firstStr(r.name)) || decode(doc.title) || 'Imported recipe',
-    image: firstStr(r.image),
-    source: url,
-    time,
-    serves: decode(String(firstStr(r.recipeYield) || '')).replace(/servings?/i,'').trim(),
-    cuisine: decode(firstStr(r.recipeCuisine)),
-    category: decode(firstStr(r.recipeCategory)),
-    tags: [firstStr(r.recipeCuisine), firstStr(r.recipeCategory), ...kw]
-            .map(t => decode(t).toLowerCase()).filter(Boolean).slice(0, 6),
-    ingredients: (r.recipeIngredient || r.ingredients || []).map(decode).filter(Boolean),
-    steps: flattenSteps(r.recipeInstructions).map(decode).filter(Boolean)
-  };
-}
-
-/* cooked.wiki saved pages (/saved/…, /user/…) are server-rendered with a stable structure. */
-function fromCookedWiki(doc, url){
-  const txt = el => decode(el.textContent);
-  // Each step repeats itself in a .summary span; drop it or every step reads twice.
-  const stepTxt = el => { const c = el.cloneNode(true);
-    c.querySelectorAll('.summary, .narrative-ingredients').forEach(x => x.remove()); return decode(c.textContent); };
-  const ingredients = Array.from(doc.querySelectorAll('ul.ingredients li.ingredient, ul.ingredients li')).map(txt).filter(Boolean);
-  const steps = Array.from(doc.querySelectorAll('ol.steps > li')).map(stepTxt).filter(Boolean);
-  if (!ingredients.length && !steps.length) return null;
-  const meta = p => { const m = doc.querySelector(`meta[property="${p}"]`); return m ? decode(m.content) : ''; };
-  const orig = Array.from(doc.querySelectorAll('a[href^="http"]'))
-    .map(a => a.getAttribute('href')).find(h => h && !/cooked\.wiki/i.test(h));
-  return {
-    title: meta('og:title') || decode(doc.title).replace(/^Cooked\s*-\s*/i,'') || 'Imported recipe',
-    image: meta('og:image'), source: orig || url, cookedUrl: url,
-    time: '', serves: '', tags: ['cooked.wiki'],
-    ingredients: [...new Set(ingredients)], steps
-  };
-}
-const isCooked = u => /(^|\/\/)([a-z0-9-]+\.)?cooked\.wiki\//i.test(u);
-const isCookedShell = html => /Generating recipe|Cooked - Loading/i.test(html);
-
-/* cooked.wiki and other pages without JSON-LD: read headings + lists. */
-function fromDom(doc, url){
-  const txt = el => decode(el.textContent || '');
-  const title = txt(doc.querySelector('h1') || doc.querySelector('title') || {textContent:''}) || 'Imported recipe';
-  let ingredients = [], steps = [];
-
-  const heads = Array.from(doc.querySelectorAll('h1,h2,h3,h4,[class*="ingredient" i],[class*="instruction" i],[class*="direction" i],[class*="step" i]'));
-  for (const h of heads){
-    const label = norm(txt(h) + ' ' + (h.className || ''));
-    const wantIng = /ingredient/.test(label);
-    const wantStep = /instruction|direction|method|step|preparation/.test(label);
-    if (!wantIng && !wantStep) continue;
-    let scope = h, items = [];
-    for (let i = 0; i < 4 && scope; i++){
-      items = Array.from(scope.querySelectorAll('li')).map(txt).filter(Boolean);
-      if (items.length >= 2) break;
-      let sib = scope.nextElementSibling, guard = 0;
-      while (sib && guard++ < 5){
-        const li = Array.from(sib.querySelectorAll('li')).map(txt).filter(Boolean);
-        if (li.length >= 2){ items = li; break; }
-        sib = sib.nextElementSibling;
-      }
-      if (items.length >= 2) break;
-      scope = scope.parentElement;
-    }
-    if (wantIng && items.length > ingredients.length) ingredients = items;
-    if (wantStep && items.length > steps.length) steps = items;
-  }
-  if (!ingredients.length){
-    const all = Array.from(doc.querySelectorAll('li')).map(txt).filter(Boolean);
-    ingredients = all.filter(t => t.length < 140 && /\d|\b(cup|tbsp|tsp|tablespoon|teaspoon|gram|g\b|oz|pound|lb|ml|clove|pinch|can|slice)\b/i.test(t));
-  }
-  if (!ingredients.length && !steps.length) return null;
-  const og = doc.querySelector('meta[property="og:image"]');
-  return {title, image: og ? og.content : '', source: url, time:'', serves:'', tags:[],
-          ingredients: ingredients.slice(0, 60), steps: steps.slice(0, 40)};
-}
-
-/* Plain text / markdown (r.jina.ai reader output, or a page the user copied). */
-function fromText(text, url){
-  const lines = text.split(/\r?\n/).map(l => l.replace(/^[\s>*#-]*\**\s*/,'').replace(/\*\*/g,'').trim());
-  let title = '';
-  const tm = /^Title:\s*(.+)$/mi.exec(text);
-  if (tm) title = tm[1].trim();
-  if (!title) title = lines.find(l => l.length > 3 && l.length < 90) || 'Imported recipe';
-
-  const ingredients = [], steps = [];
-  let mode = null;
-  for (const raw of lines){
-    const l = raw.trim();
-    if (!l) continue;
-    const low = norm(l);
-    if (/^ingredients?\b/.test(low) && l.length < 40){ mode = 'ing'; continue; }
-    if (/^(instructions?|directions?|method|steps|preparation)\b/.test(low) && l.length < 40){ mode = 'step'; continue; }
-    if (/^(notes?|nutrition|reviews?|comments?|related|you may also|equipment)\b/.test(low) && l.length < 40){ mode = null; continue; }
-    if (mode === 'ing' && l.length < 160) ingredients.push(l);
-    else if (mode === 'step' && l.length > 12) steps.push(l.replace(/^\s*(step\s*)?\d+[.):]?\s*/i, ''));
-  }
-
-  // Pages like cooked.wiki render no "Ingredients" heading at all. Fall back to shape:
-  // short quantity-led lines are ingredients, long prose lines are steps.
-  if (!ingredients.length && !steps.length){
-    const junk = /^(home|pricing|community|my recipes|save|retry|breakdown|full width|nutrition|sort|units|qr code|pdf|login|sign up|print|share|jump to|advertisement|cookie)/i;
-    const qty = /^[\d¼-¾⅐-⅞]|^(a|an|one|two|three|half)\s|\b(cups?|tbsps?|tsps?|tablespoons?|teaspoons?|grams?|g|kg|oz|ounces?|pounds?|lbs?|ml|l|cloves?|pinch|cans?|slices?|packages?|pkg|sprigs?|bunch)\b/i;
-    for (const raw of lines){
-      const l = raw.trim();
-      if (!l || junk.test(l) || l.length > 400) continue;
-      if (l.length < 110 && qty.test(l)) ingredients.push(l);
-      else if (l.length >= 60) steps.push(l.replace(/^\s*(step\s*)?\d+[.):]?\s*/i, ''));
-    }
-  }
-  if (!ingredients.length && !steps.length) return null;
-  return {title, image:'', source: url, time:'', serves:'', tags:[],
-          ingredients: ingredients.slice(0, 60), steps: steps.slice(0, 40)};
-}
-
-function parseAny(body, kind, url){
-  const payload = fromPayload(body);
-  if (payload) return payload;
-  if (kind === 'html' && /<\/?[a-z][\s\S]*>/i.test(body)){
-    const doc = new DOMParser().parseFromString(body, 'text/html');
-    return fromCookedWiki(doc, url) || fromJsonLd(doc, url) || fromDom(doc, url)
-        || fromText(doc.body ? doc.body.innerText || doc.body.textContent : body, url);
-  }
-  return fromText(body, url);
-}
-
-$('#fetchBtn').addEventListener('click', async () => {
-  const raw = $('#importUrl').value.trim();
-  if (!raw) return toast('Paste a link first.');
-  const url = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
-
-  const btn = $('#fetchBtn'); btn.disabled = true;
-  status('#fetchStatus', `<span class="spinner"></span> Reading ${esc(hostOf(url))}…`, '');
-
-  let found = null, log = [], shell = false;
-  try {
-    const {body, kind, via} = await fetchPage(url);
-    if (isCooked(url) && isCookedShell(body)) shell = true;
-    const parsed = parseAny(body, kind, url);
-    if (parsed && (parsed.ingredients.length || parsed.steps.length)){ found = parsed; log.push('via ' + via); }
-    else log.push('page loaded but no recipe markup found');
-  } catch(err){ log.push(err.message); }
-  btn.disabled = false;
-
-  if (found){
-    status('#fetchStatus', `Found <b>${esc(found.title)}</b> — ${found.ingredients.length} ingredients,
-      ${found.steps.length} steps (${esc(log.join(', '))}). Loaded into the form below — review and save.`, 'ok');
-    fillManual(found);
-    return;
-  }
-
-  // Expected outcome for most sites: the browser won't let a local file read them. Point at what works.
-  $('#mSource').value = url;
-  status('#fetchStatus',
-    `Couldn't read that page — your browser blocks a local file from fetching it, and the public relays
-     didn't come through either.<br><span class="tiny">${esc(log.join(' · '))}</span><br><br>
-     <b>Use 🥄 Grab Recipe instead</b> — open
-     <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">the recipe page ↗</a>${
-       shell ? ' (wait for cooked.wiki to finish generating)' : ''}, click the bookmarklet, and paste it up above.
-     That path doesn't depend on any of this.`, 'err');
-});
-
 function importPaste(quiet){
-  const src = $('#pasteSrc').value.trim();
-  if (!src){ if (!quiet) toast('Paste the recipe first.'); return; }
-  const parsed = parseAny(src, /<\/?[a-z][\s\S]*>/i.test(src) ? 'html' : 'text', $('#pasteUrl').value.trim());
-  if (!parsed){
-    if (!quiet) status('#pasteStatus', `Couldn't find ingredients or steps in that. If you used
-      <b>🥄 Grab Recipe</b>, paste the whole thing it copied. Otherwise fill the form in below by hand.`, 'err');
-    return;
-  }
-  if (!parsed.source && $('#pasteUrl').value.trim()) parsed.source = $('#pasteUrl').value.trim();
-  status('#pasteStatus', `Got <b>${esc(parsed.title)}</b> — ${parsed.ingredients.length} ingredients,
-    ${parsed.steps.length} steps. Loaded into the form below; review and save.`, 'ok');
-  fillManual(parsed);
+  const src=$('#pasteSrc').value.trim();
+  if(!src){ if(!quiet) toast('Paste the recipe first.'); return; }
+  const r=fromPayload(src);
+  if(!r){ if(!quiet) status('#pasteStatus',
+    "That didn't look like a grabbed recipe. Paste everything the bookmarklet copied, or use the form below.",'err');
+    return; }
+  if(!r.url&&$('#pasteUrl').value.trim()) r.url=$('#pasteUrl').value.trim();
+  status('#pasteStatus',`Got <b>${esc(r.title)}</b> — ${r.ingredients.length} ingredients, ${r.steps.length} steps,
+    about ${r.minutes||'?'} min, effort ${r.effort}/5. Review below and save.`,'ok');
+  $('#mTitle').value=r.title; $('#mSource').value=r.url; $('#mImage').value=r.image;
+  $('#mTime').value=r.minutes||''; $('#mServes').value=r.servings||'';
+  $('#mIng').value=r.ingredients.join('\n'); $('#mSteps').value=r.steps.join('\n\n');
+  $('#mTitle').scrollIntoView({behavior:'smooth',block:'center'});
 }
-$('#parsePasteBtn').addEventListener('click', () => importPaste(false));
-$('#pasteSrc').addEventListener('paste', () => setTimeout(() => importPaste(true), 30));
+$('#parsePasteBtn').onclick=()=>importPaste(false);
+$('#pasteSrc').addEventListener('paste',()=>setTimeout(()=>importPaste(true),30));
 
-function fillManual(r){
-  $('#mTitle').value = r.title || ''; $('#mSource').value = r.source || ''; $('#mImage').value = r.image || '';
-  $('#mTime').value = r.time || ''; $('#mServes').value = r.serves || '';
-  $('#mTags').value = (r.tags || []).join(', ');
-  $('#mIng').value = (r.ingredients || []).join('\n');
-  $('#mSteps').value = (r.steps || []).join('\n\n');
-  $('#mTitle').scrollIntoView({behavior:'smooth', block:'center'});
-}
-
-/* ═══════════════ PREFERENCES UI ═══════════════ */
-function chipRow(el, options, selected, onToggle){
-  el.innerHTML = options.map(o =>
-    `<button class="chip" data-v="${esc(o)}" aria-pressed="${selected.includes(o)}">${esc(o)}</button>`).join('');
-  el.onclick = e => { const c = e.target.closest('[data-v]'); if (!c) return; onToggle(c.dataset.v); };
-}
-function tagEditor(listEl, arr, onChange){
-  listEl.innerHTML = arr.length
-    ? arr.map((v, i) => `<span class="x">${esc(v)}<button data-i="${i}" title="Remove">×</button></span>`).join('')
-    : '<span class="tiny muted">None yet.</span>';
-  listEl.onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; arr.splice(+b.dataset.i, 1); onChange(); };
-}
-function renderPrefs(){
-  chipRow($('#cuisineChips'), CUISINES, prefs.cuisines, v => {
-    const i = prefs.cuisines.indexOf(v); i < 0 ? prefs.cuisines.push(v) : prefs.cuisines.splice(i, 1); renderPrefs();
-  });
-  chipRow($('#categoryChips'), CATEGORIES, prefs.categories, v => {
-    const i = prefs.categories.indexOf(v); i < 0 ? prefs.categories.push(v) : prefs.categories.splice(i, 1); renderPrefs();
-  });
-  $('#dietGrid').innerHTML = DIET_RULES.map(d =>
-    `<label class="check"><input type="checkbox" data-d="${d.key}" ${prefs.diet[d.key] ? 'checked' : ''}>${esc(d.label)}</label>`).join('');
-  $('#dietGrid').onchange = e => { if (e.target.dataset.d) prefs.diet[e.target.dataset.d] = e.target.checked; };
-
-  tagEditor($('#memberList'), prefs.members, renderPrefs);
-  tagEditor($('#avoidList'), prefs.avoid, renderPrefs);
-  tagEditor($('#loveList'),  prefs.love,  renderPrefs);
-
-  $('#adventure').value = prefs.adventure;
-  $('#advLabel').textContent = prefs.adventure <= 20 ? 'familiar' : prefs.adventure <= 50 ? 'balanced'
-                             : prefs.adventure <= 80 ? 'exploring' : 'wide open';
-  $('#weeklyCount').value = prefs.weeklyCount;
-  $('#repeatWeeks').value = String(prefs.repeatWeeks);
-  $('#relayUrl').value = prefs.relay || '';
-}
-const addTo = (arr, input) => {
-  const v = input.value.trim(); if (!v) return;
-  v.split(',').map(s => s.trim()).filter(Boolean).forEach(s => { if (!arr.includes(s)) arr.push(s); });
-  input.value = ''; renderPrefs();
-};
-$('#addMember').onclick = () => addTo(prefs.members, $('#memberInput'));
-$('#addAvoid').onclick  = () => addTo(prefs.avoid,  $('#avoidInput'));
-$('#addLove').onclick   = () => addTo(prefs.love,   $('#loveInput'));
-[['memberInput','addMember'],['avoidInput','addAvoid'],['loveInput','addLove']].forEach(([input, btn]) =>
-  $('#' + input).addEventListener('keydown', e => {
-    if (e.key === 'Enter'){ e.preventDefault(); $('#' + btn).click(); }
-  }));
-$('#adventure').addEventListener('input', e => { prefs.adventure = +e.target.value; renderPrefs(); });
-
-function commitPrefs(){
-  prefs.weeklyCount = Math.min(20, Math.max(3, +$('#weeklyCount').value || 10));
-  prefs.repeatWeeks = +$('#repeatWeeks').value;
-  prefs.relay = $('#relayUrl').value.trim().replace(/\/+$/,'');
-  savePrefs(); renderPrefs();
-}
-
-/* Prove the relay works before trusting it with an import. */
-$('#testRelay').addEventListener('click', async () => {
-  const relay = $('#relayUrl').value.trim().replace(/\/+$/,'');
-  if (!relay) return status('#relayStatus', 'Paste your Worker address first.', 'err');
-  if (!/^https?:\/\//i.test(relay)) return status('#relayStatus', 'That should start with https://', 'err');
-  status('#relayStatus', '<span class="spinner"></span> Asking your relay to fetch a test recipe…', '');
-  const probe = 'https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/';
-  try {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 30000);
-    const res = await fetch(relay + '/?url=' + encodeURIComponent(probe), {signal: ctl.signal});
-    clearTimeout(timer);
-    const body = await res.text();
-    if (!res.ok) throw new Error('relay answered HTTP ' + res.status + ' — ' + body.slice(0, 120));
-    const parsed = parseAny(body, 'html', probe);
-    if (!parsed || !parsed.ingredients.length) throw new Error('relay answered, but no recipe came back');
-    prefs.relay = relay; savePrefs();
-    status('#relayStatus', `Working — it read <b>${esc(parsed.title)}</b> (${parsed.ingredients.length} ingredients).
-      Saved, and <b>Fetch a link</b> will use it from now on.`, 'ok');
-  } catch(err){
-    status('#relayStatus', `No luck: ${esc(err.message)}<br>
-      <span class="tiny">Check the address ends in <code>.workers.dev</code>, and that you hit <b>Deploy</b>
-      after pasting the code.</span>`, 'err');
-  }
+$('#manualForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean);
+  const r=normalize({ id:'man:'+uid(), source:'yours', title:$('#mTitle').value.trim(),
+    url:$('#mSource').value.trim(), image:$('#mImage').value.trim(),
+    minutes:+$('#mTime').value||null, servings:$('#mServes').value.trim()||null,
+    cuisines:[], dishTypes:[], ingredients:lines($('#mIng').value),
+    steps:$('#mSteps').value.split(/\n\s*\n|\n/)
+      .map(s=>s.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean) });
+  saved.unshift(Object.assign({}, r, {savedId:uid(), added:Date.now(), favorite:false, rating:0,
+    cooked:0, lastCooked:null, notes:$('#mNotes').value.trim(),
+    tags:$('#mTags').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)}));
+  saveAll(); e.currentTarget.reset(); status('#pasteStatus','','');
+  show('book'); toast('Saved to your cookbook.');
 });
-$('#savePrefs').onclick = () => { commitPrefs(); $('#prefsSaved').textContent = 'Saved ✓'; setTimeout(() => $('#prefsSaved').textContent = '', 2200); };
-$('#savePicks').onclick = () => { commitPrefs(); picks = null; write(LS.picks, null); show('picks'); buildPicks(true); };
 
-/* ═══════════════ WEEKLY PICKS ═══════════════ */
-const cache = new Map();
-async function api(path){
-  if (cache.has(path)) return cache.get(path);
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 15000);
-  try {
-    const res = await fetch(API + path, {signal: ctl.signal});
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const j = await res.json();
-    cache.set(path, j);
-    return j;
-  } finally { clearTimeout(timer); }
-}
-function mealToRecipe(m){
-  const ing = [];
-  for (let i = 1; i <= 20; i++){
-    const n = (m['strIngredient' + i] || '').trim(), q = (m['strMeasure' + i] || '').trim();
-    if (n) ing.push((q ? q + ' ' : '') + n);
-  }
-  const steps = (m.strInstructions || '').split(/\r?\n+/).map(s => s.replace(/^\s*(step\s*)?\d+[.):]?\s*/i,'').trim())
-    .filter(s => s.length > 4);
-  return makeRecipe({
-    title: m.strMeal, image: m.strMealThumb,
-    source: m.strSource || m.strYoutube || `https://www.themealdb.com/meal/${m.idMeal}`,
-    cuisine: m.strArea || '', category: m.strCategory || '',
-    tags: [m.strArea, m.strCategory, ...(m.strTags ? m.strTags.split(',') : [])]
-            .map(t => String(t || '').trim().toLowerCase()).filter(Boolean),
-    ingredients: ing, steps, extId: m.idMeal
-  });
-}
-function violatesDiet(r){
-  const hay = norm(r.ingredients.join(' | ') + ' | ' + r.title + ' | ' + r.category)
-    .replace(/\b(?:red |white |rice )?wine vinegar\b/g, 'vinegar');   // not actually booze
-  for (const rule of DIET_RULES){
-    if (prefs.diet[rule.key] && rule.rx.test(hay)) return true;
-  }
-  const avoid = prefs.avoid.filter(Boolean);
-  return avoid.length ? termRx(avoid.map(norm)).test(hay) : false;
-}
-/* "Fettuccine Alfredo" and "Fettucine alfredo" are the same dinner — collapse them. */
-const dishKey = t => norm(t).replace(/[^a-z0-9 ]/g,'').replace(/\b(the|a|an|with|and|of|style|easy|best|homemade)\b/g,'')
-  .replace(/([a-z])\1+/g,'$1').replace(/\s+/g,'');
-function scoreRecipe(r, rand){
-  let s = rand() * 2;                                          // tie-breaking jitter
-  if (prefs.cuisines.length) s += prefs.cuisines.includes(r.cuisine) ? 5 : -1.5;
-  if (prefs.categories.length) s += prefs.categories.includes(r.category) ? 4 : -1;
-  const hay = norm(r.ingredients.join(' ') + ' ' + r.title);
-  prefs.love.forEach(l => { if (l && hay.includes(norm(l))) s += 2.5; });
-  // adventurousness flattens the preference pull
-  return s * (1 - prefs.adventure / 140) + (prefs.adventure / 100) * rand() * 3;
-}
-
-async function buildPicks(force){
-  const wk = weekKey();
-  const grid = $('#picksGrid'), n = prefs.weeklyCount;
-  grid.innerHTML = Array.from({length: n}, () => '<div class="skel"></div>').join('');
-  status('#picksStatus', `<span class="spinner"></span> Finding ${n} ideas that fit your family…`, '');
-
-  const seedBase = wk + '|' + (force ? Date.now() : '') + '|' + JSON.stringify([prefs.cuisines, prefs.categories, prefs.diet, prefs.love, prefs.adventure]);
-  const rand = rng(hash(seedBase));
-
-  // Which ideas are off-limits: already saved, or suggested recently.
-  const cutoff = prefs.repeatWeeks >= 999 ? -Infinity : Date.now() - prefs.repeatWeeks * 7 * 864e5;
-  const blocked = new Set([...savedExtIds()]);
-  seen.forEach(s => { if (s.skipped || s.at > cutoff) blocked.add(s.id); });
-
-  try {
-    // 1. Build a candidate pool from liked cuisines/categories, plus random picks for variety.
-    const areas = prefs.cuisines.length ? prefs.cuisines : ['Italian','American','Mexican','Indian','Chinese','Greek','French','Japanese','Thai','British'];
-    const cats  = prefs.categories.length ? prefs.categories : [];
-    const wander = Math.max(1, Math.round(prefs.adventure / 25));
-    const extraAreas = shuffle(CUISINES.filter(c => !areas.includes(c)), rand).slice(0, wander);
-
-    // Dietary rules knock out most of a meat-heavy area, so widen the net when they're on.
-    const strict = Object.values(prefs.diet).some(Boolean) || prefs.avoid.length > 0;
-    const dietCats = prefs.diet.vegan ? ['Vegan','Vegetarian'] : prefs.diet.vegetarian ? ['Vegetarian','Vegan'] : [];
-
-    const queries = [
-      ...shuffle(areas, rand).slice(0, 7).map(a => ({q:'filter.php?a=' + encodeURIComponent(a), pref:true})),
-      ...shuffle(cats, rand).slice(0, 4).map(c => ({q:'filter.php?c=' + encodeURIComponent(c), pref:true})),
-      ...dietCats.map(c => ({q:'filter.php?c=' + encodeURIComponent(c), pref:true})),
-      ...extraAreas.map(a => ({q:'filter.php?a=' + encodeURIComponent(a), pref:false}))
-    ];
-    const results = await Promise.allSettled(queries.map(x => api(x.q)));
-
-    // Keep each query's results in its own bucket, then draw round-robin. Random sampling across a
-    // merged pool lets one big bucket (e.g. "Vegetarian") crowd out every cuisine the family picked.
-    const claimed = new Set();
-    const groups = results.map((r, i) => {
-      const ids = [];
-      if (r.status === 'fulfilled' && r.value && r.value.meals)
-        r.value.meals.forEach(m => {
-          if (blocked.has(m.idMeal) || claimed.has(m.idMeal)) return;
-          claimed.add(m.idMeal); ids.push(m.idMeal);
-        });
-      return {pref: queries[i].pref, ids: shuffle(ids, rand)};
-    }).filter(g => g.ids.length);
-    if (!claimed.size) throw new Error('no candidates');
-
-    const drawFrom = (buckets, want) => {
-      const out = [];
-      for (let round = 0; out.length < want; round++){
-        let moved = false;
-        for (const g of buckets){
-          if (round >= g.ids.length) continue;
-          out.push(g.ids[round]); moved = true;
-          if (out.length === want) break;
-        }
-        if (!moved) break;
-      }
-      return out;
-    };
-    const budget = strict ? 64 : 44;
-    const wanderSlots = Math.round(budget * (0.15 + prefs.adventure / 400));
-    const shortlist = [
-      ...drawFrom(groups.filter(g => g.pref), budget - wanderSlots),
-      ...drawFrom(groups.filter(g => !g.pref), wanderSlots)
-    ];
-
-    // 2. Pull full details, drop anything breaking a hard rule, then score what's left.
-    const details = await Promise.allSettled(shortlist.map(id => api('lookup.php?i=' + id)));
-    const known = new Set(recipes.map(r => dishKey(r.title)));
-    const cands = [];
-    details.forEach(d => {
-      if (d.status !== 'fulfilled' || !d.value || !d.value.meals) return;
-      const r = mealToRecipe(d.value.meals[0]);
-      if (violatesDiet(r) || known.has(dishKey(r.title))) return;
-      cands.push(r);
-    });
-    if (!cands.length) throw new Error('everything filtered out');
-
-    cands.forEach(r => r._score = scoreRecipe(r, rand));
-    cands.sort((a, b) => b._score - a._score);
-
-    // 3. Fill the batch, capping any one cuisine so a week isn't ten plates of the same thing.
-    const cap = Math.max(2, Math.ceil(n / 3));
-    const taken = new Set(), byCuisine = new Map(), chosen = [];
-    const add = r => { taken.add(dishKey(r.title)); byCuisine.set(r.cuisine, (byCuisine.get(r.cuisine) || 0) + 1);
-                       delete r._score; chosen.push(r); };
-    for (const r of cands){
-      if (chosen.length === n) break;
-      if (taken.has(dishKey(r.title))) continue;              // no near-duplicate dishes
-      if ((byCuisine.get(r.cuisine) || 0) >= cap) continue;
-      add(r);
-    }
-    for (const r of cands){                                    // second pass: fill remaining slots
-      if (chosen.length === n) break;
-      if (!taken.has(dishKey(r.title))) add(r);
-    }
-
-    picks = {week: wk, at: Date.now(), offline: false, items: chosen};
-    write(LS.picks, picks);
-    chosen.forEach(r => { if (r.extId && !seen.some(s => s.id === r.extId)) seen.push({id: r.extId, at: Date.now()}); });
-    write(LS.seen, seen);
-    renderPicks();
-    if (chosen.length < n)
-      status('#picksStatus', `Only ${chosen.length} ideas cleared your filters this week. Loosening a dietary rule or
-        turning up “adventurous” widens the net.`, '');
-  } catch(err){
-    // Offline / API down / everything filtered → bundled fallback so the week is never empty.
-    const rand2 = rng(hash(seedBase + '|fb'));
-    const okCuisine = c => !prefs.cuisines.length || prefs.cuisines.includes(c);
-    const knownFb = new Set(recipes.map(r => dishKey(r.title)));
-    const toRecipe = ([t, cat, cui]) => makeRecipe({
-      title: t, category: cat, cuisine: cui,
-      tags: [cui.toLowerCase(), cat.toLowerCase()],
-      source: 'https://www.google.com/search?q=' + encodeURIComponent(t + ' recipe'),
-      extId: 'fb:' + norm(t)
-    });
-    // Apply the dietary rules before trimming to n, or strict households get a short list.
-    let fb = FALLBACK.filter(([t]) => !knownFb.has(dishKey(t)) &&
-        !seen.some(s => s.skipped && s.id === 'fb:' + norm(t)))
-      .map(toRecipe).filter(r => !violatesDiet(r));
-    let liked = fb.filter(r => okCuisine(r.cuisine) ||
-        (prefs.categories.length && prefs.categories.includes(r.category)));
-    if (liked.length < n) liked = fb;
-    const chosen = shuffle(liked, rand2).slice(0, n);
-
-    picks = {week: wk, at: Date.now(), offline: true, items: chosen};
-    write(LS.picks, picks);
-    renderPicks();
-    status('#picksStatus', `Couldn't reach the recipe service (${esc(err.message)}), so these are
-      built-in ideas — each links to a web search. Hit <b>New batch</b> once you're back online for live recipes.`, 'err');
-  }
-}
-
-function renderPicks(){
-  const grid = $('#picksGrid');
-  if (!picks || !picks.items || !picks.items.length){
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🗓️</div>
-      <p>No picks yet.</p></div>`;
-    return;
-  }
-  grid.innerHTML = picks.items.map(r => cardHTML(r, true)).join('');
-  const d = daysToMonday();
-  $('#weekLine').textContent = `Week of ${weekKey()} · ${picks.items.length} ideas` +
-    (picks.offline ? ' · offline list' : '') +
-    ` · refreshes in ${d} day${d === 1 ? '' : 's'}. Save the keepers, dismiss the rest.`;
-  if (!picks.offline) status('#picksStatus', '', '');
-}
-function ensurePicks(){
-  if (picks && picks.week === weekKey() && picks.items && picks.items.length){ renderPicks(); return; }
-  buildPicks(false);
-}
-function savePick(r){
-  if (recipes.some(x => (x.extId && x.extId === r.extId) || dishKey(x.title) === dishKey(r.title)))
-    return toast('Already in your cookbook.');
-  const copy = makeRecipe(Object.assign({}, r, {id: uid(), added: Date.now()}));
-  delete copy._score;
-  recipes.unshift(copy); saveRecipes();
-  picks.items = picks.items.filter(x => x.extId !== r.extId || x.title !== r.title);
-  write(LS.picks, picks); renderPicks();
-  toast(`Saved “${r.title}”.`);
-}
-function skipPick(r){
-  if (r.extId) { seen = seen.filter(s => s.id !== r.extId); seen.push({id: r.extId, at: Date.now(), skipped: true}); write(LS.seen, seen); }
-  picks.items = picks.items.filter(x => x !== r && x.extId !== r.extId);
-  write(LS.picks, picks); renderPicks();
-  toast('Got it — we won\'t suggest that again.');
-}
-$('#picksGrid').addEventListener('click', e => {
-  const card = e.target.closest('.card'); const act = e.target.closest('[data-act]'); if (!card || !act) return;
-  const r = picks.items.find(x => x.id === card.dataset.id); if (!r) return;
-  ({open: () => openRecipe(r, {pick:true}), save: () => savePick(r), skip: () => skipPick(r)}[act.dataset.act] || (()=>{}))();
-});
-$('#reshuffleBtn').onclick = () => buildPicks(true);
-
-/* ═══════════════ BACKUP / RESTORE ═══════════════ */
-function doExport(){
-  const blob = new Blob([JSON.stringify({app:'family-cookbook', version:1, exported:new Date().toISOString(),
-    recipes, prefs, seen}, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `family-cookbook-${new Date().toISOString().slice(0,10)}.json`;
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast('Backup downloaded.');
-}
-$('#exportBtn').onclick = $('#exportBtn2').onclick = doExport;
-$('#importBtn').onclick = $('#importBtn2').onclick = () => $('#importFile').click();
-$('#importFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const data = JSON.parse(await f.text());
-    if (!Array.isArray(data.recipes)) throw new Error('not a cookbook backup');
-    const mode = recipes.length
-      ? (confirm(`Merge ${data.recipes.length} recipes into your ${recipes.length} existing ones?\n\nOK = merge · Cancel = replace everything`) ? 'merge' : 'replace')
-      : 'replace';
-    if (mode === 'replace') recipes = data.recipes.map(makeRecipe);
-    else {
-      const have = new Set(recipes.map(r => norm(r.title)));
-      data.recipes.forEach(r => { if (!have.has(norm(r.title))) recipes.push(makeRecipe(r)); });
-    }
-    if (data.prefs) { prefs = Object.assign({}, DEFAULT_PREFS, data.prefs); savePrefs(); renderPrefs(); }
-    if (Array.isArray(data.seen)) { seen = data.seen; write(LS.seen, seen); }
-    saveRecipes(); show('book'); toast(`Restored — ${recipes.length} recipes.`);
-  } catch(err){ alert('Could not read that backup: ' + err.message); }
-  e.target.value = '';
-});
-$('#wipeBtn').onclick = () => {
-  if (!confirm('Erase every recipe, preference, and pick from this browser? Download a backup first if you might want it back.')) return;
-  if (!confirm('Really erase everything? This cannot be undone.')) return;
-  Object.values(LS).forEach(k => localStorage.removeItem(k));
-  recipes = []; prefs = Object.assign({}, DEFAULT_PREFS); picks = null; seen = [];
-  renderPrefs(); saveRecipes(); renderPicks(); toast('Everything erased.');
-};
-
-function refreshStats(){
-  $('#stRecipes').textContent = recipes.length;
-  $('#stCooked').textContent  = recipes.reduce((n, r) => n + (r.cooked || 0), 0);
-  $('#stFav').textContent     = recipes.filter(r => r.favorite).length;
-  $('#stSeen').textContent    = seen.length;
-}
-
-/* ─────────────── first run ─────────────── */
-renderPrefs();
-refreshBook();
-refreshStats();
-if (!recipes.length && !read(LS.prefs, null)) show('prefs');
+/* ───────── boot ───────── */
+function paintAll(){ paintWho(); paintEating(); paintBook(); paintFamily(); paintQuota(); }
+paintAll();
+if(!people.length){ show('family'); toast('Start by adding whoever eats here.'); }
+else runSearch();
 </script>
 </body>
 </html>
